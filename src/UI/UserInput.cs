@@ -3,7 +3,10 @@ namespace ui;
 
 public static class UserInput
 {
-    public static ConsoleColor PromptColor { get; set; } = ConsoleColor.Red;
+    public static ConsoleColor PromptColor { get; set; } = ConsoleColor.Yellow;
+    public static ConsoleColor ErrorTextColor { get; set; } = ConsoleColor.White;
+    public static ConsoleColor ErrorBackground { get; set; } = ConsoleColor.Red;
+
     public static string GetString(string prompt)
     {
         DisplayPrompt(prompt);
@@ -17,10 +20,60 @@ public static class UserInput
         return input;
     }
 
+    public static string GetStringKey(string prompt)
+    {
+        DisplayPrompt(prompt);
+        char input = Console.ReadKey().KeyChar;
+
+        return input.ToString();
+    }
+
+    public static int GetInt(string prompt)
+    {
+        while (true)
+        {
+            int input;
+            if (int.TryParse(GetString(prompt), out input))
+            {
+                return input;
+            }
+            else
+            {
+                DisplayWarning("Type only numbers");
+            }
+        }
+    }
+
+    public static int GetIntKey(string prompt)
+    {
+        while (true)
+        {
+            int input;
+            if (int.TryParse(GetStringKey(prompt), out input))
+            {
+                return input;
+            }
+            else
+            {
+                Console.WriteLine();
+                DisplayWarning("Type only numbers");
+            }
+        }
+    }
+
     private static void DisplayPrompt(string prompt)
     {
         Console.ForegroundColor = PromptColor;
         Console.Write(prompt);
         Console.ResetColor();
+    }
+
+    private static void DisplayWarning(string prompt)
+    {
+        Console.ForegroundColor = ErrorTextColor;
+        Console.BackgroundColor = ErrorBackground;
+        Console.Write(prompt);
+        Console.ResetColor();
+        Console.WriteLine();
     }
 }
