@@ -1,0 +1,6 @@
+namespace UI;
+
+class ConsoleMenu
+{
+
+}
