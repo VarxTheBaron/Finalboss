@@ -15,7 +15,8 @@ internal class Program
             new CheckOutMenu("Check out"),
             new BookingMenu("Make booking"),
             new UnbookingMenu("Cancel booking"),
-            new SuiteMenu("Suite management")];
+            new SuiteMenu("Suite management"),
+            new ExitMenu("Exit program")];
 
         return subMenus;
     }
