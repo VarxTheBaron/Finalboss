@@ -4,10 +4,10 @@ namespace UI;
 
 class ConsoleMenu : IMenu
 {
-    private IMenu[] _submenus;
+    private ISubMenu[] _submenus;
     private string _menuHead;
 
-    public ConsoleMenu(IMenu[] submenus, string menuHead)
+    public ConsoleMenu(ISubMenu[] submenus, string menuHead)
     {
         _submenus = submenus;
         _menuHead = menuHead;
@@ -28,7 +28,7 @@ class ConsoleMenu : IMenu
         Console.WriteLine(_menuHead);
         for (int i = 0; i < _submenus.Length; i++)
         {
-            Console.WriteLine($"{i + 1}) ");
+            Console.WriteLine($"{i + 1}) {_submenus[i].MenuName}");
         }
     }
 
