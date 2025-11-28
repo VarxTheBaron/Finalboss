@@ -4,8 +4,16 @@ internal class Program
 {
     private static void Main(string[] args)
     {
-        IMenu mainMenu = new ConsoleMenu([new CheckInMenu("Check in")], "Hotel Management Program");
+        IMenu mainMenu = new ConsoleMenu(SetUpSubMenus(), "Hotel Management Program");
 
         mainMenu.Run();
+    }
+
+    private static ISubMenu[] SetUpSubMenus()
+    {
+        ISubMenu[] subMenus = [new CheckInMenu("Check in"),
+            new CheckOutMenu("Check out")];
+
+        return subMenus;
     }
 }
