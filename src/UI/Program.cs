@@ -14,7 +14,8 @@ internal class Program
         ISubMenu[] subMenus = [new CheckInMenu("Check in"),
             new CheckOutMenu("Check out"),
             new BookingMenu("Make booking"),
-            new UnbookingMenu("Cancel booking")];
+            new UnbookingMenu("Cancel booking"),
+            new SuiteMenu("Suite management")];
 
         return subMenus;
     }
