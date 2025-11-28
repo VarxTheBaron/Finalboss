@@ -12,7 +12,8 @@ internal class Program
     private static ISubMenu[] SetUpSubMenus()
     {
         ISubMenu[] subMenus = [new CheckInMenu("Check in"),
-            new CheckOutMenu("Check out")];
+            new CheckOutMenu("Check out"),
+            new BookingMenu("Make a booking")];
 
         return subMenus;
     }
