@@ -8,4 +8,5 @@ public enum SuiteStatus
     UnderRepair,
     UnderExtensiveCleaning,
     PermanentlyUnavailable,
+    UnavailableOtherReason
 }
