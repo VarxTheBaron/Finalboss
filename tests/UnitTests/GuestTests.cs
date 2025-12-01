@@ -17,4 +17,34 @@ public class GuestTests
         // Assert
         Assert.Equal(oldName, guest.Name);
     }
+
+    [Fact]
+    public void Guest_Cannot_Have_Null_Phone()
+    {
+        // Arange
+        Guest guest = new Guest("Sven Svensson", "19801122", "0701234567", "sven@svensson.se");
+
+        // Act
+        string oldPhone = guest.Phone;
+        guest.Phone = "";
+
+        // Assert
+        Assert.Equal(oldPhone, guest.Phone);
+    }
+
+    [Theory]
+    [InlineData("svenATsvensson.com")]
+    [InlineData("")]
+    public void Guest_Validates_Email_Before_Setting_Field(string email)
+    {
+        // Arange
+        Guest guest = new Guest("Sven Svensson", "19801122", "0701234567", "correct@email.com");
+
+        // Act
+        string oldEmail = guest.Email;
+        guest.Email = email;
+
+        // Assert
+        Assert.Equal(oldEmail, guest.Email);
+    }
 }

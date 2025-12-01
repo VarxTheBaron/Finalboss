@@ -2,11 +2,54 @@ namespace Core.Models;
 
 public class Guest : Entity
 {
-    public string Name { get; set; }
+    public string Name
+    {
+        get;
+        set
+        {
+            if (!string.IsNullOrWhiteSpace(value))
+            {
+                field = value;
+            }
+        }
+    }
 
     public string SocialSecurityNumber { get; set; }
 
-    public string Phone { get; set; }
+    public string Phone
+    {
+        get;
+        set
+        {
+            if (!string.IsNullOrWhiteSpace(value))
+            {
+                field = value;
+            }
+        }
+    }
 
-    public string Email { get; set; }
+    public string Email
+    {
+        get;
+        set
+        {
+            if (value.Contains('@'))
+            {
+                field = value;
+            }
+        }
+    }
+
+    [Obsolete("For Dapper only")]
+    public Guest()
+    {
+    }
+
+    public Guest(string name, string socialSecurityNumber, string phone, string email)
+    {
+        Name = name;
+        SocialSecurityNumber = socialSecurityNumber;
+        Phone = phone;
+        Email = email;
+    }
 }
