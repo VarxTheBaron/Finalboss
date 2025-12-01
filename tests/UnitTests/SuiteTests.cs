@@ -6,8 +6,45 @@ namespace UnitTests;
 public class SuiteTests
 {
     [Fact]
-    public void Test1()
+    public void Suite_Price_Must_Be_Positive()
     {
+        // Arrange
+        Suite suite = new Suite(SuiteType.StandardRoom, 1000, 1, 1);
+        decimal oldPrice = suite.Price;
 
+        // Act
+        decimal negativePrice = -1000m;
+        suite.Price = negativePrice;
+
+        // Assert
+        Assert.Equal(oldPrice, suite.Price);
+    }
+
+    [Fact]
+    public void Suite_Number_Must_Be_Positive()
+    {
+        // Arrange
+        Suite suite = new Suite(SuiteType.StandardRoom, 1000, 1, 1);
+        decimal oldNumber = suite.SuiteNumber;
+
+        // Act
+        suite.SuiteNumber = -1;
+
+        // Assert
+        Assert.Equal(oldNumber, suite.SuiteNumber);
+    }
+
+    [Fact]
+    public void Suite_Capacity_Must_Be_Positive()
+    {
+        // Arrange
+        Suite suite = new Suite(SuiteType.StandardRoom, 1000, 1, 1);
+        decimal oldCapacity = suite.SuiteCapacity;
+
+        // Act
+        suite.SuiteCapacity = -1;
+
+        // Assert
+        Assert.Equal(oldCapacity, suite.SuiteCapacity);
     }
 }
