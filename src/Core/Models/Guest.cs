@@ -14,7 +14,17 @@ public class Guest : Entity
         }
     }
 
-    public string SocialSecurityNumber { get; set; }
+    public string SocialSecurityNumber
+    {
+        get;
+        set
+        {
+            if (!string.IsNullOrWhiteSpace(value))
+            {
+                field = value;
+            }
+        }
+    }
 
     public string Phone
     {

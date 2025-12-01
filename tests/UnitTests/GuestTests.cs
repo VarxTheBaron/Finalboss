@@ -19,6 +19,20 @@ public class GuestTests
     }
 
     [Fact]
+    public void Guest_Cannot_Have_Null_Social_Security_Number()
+    {
+        // Arange
+        Guest guest = new Guest("Sven Svensson", "19801122", "0701234567", "sven@svensson.se");
+
+        // Act
+        string oldSSN = guest.SocialSecurityNumber;
+        guest.SocialSecurityNumber = "";
+
+        // Assert
+        Assert.Equal(oldSSN, guest.SocialSecurityNumber);
+    }
+
+    [Fact]
     public void Guest_Cannot_Have_Null_Phone()
     {
         // Arange
