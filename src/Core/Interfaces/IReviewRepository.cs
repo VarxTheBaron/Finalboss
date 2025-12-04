@@ -4,6 +4,7 @@ namespace Core.Interfaces;
 
 public interface IReviewRepository
 {
+    public int AddReview(Review review);
     public decimal GetAverageScoreForSuite(int suiteID);
     public decimal GetAverageScoreOverall();
     public IEnumerable<Review> GetAllReviews();
