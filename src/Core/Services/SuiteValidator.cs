@@ -17,13 +17,13 @@ public class SuiteValidator
     {
         if (!ValidateCapacity(suite.SuiteCapacity)) return false;
         else if (!ValidateSuiteNumber(suite.SuiteNumber)) return false;
-        else if (!ValidatePriceCategory(suite)) return false;
-        else if (!ValidateSuiteType(suite)) return false;
+        else if (!ValidatePriceCategory(suite.PriceCategory)) return false;
+        else if (!ValidateSuiteType(suite.SuiteType)) return false;
 
         return true;
     }
 
-    private bool ValidateCapacity(int capacity)
+    public bool ValidateCapacity(int capacity)
     {
         if (capacity <= 0)
         {
@@ -35,7 +35,7 @@ public class SuiteValidator
         }
     }
 
-    private bool ValidateSuiteNumber(int suiteNumber)
+    public bool ValidateSuiteNumber(int suiteNumber)
     {
         if (suiteNumber < 0)
         {
@@ -47,24 +47,24 @@ public class SuiteValidator
         }
     }
 
-    private bool ValidatePriceCategory(Suite suite)
+    public bool ValidatePriceCategory(PriceCategory priceCategory)
     {
         var existingPrices = _suiteRepository.GetAllPriceCategories();
         foreach (PriceCategory pc in existingPrices)
         {
-            if (pc.Price == suite.Price) return true; // check if price exists in repository
+            if (pc.Price == priceCategory.Price) return true; // check if price exists in repository
         }
 
         return false;
     }
 
-    private bool ValidateSuiteType(Suite suite)
+    public bool ValidateSuiteType(SuiteType suiteType)
     {
         var exisitingSuiteTypes = _suiteRepository.GetAllSuiteTypes();
 
         foreach (SuiteType st in exisitingSuiteTypes)
         {
-            if (st.Id == suite.SuiteType.Id && st.Name == suite.SuiteType.Name) return true; // check if specified type exist in repository
+            if (st.Id == suiteType.Id && st.Name == suiteType.Name) return true; // check if specified type exist in repository
         }
 
         return false;
