@@ -5,9 +5,9 @@ namespace Core.Interfaces;
 public interface IGuestRepository
 {
     public int RegisterGuest(string name, string ssn, string phone, string email);
-    public Guest[] GetAllGuests();
-    public Guest[] GetCheckedInGuests();
-    public Guest[] GetLateCheckinGuests();
-    public Guest[] GetLateToCheckoutGuests();
+    public IEnumerable<Guest> GetAllGuests();
+    public IEnumerable<Guest> GetCheckedInGuests();
+    public IEnumerable<Guest> GetLateCheckinGuests();
+    public IEnumerable<Guest> GetLateToCheckoutGuests();
     public Guest GetGuestByID(int id);
 }
