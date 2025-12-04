@@ -13,13 +13,13 @@ public class GuestServices
 
     public int RegisterGuest(string name, string ssn, string phone, string email)
     {
-        if (!GuestExists(ssn))
+        if (!ValidateGuest(name, ssn, phone, email) || GuestExists(ssn))
         {
-            return _guestRepository.RegisterGuest(name, ssn, phone, email);
+            return -1;
         }
         else
         {
-            return -1;
+            return _guestRepository.RegisterGuest(name, ssn, phone, email);
         }
 
     }
@@ -37,6 +37,13 @@ public class GuestServices
         }
 
         return false;
+    }
+
+    private bool ValidateGuest(string name, string ssn, string phone, string email)
+    {
+        GuestValidator validator = new GuestValidator();
+        bool check = validator.ValidateGuestInformation(name, ssn, phone, email);
+        return check;
     }
 
 

@@ -39,4 +39,25 @@ public class GuestServicesTests
         Assert.True(id1 == 1);
         Assert.True(id2 < 0);
     }
+
+    [Theory]
+    [InlineData("", "", "", "", false)]
+    [InlineData("Correct Name", "0000000", "0701234567", "correct@email.com", false)]
+    [InlineData("Correct Name", "19800101-1010", "abcNumberOOgaBooga", "correct@email.com", false)]
+    [InlineData("Correct Name", "19800101-1010", "0701234567", "incorrectATemail.com", false)]
+    [InlineData("Correct Name", "19800101-1010", "0701234567", "correct@email.com", true)]
+    [InlineData("Correct Name", "19800101-1010", "", "", true)]
+    public void GuestServices_Validates_Guest_Data_Before_Registering(string name, string ssn, string phone, string email, bool expected)
+    {
+        // Arrange    
+        FakeGuestRepository fakeRepo = new();
+        GuestServices guestServices = new(fakeRepo);
+
+        // Act
+        int id = guestServices.RegisterGuest(name, ssn, phone, email);
+        bool actual = fakeRepo.guests.Count > 0;
+
+        // Assert
+        Assert.Equal(expected, actual);
+    }
 }
