@@ -6,17 +6,7 @@ public class Suite : Entity
 {
     public SuiteType SuiteType { get; set; }
 
-    public decimal Price
-    {
-        get;
-        set
-        {
-            if (value > 0)
-            {
-                field = value;
-            }
-        }
-    }
+    public PriceCategory PriceCategory { get; set; }
 
     public int SuiteNumber
     {
@@ -47,10 +37,10 @@ public class Suite : Entity
     {
     }
 
-    public Suite(SuiteType suiteType, decimal price, int suiteNumber, int suiteCapacity)
+    public Suite(SuiteType suiteType, PriceCategory priceCategory, int suiteNumber, int suiteCapacity)
     {
         SuiteType = suiteType;
-        Price = price;
+        PriceCategory = priceCategory;
         SuiteNumber = suiteNumber;
         SuiteCapacity = suiteCapacity;
     }
