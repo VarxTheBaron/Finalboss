@@ -1,0 +1,37 @@
+using Core.Interfaces;
+using Core.Models;
+
+namespace UnitTests.Fakes;
+
+public class FakeGuestRepository : IGuestRepository
+{
+    public IEnumerable<Guest> GetAllGuests()
+    {
+        throw new NotImplementedException();
+    }
+
+    public IEnumerable<Guest> GetCheckedInGuests()
+    {
+        throw new NotImplementedException();
+    }
+
+    public Guest GetGuestByID(int id)
+    {
+        throw new NotImplementedException();
+    }
+
+    public IEnumerable<Guest> GetLateCheckinGuests()
+    {
+        throw new NotImplementedException();
+    }
+
+    public IEnumerable<Guest> GetLateToCheckoutGuests()
+    {
+        throw new NotImplementedException();
+    }
+
+    public int RegisterGuest(string name, string ssn, string phone, string email)
+    {
+        throw new NotImplementedException();
+    }
+}
