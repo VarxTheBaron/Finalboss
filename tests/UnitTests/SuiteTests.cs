@@ -9,22 +9,22 @@ public class SuiteTests
     public void Suite_Price_Must_Be_Positive()
     {
         // Arrange
-        Suite suite = new Suite(new SuiteType("StandardRoom"), 1000, 1, 1);
-        decimal oldPrice = suite.Price;
+        Suite suite = new Suite(new SuiteType("StandardRoom"), new(1000), 1, 1);
+        decimal oldPrice = suite.PriceCategory.Price;
 
         // Act
         decimal negativePrice = -1000m;
-        suite.Price = negativePrice;
+        suite.PriceCategory.Price = negativePrice;
 
         // Assert
-        Assert.Equal(oldPrice, suite.Price);
+        Assert.Equal(oldPrice, suite.PriceCategory.Price);
     }
 
     [Fact]
     public void Suite_Number_Must_Be_Positive()
     {
         // Arrange
-        Suite suite = new Suite(new SuiteType("StandardRoom"), 1000, 1, 1);
+        Suite suite = new Suite(new SuiteType("StandardRoom"), new(1000), 1, 1);
         decimal oldNumber = suite.SuiteNumber;
 
         // Act
@@ -38,7 +38,7 @@ public class SuiteTests
     public void Suite_Capacity_Must_Be_Positive()
     {
         // Arrange
-        Suite suite = new Suite(new SuiteType("StandardRoom"), 1000, 1, 1);
+        Suite suite = new Suite(new SuiteType("StandardRoom"), new(1000), 1, 1);
         decimal oldCapacity = suite.SuiteCapacity;
 
         // Act
