@@ -5,7 +5,7 @@ namespace Core.Interfaces;
 public interface IReviewRepository
 {
     public decimal GetAverageScoreForSuite(int suiteID);
-    public decimal GetHotelAverageScore();
+    public decimal GetAverageScoreOverall();
     public Review[] GetAllReviews();
     public Review[] GetReviewsBetweenDates(DateTime from, DateTime to);
 
