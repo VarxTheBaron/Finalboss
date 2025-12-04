@@ -1,4 +1,5 @@
 using Core.Interfaces;
+using Core.Models;
 
 namespace Core.Services;
 
@@ -8,6 +9,27 @@ public class GuestServices
     public GuestServices(IGuestRepository guestRepository)
     {
         _guestRepository = guestRepository;
+    }
+
+    public void RegisterGuest(string name, string ssn, string phone, string email)
+    {
+        if (!GuestExists(ssn))
+            _guestRepository.RegisterGuest(name, ssn, phone, email);
+    }
+
+    private bool GuestExists(string ssn)
+    {
+        IEnumerable<Guest> guests = _guestRepository.GetAllGuests();
+
+        foreach (Guest g in guests)
+        {
+            if (g.SocialSecurityNumber == ssn)
+            {
+                return true;
+            }
+        }
+
+        return false;
     }
 
 

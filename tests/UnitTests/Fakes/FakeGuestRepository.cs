@@ -5,9 +5,12 @@ namespace UnitTests.Fakes;
 
 public class FakeGuestRepository : IGuestRepository
 {
+
+    public List<Guest> guests = new List<Guest>();
+
     public IEnumerable<Guest> GetAllGuests()
     {
-        throw new NotImplementedException();
+        return guests;
     }
 
     public IEnumerable<Guest> GetCheckedInGuests()
@@ -32,6 +35,8 @@ public class FakeGuestRepository : IGuestRepository
 
     public int RegisterGuest(string name, string ssn, string phone, string email)
     {
-        throw new NotImplementedException();
+        Guest guest = new Guest(name, ssn, phone, email);
+        guests.Add(guest);
+        return 0;
     }
 }
