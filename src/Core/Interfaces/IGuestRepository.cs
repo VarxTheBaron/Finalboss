@@ -10,4 +10,5 @@ public interface IGuestRepository
     public IEnumerable<Guest> GetLateCheckinGuests();
     public IEnumerable<Guest> GetLateToCheckoutGuests();
     public Guest GetGuestByID(int id);
+    public Guest GetGuestBySSN(string ssn);
 }

@@ -7,6 +7,12 @@ public class FakeGuestRepository : IGuestRepository
 {
 
     public List<Guest> guests = new List<Guest>();
+    public int RegisterGuest(string name, string ssn, string phone, string email)
+    {
+        Guest guest = new Guest(name, ssn, phone, email);
+        guests.Add(guest);
+        return 0;
+    }
 
     public IEnumerable<Guest> GetAllGuests()
     {
@@ -18,10 +24,6 @@ public class FakeGuestRepository : IGuestRepository
         throw new NotImplementedException();
     }
 
-    public Guest GetGuestByID(int id)
-    {
-        throw new NotImplementedException();
-    }
 
     public IEnumerable<Guest> GetLateCheckinGuests()
     {
@@ -33,10 +35,14 @@ public class FakeGuestRepository : IGuestRepository
         throw new NotImplementedException();
     }
 
-    public int RegisterGuest(string name, string ssn, string phone, string email)
+    public Guest GetGuestByID(int id)
     {
-        Guest guest = new Guest(name, ssn, phone, email);
-        guests.Add(guest);
-        return 0;
+        throw new NotImplementedException();
     }
+
+    public Guest GetGuestBySSN(string ssn)
+    {
+        throw new NotImplementedException();
+    }
+
 }
