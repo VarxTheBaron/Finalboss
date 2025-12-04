@@ -26,7 +26,11 @@ public class SuiteServices
 
     public int RegisterSuite(Suite suite)
     {
-        return 0;
+        SuiteValidator validator = new SuiteValidator(_suiteRepository);
+        if (validator.ValidateSuite(suite))
+            return _suiteRepository.RegisterSuite(suite);
+
+        return -1;
     }
 
     public bool UpdateSuiteNumber(int suiteID, int newNumber)

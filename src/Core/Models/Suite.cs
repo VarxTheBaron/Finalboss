@@ -8,6 +8,8 @@ public class Suite : Entity
 
     public PriceCategory PriceCategory { get; set; }
 
+    public decimal Price { get => PriceCategory.Price; }
+
     public int SuiteNumber
     {
         get;
