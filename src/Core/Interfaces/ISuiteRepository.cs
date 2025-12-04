@@ -5,7 +5,7 @@ namespace Core.Interfaces;
 
 public interface ISuiteRepository
 {
-    public IEnumerable<Suite> GetAvailableSuites();
+    public IEnumerable<Suite> GetAllSuites();
     public IEnumerable<Suite> GetAvailableSuites(DateTime from, DateTime to);
     public IEnumerable<Suite> GetAvailableSuites(DateTime to);
     public IEnumerable<Suite> GetOccupiedSuites();
