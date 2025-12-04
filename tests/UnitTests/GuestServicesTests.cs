@@ -23,4 +23,20 @@ public class GuestServicesTests
         // Assert
         Assert.False(fakeRepo.guests.Count == guestsToAdd);
     }
+
+    [Fact]
+    public void GuestServices_Returns_Correct_Value_At_Registration()
+    {
+        // Arrange    
+        FakeGuestRepository fakeRepo = new();
+        GuestServices guestServices = new(fakeRepo);
+
+        // Act
+        int id1 = guestServices.RegisterGuest("Krister Gustavsson", "19800101-1337", "0701234567", "gustav@katten.se");
+        int id2 = guestServices.RegisterGuest("Krister Gustavsson", "19800101-1337", "0701234567", "gustav@katten.se");
+
+        // Assert
+        Assert.True(id1 == 1);
+        Assert.True(id2 < 0);
+    }
 }

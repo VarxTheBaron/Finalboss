@@ -11,10 +11,17 @@ public class GuestServices
         _guestRepository = guestRepository;
     }
 
-    public void RegisterGuest(string name, string ssn, string phone, string email)
+    public int RegisterGuest(string name, string ssn, string phone, string email)
     {
         if (!GuestExists(ssn))
-            _guestRepository.RegisterGuest(name, ssn, phone, email);
+        {
+            return _guestRepository.RegisterGuest(name, ssn, phone, email);
+        }
+        else
+        {
+            return -1;
+        }
+
     }
 
     private bool GuestExists(string ssn)

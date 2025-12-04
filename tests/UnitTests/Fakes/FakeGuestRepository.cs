@@ -11,7 +11,7 @@ public class FakeGuestRepository : IGuestRepository
     {
         Guest guest = new Guest(name, ssn, phone, email);
         guests.Add(guest);
-        return 0;
+        return guests.Count;
     }
 
     public IEnumerable<Guest> GetAllGuests()
