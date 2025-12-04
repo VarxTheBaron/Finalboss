@@ -15,8 +15,6 @@ public class SuiteValidator
 
     public bool ValidateSuite(Suite suite)
     {
-        var exisitingSuiteTypes = _suiteRepository.GetAllSuiteTypes();
-
         if (!ValidateCapacity(suite.SuiteCapacity)) return false;
         else if (!ValidateSuiteNumber(suite.SuiteNumber)) return false;
         else if (!ValidatePriceCategory(suite)) return false;
@@ -66,7 +64,7 @@ public class SuiteValidator
 
         foreach (SuiteType st in exisitingSuiteTypes)
         {
-            if (st.Id == suite.SuiteType.Id && st.Name == suite.SuiteType.Name) return true;
+            if (st.Id == suite.SuiteType.Id && st.Name == suite.SuiteType.Name) return true; // check if specified type exist in repository
         }
 
         return false;
