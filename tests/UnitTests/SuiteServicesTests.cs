@@ -23,4 +23,54 @@ public class SuiteServicesTests
         Assert.Equal(-1, incorrect);
         Assert.Equal(1, correct);
     }
+
+    [Theory]
+    [InlineData(1001, 1001, true)]
+    [InlineData(1001, 2001, true)]
+    [InlineData(1001, -1, false)]
+    [InlineData(1001, -1337, false)]
+    public void SuiteServices_Validates_SuiteNumber_Correctly(int correctSuiteNumber, int updatedSuiteNumber, bool expected)
+    {
+        // Arrange
+        FakeSuiteRepository fakeRepo = new();
+        SuiteServices services = new SuiteServices(fakeRepo);
+        Suite suite = new Suite(new("Standard"), new(500m), correctSuiteNumber, 1);
+        int suiteID = services.RegisterSuite(suite);
+
+        // Act
+        bool actual = services.UpdateSuiteNumber(suiteID, updatedSuiteNumber);
+
+        // Assert
+        Assert.Equal(expected, actual);
+    }
+
+    [Fact]
+    public void SuiteServices_Validates_SuiteCapacity_Correctly()
+    {
+        // Arrange
+
+        // Act
+
+        // Assert
+    }
+
+    [Fact]
+    public void SuiteServices_Only_Allows_Reigstered_SuiteTypes()
+    {
+        // Arrange
+
+        // Act
+
+        // Assert
+    }
+
+    [Fact]
+    public void SuiteServices_Only_Allows_Reigstered_PriceCategories()
+    {
+        // Arrange
+
+        // Act
+
+        // Assert
+    }
 }

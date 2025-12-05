@@ -25,6 +25,26 @@ public class FakeSuiteRepository : ISuiteRepository
         return suites.Count;
     }
 
+    public void UpdateSuiteCapacity(int suiteID, int newCapacity)
+    {
+        throw new NotImplementedException();
+    }
+
+    public void UpdateSuiteNumber(int suiteID, int newNumber)
+    {
+        suites[suiteID - 1].SuiteNumber = newNumber;
+    }
+
+    public void UpdateSuitePrice(int suiteID, PriceCategory newCategory)
+    {
+        throw new NotImplementedException();
+    }
+
+    public void UpdateSuiteType(int suiteID, SuiteType newType)
+    {
+        throw new NotImplementedException();
+    }
+
     public IEnumerable<Suite> GetAllSuites()
     {
         return suites;
@@ -36,26 +56,6 @@ public class FakeSuiteRepository : ISuiteRepository
     }
 
     public bool MakeSuiteUnavailable(int suiteID, DateTime from, DateTime to)
-    {
-        throw new NotImplementedException();
-    }
-
-    public bool UpdateSuiteCapacity(int suiteID, int newCapacity)
-    {
-        throw new NotImplementedException();
-    }
-
-    public bool UpdateSuiteNumber(int suiteID, int newNumber)
-    {
-        throw new NotImplementedException();
-    }
-
-    public bool UpdateSuitePrice(int suiteID, PriceCategory newCategory)
-    {
-        throw new NotImplementedException();
-    }
-
-    public bool UpdateSuiteType(int suiteID, SuiteType newType)
     {
         throw new NotImplementedException();
     }

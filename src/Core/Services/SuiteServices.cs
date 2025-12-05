@@ -35,6 +35,12 @@ public class SuiteServices
 
     public bool UpdateSuiteNumber(int suiteID, int newNumber)
     {
+        SuiteValidator validator = new SuiteValidator(_suiteRepository);
+        if (validator.ValidateSuiteNumber(newNumber))
+        {
+            _suiteRepository.UpdateSuiteNumber(suiteID, newNumber);
+            return true;
+        }
         return false;
     }
 

@@ -11,10 +11,10 @@ public interface ISuiteRepository
     public IEnumerable<Suite> GetOccupiedSuites();
     public Suite GetSuiteById(int id);
     public int RegisterSuite(Suite newSuite);
-    public bool UpdateSuiteNumber(int suiteID, int newNumber);
-    public bool UpdateSuiteCapacity(int suiteID, int newCapacity);
-    public bool UpdateSuiteType(int suiteID, SuiteType newType);
-    public bool UpdateSuitePrice(int suiteID, PriceCategory newCategory);
+    public void UpdateSuiteNumber(int suiteID, int newNumber);
+    public void UpdateSuiteCapacity(int suiteID, int newCapacity);
+    public void UpdateSuiteType(int suiteID, SuiteType newType);
+    public void UpdateSuitePrice(int suiteID, PriceCategory newCategory);
     public IEnumerable<PriceCategory> GetAllPriceCategories();
     public IEnumerable<SuiteType> GetAllSuiteTypes();
     public bool MakeSuiteUnavailable(int suiteID, DateTime to);
