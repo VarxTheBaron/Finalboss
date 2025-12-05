@@ -37,7 +37,7 @@ public class FakeSuiteRepository : ISuiteRepository
 
     public void UpdateSuitePrice(int suiteID, PriceCategory newCategory)
     {
-        throw new NotImplementedException();
+        suites[suiteID - 1].PriceCategory = newCategory;
     }
 
     public void UpdateSuiteType(int suiteID, SuiteType newType)

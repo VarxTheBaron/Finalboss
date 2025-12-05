@@ -68,6 +68,12 @@ public class SuiteServices
 
     public bool UpdateSuitePrice(int suiteID, PriceCategory newPrice)
     {
+        SuiteValidator validator = new SuiteValidator(_suiteRepository);
+        if (validator.ValidatePriceCategory(newPrice))
+        {
+            _suiteRepository.UpdateSuitePrice(suiteID, newPrice);
+            return true;
+        }
         return false;
     }
 

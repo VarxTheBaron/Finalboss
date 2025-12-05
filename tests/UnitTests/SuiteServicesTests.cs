@@ -85,13 +85,23 @@ public class SuiteServicesTests
         Assert.Equal(expected, actual);
     }
 
-    [Fact]
-    public void SuiteServices_Only_Allows_Reigstered_PriceCategories()
+    [Theory]
+    [InlineData(1000, true)] // exists in fake repo
+    [InlineData(100, false)]
+    [InlineData(-1, false)]
+    public void SuiteServices_Only_Allows_Reigstered_PriceCategories(decimal price, bool expected)
     {
         // Arrange
+        FakeSuiteRepository fakeRepo = new();
+        SuiteServices services = new SuiteServices(fakeRepo);
+        Suite suite = new Suite(new("Standard"), new(500m), 1001, 1);
+        int suiteID = services.RegisterSuite(suite);
 
         // Act
+        PriceCategory newPrice = new(price);
+        bool actual = services.UpdateSuitePrice(suiteID, newPrice);
 
         // Assert
+        Assert.Equal(expected, actual);
     }
 }
