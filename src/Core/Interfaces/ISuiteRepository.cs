@@ -15,8 +15,6 @@ public interface ISuiteRepository
     public void UpdateSuiteCapacity(int suiteID, int newCapacity);
     public void UpdateSuiteType(int suiteID, SuiteType newType);
     public void UpdateSuitePrice(int suiteID, PriceCategory newCategory);
-    public IEnumerable<PriceCategory> GetAllPriceCategories();
-    public IEnumerable<SuiteType> GetAllSuiteTypes();
     public bool MakeSuiteUnavailable(int suiteID, DateTime to);
     public bool MakeSuiteUnavailable(int suiteID, DateTime from, DateTime to);
 }

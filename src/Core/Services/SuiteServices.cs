@@ -5,10 +5,17 @@ namespace Core.Services;
 
 public class SuiteServices
 {
-    ISuiteRepository _suiteRepository;
-    public SuiteServices(ISuiteRepository suiteRepository)
+    private ISuiteRepository _suiteRepository;
+    private ISuiteTypeRepository _suiteTypeRepository;
+    private IPriceCategoryRepository _priceCategoryRepository;
+    private SuiteValidator _suiteValidator;
+
+    public SuiteServices(ISuiteRepository suiteRepository, ISuiteTypeRepository suiteTypeRepository, IPriceCategoryRepository priceCategoryRepository)
     {
         _suiteRepository = suiteRepository;
+        _suiteTypeRepository = suiteTypeRepository;
+        _priceCategoryRepository = priceCategoryRepository;
+        _suiteValidator = new SuiteValidator(_suiteRepository, _suiteTypeRepository, _priceCategoryRepository);
     }
     // public IEnumerable<Suite> GetAllSuites();
     // public IEnumerable<Suite> GetAvailableSuites(DateTime from, DateTime to);
@@ -26,17 +33,17 @@ public class SuiteServices
 
     public int RegisterSuite(Suite suite)
     {
-        SuiteValidator validator = new SuiteValidator(_suiteRepository);
-        if (validator.ValidateSuite(suite))
+        if (_suiteValidator.ValidateSuite(suite))
+        {
             return _suiteRepository.RegisterSuite(suite);
+        }
 
         return -1;
     }
 
     public bool UpdateSuiteNumber(int suiteID, int newNumber)
     {
-        SuiteValidator validator = new SuiteValidator(_suiteRepository);
-        if (validator.ValidateSuiteNumber(newNumber))
+        if (_suiteValidator.ValidateSuiteNumber(newNumber))
         {
             _suiteRepository.UpdateSuiteNumber(suiteID, newNumber);
             return true;
@@ -46,8 +53,7 @@ public class SuiteServices
 
     public bool UpdateSuiteCapacity(int suiteID, int newCapacity)
     {
-        SuiteValidator validator = new SuiteValidator(_suiteRepository);
-        if (validator.ValidateCapacity(newCapacity))
+        if (_suiteValidator.ValidateCapacity(newCapacity))
         {
             _suiteRepository.UpdateSuiteCapacity(suiteID, newCapacity);
             return true;
@@ -57,8 +63,7 @@ public class SuiteServices
 
     public bool UpdateSuiteType(int suiteID, SuiteType newType)
     {
-        SuiteValidator validator = new SuiteValidator(_suiteRepository);
-        if (validator.ValidateSuiteType(newType))
+        if (_suiteValidator.ValidateSuiteType(newType))
         {
             _suiteRepository.UpdateSuiteType(suiteID, newType);
             return true;
@@ -68,8 +73,7 @@ public class SuiteServices
 
     public bool UpdateSuitePrice(int suiteID, PriceCategory newPrice)
     {
-        SuiteValidator validator = new SuiteValidator(_suiteRepository);
-        if (validator.ValidatePriceCategory(newPrice))
+        if (_suiteValidator.ValidatePriceCategory(newPrice))
         {
             _suiteRepository.UpdateSuitePrice(suiteID, newPrice);
             return true;

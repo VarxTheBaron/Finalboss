@@ -7,10 +7,14 @@ namespace Core.Services;
 public class SuiteValidator
 {
     private ISuiteRepository _suiteRepository;
+    private ISuiteTypeRepository _suiteTypeRepository;
+    private IPriceCategoryRepository _priceCategoryRepository;
 
-    public SuiteValidator(ISuiteRepository repository)
+    public SuiteValidator(ISuiteRepository repository, ISuiteTypeRepository suiteTypeRepository, IPriceCategoryRepository priceCategoryRepository)
     {
         _suiteRepository = repository;
+        _suiteTypeRepository = suiteTypeRepository;
+        _priceCategoryRepository = priceCategoryRepository;
     }
 
     public bool ValidateSuite(Suite suite)
@@ -49,7 +53,7 @@ public class SuiteValidator
 
     public bool ValidatePriceCategory(PriceCategory priceCategory)
     {
-        var existingPrices = _suiteRepository.GetAllPriceCategories();
+        var existingPrices = _priceCategoryRepository.GetAllPriceCategories();
         foreach (PriceCategory pc in existingPrices)
         {
             if (pc.Price == priceCategory.Price) return true; // check if price exists in repository
@@ -60,7 +64,7 @@ public class SuiteValidator
 
     public bool ValidateSuiteType(SuiteType suiteType)
     {
-        var exisitingSuiteTypes = _suiteRepository.GetAllSuiteTypes();
+        var exisitingSuiteTypes = _suiteTypeRepository.GetAllSuiteTypes();
 
         foreach (SuiteType st in exisitingSuiteTypes)
         {

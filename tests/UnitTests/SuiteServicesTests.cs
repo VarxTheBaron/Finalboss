@@ -11,7 +11,9 @@ public class SuiteServicesTests
     {
         // Arrange
         FakeSuiteRepository fakeRepo = new();
-        SuiteServices services = new SuiteServices(fakeRepo);
+        FakeSuiteTypeRepository fakeSuiteTypes = new();
+        FakePriceCategoryRepository fakePrices = new();
+        SuiteServices services = new SuiteServices(fakeRepo, fakeSuiteTypes, fakePrices);
 
         // Act
         Suite incorrectSuite = new Suite(new("afdsgdfg"), new(0m), -100, -1);
@@ -33,7 +35,9 @@ public class SuiteServicesTests
     {
         // Arrange
         FakeSuiteRepository fakeRepo = new();
-        SuiteServices services = new SuiteServices(fakeRepo);
+        FakeSuiteTypeRepository fakeSuiteTypes = new();
+        FakePriceCategoryRepository fakePrices = new();
+        SuiteServices services = new SuiteServices(fakeRepo, fakeSuiteTypes, fakePrices);
         Suite suite = new Suite(new("Standard"), new(500m), correctSuiteNumber, 1);
         int suiteID = services.RegisterSuite(suite);
 
@@ -53,7 +57,9 @@ public class SuiteServicesTests
     {
         // Arrange
         FakeSuiteRepository fakeRepo = new();
-        SuiteServices services = new SuiteServices(fakeRepo);
+        FakeSuiteTypeRepository fakeSuiteTypes = new();
+        FakePriceCategoryRepository fakePrices = new();
+        SuiteServices services = new SuiteServices(fakeRepo, fakeSuiteTypes, fakePrices);
         Suite suite = new Suite(new("Standard"), new(500m), 1001, correctSuiteCapacity);
         int suiteID = services.RegisterSuite(suite);
 
@@ -73,7 +79,9 @@ public class SuiteServicesTests
     {
         // Arrange
         FakeSuiteRepository fakeRepo = new();
-        SuiteServices services = new SuiteServices(fakeRepo);
+        FakeSuiteTypeRepository fakeSuiteTypes = new();
+        FakePriceCategoryRepository fakePrices = new();
+        SuiteServices services = new SuiteServices(fakeRepo, fakeSuiteTypes, fakePrices);
         Suite suite = new Suite(new("Standard"), new(500m), 1001, 1);
         int suiteID = services.RegisterSuite(suite);
 
@@ -93,7 +101,9 @@ public class SuiteServicesTests
     {
         // Arrange
         FakeSuiteRepository fakeRepo = new();
-        SuiteServices services = new SuiteServices(fakeRepo);
+        FakeSuiteTypeRepository fakeSuiteTypes = new();
+        FakePriceCategoryRepository fakePrices = new();
+        SuiteServices services = new SuiteServices(fakeRepo, fakeSuiteTypes, fakePrices);
         Suite suite = new Suite(new("Standard"), new(500m), 1001, 1);
         int suiteID = services.RegisterSuite(suite);
 

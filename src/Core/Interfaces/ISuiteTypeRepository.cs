@@ -4,9 +4,9 @@ namespace Core.Interfaces;
 
 public interface ISuiteTypeRepository
 {
-    public IEnumerable<PriceCategory> GetAllSuiteTypes();
+    public IEnumerable<SuiteType> GetAllSuiteTypes();
 
-    public int AddPSuiteType(string name);
+    public int AddSuiteType(string name);
 
-    public void UpdateSuite(int priceCategoryID);
+    public void UpdateSuiteType(int suiteTypeID, string newName);
 }
