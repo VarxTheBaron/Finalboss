@@ -42,7 +42,7 @@ public class FakeSuiteRepository : ISuiteRepository
 
     public void UpdateSuiteType(int suiteID, SuiteType newType)
     {
-        throw new NotImplementedException();
+        suites[suiteID - 1].SuiteType = newType;
     }
 
     public IEnumerable<Suite> GetAllSuites()

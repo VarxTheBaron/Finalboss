@@ -64,14 +64,25 @@ public class SuiteServicesTests
         Assert.Equal(expected, actual);
     }
 
-    [Fact]
-    public void SuiteServices_Only_Allows_Reigstered_SuiteTypes()
+    [Theory]
+    [InlineData("Standard", true)] // "Standard" is added in fake repo
+    [InlineData("Deluxe", true)]
+    [InlineData("", false)]
+    [InlineData("ooga booga", false)]
+    public void SuiteServices_Only_Allows_Reigstered_SuiteTypes(string typeName, bool expected)
     {
         // Arrange
+        FakeSuiteRepository fakeRepo = new();
+        SuiteServices services = new SuiteServices(fakeRepo);
+        Suite suite = new Suite(new("Standard"), new(500m), 1001, 1);
+        int suiteID = services.RegisterSuite(suite);
 
         // Act
+        SuiteType newType = new(typeName);
+        bool actual = services.UpdateSuiteType(suiteID, newType);
 
         // Assert
+        Assert.Equal(expected, actual);
     }
 
     [Fact]

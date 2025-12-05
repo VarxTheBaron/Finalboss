@@ -64,7 +64,7 @@ public class SuiteValidator
 
         foreach (SuiteType st in exisitingSuiteTypes)
         {
-            if (st.Id == suiteType.Id && st.Name == suiteType.Name) return true; // check if specified type exist in repository
+            if (st.Name == suiteType.Name) return true; // check if specified type exist in repository
         }
 
         return false;
