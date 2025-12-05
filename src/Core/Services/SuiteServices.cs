@@ -17,19 +17,6 @@ public class SuiteServices
         _priceCategoryRepository = priceCategoryRepository;
         _suiteValidator = new SuiteValidator(_suiteRepository, _suiteTypeRepository, _priceCategoryRepository);
     }
-    // public IEnumerable<Suite> GetAllSuites();
-    // public IEnumerable<Suite> GetAvailableSuites(DateTime from, DateTime to);
-    // public IEnumerable<Suite> GetAvailableSuites(DateTime to);
-    // public IEnumerable<Suite> GetOccupiedSuites();
-    // public Suite GetSuiteById(int id);
-    // public int RegisterSuite(Suite newSuite);
-    // public bool UpdateSuiteNumber(int suiteID, int newNumber);
-    // public bool UpdateSuiteCapacity(int suiteID, int newCapacity);
-    // public bool UpdateSuiteType(int suiteID, SuiteType newType);
-    // public bool UpdateSuitePrice(int suiteID, PriceCategory newCategory);
-    // public IEnumerable<PriceCategory> GetAllPriceCategories();
-    // public bool MakeSuiteUnavailable(int suiteID, DateTime to);
-    // public bool MakeSuiteUnavailable(int suiteID, DateTime from, DateTime to);
 
     public int RegisterSuite(Suite suite)
     {
@@ -80,5 +67,13 @@ public class SuiteServices
         }
         return false;
     }
+
+    public IEnumerable<Suite> GetAllSuites() => _suiteRepository.GetAllSuites();
+    public IEnumerable<Suite> GetAvailableSuites(DateTime to) => _suiteRepository.GetAvailableSuites(to);
+    public IEnumerable<Suite> GetAvailableSuites(DateTime from, DateTime to) => _suiteRepository.GetAvailableSuites(from, to);
+    public IEnumerable<Suite> GetOccupiedSuites() => _suiteRepository.GetOccupiedSuites();
+    public Suite GetSuiteByID(int id) => _suiteRepository.GetSuiteById(id);
+    public bool MakeSuiteUnavailable(int id, DateTime to) => _suiteRepository.MakeSuiteUnavailable(id, to);
+    public bool MakeSuiteUnavailable(int id, DateTime from, DateTime to) => _suiteRepository.MakeSuiteUnavailable(id, from, to);
 
 }
