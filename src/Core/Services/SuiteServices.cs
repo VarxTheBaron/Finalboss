@@ -44,8 +44,14 @@ public class SuiteServices
         return false;
     }
 
-    public bool UpdateSuiteCapacity(int SuiteID, int newCapacity)
+    public bool UpdateSuiteCapacity(int suiteID, int newCapacity)
     {
+        SuiteValidator validator = new SuiteValidator(_suiteRepository);
+        if (validator.ValidateCapacity(newCapacity))
+        {
+            _suiteRepository.UpdateSuiteCapacity(suiteID, newCapacity);
+            return true;
+        }
         return false;
     }
 

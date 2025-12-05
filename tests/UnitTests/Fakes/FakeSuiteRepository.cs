@@ -27,7 +27,7 @@ public class FakeSuiteRepository : ISuiteRepository
 
     public void UpdateSuiteCapacity(int suiteID, int newCapacity)
     {
-        throw new NotImplementedException();
+        suites[suiteID - 1].SuiteCapacity = newCapacity;
     }
 
     public void UpdateSuiteNumber(int suiteID, int newNumber)

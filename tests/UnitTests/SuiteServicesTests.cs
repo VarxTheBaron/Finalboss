@@ -44,14 +44,24 @@ public class SuiteServicesTests
         Assert.Equal(expected, actual);
     }
 
-    [Fact]
-    public void SuiteServices_Validates_SuiteCapacity_Correctly()
+    [Theory]
+    [InlineData(1, 1, true)]
+    [InlineData(1, 2, true)]
+    [InlineData(1, 0, false)]
+    [InlineData(1, -1, false)]
+    public void SuiteServices_Validates_SuiteCapacity_Correctly(int correctSuiteCapacity, int updatedSuiteCapacity, bool expected)
     {
         // Arrange
+        FakeSuiteRepository fakeRepo = new();
+        SuiteServices services = new SuiteServices(fakeRepo);
+        Suite suite = new Suite(new("Standard"), new(500m), 1001, correctSuiteCapacity);
+        int suiteID = services.RegisterSuite(suite);
 
         // Act
+        bool actual = services.UpdateSuiteCapacity(suiteID, updatedSuiteCapacity);
 
-        // Assert
+        // Assert        
+        Assert.Equal(expected, actual);
     }
 
     [Fact]
