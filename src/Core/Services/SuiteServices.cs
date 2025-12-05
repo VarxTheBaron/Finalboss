@@ -9,6 +9,7 @@ public class SuiteServices
     private ISuiteTypeRepository _suiteTypeRepository;
     private IPriceCategoryRepository _priceCategoryRepository;
     private SuiteValidator _suiteValidator;
+    private PriceCategoryValidator _priceCategoryValidator;
 
     public SuiteServices(ISuiteRepository suiteRepository, ISuiteTypeRepository suiteTypeRepository, IPriceCategoryRepository priceCategoryRepository)
     {
@@ -16,6 +17,7 @@ public class SuiteServices
         _suiteTypeRepository = suiteTypeRepository;
         _priceCategoryRepository = priceCategoryRepository;
         _suiteValidator = new SuiteValidator(_suiteRepository, _suiteTypeRepository, _priceCategoryRepository);
+        _priceCategoryValidator = new PriceCategoryValidator(_priceCategoryRepository);
     }
 
     public int RegisterSuite(Suite suite)
@@ -60,7 +62,7 @@ public class SuiteServices
 
     public bool UpdateSuitePrice(int suiteID, PriceCategory newPrice)
     {
-        if (_suiteValidator.ValidatePriceCategory(newPrice))
+        if (_priceCategoryValidator.PriceCategoryExists(newPrice))
         {
             _suiteRepository.UpdateSuitePrice(suiteID, newPrice);
             return true;

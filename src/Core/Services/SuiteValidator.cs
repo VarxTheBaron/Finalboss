@@ -20,10 +20,12 @@ public class SuiteValidator
     public bool ValidateSuite(Suite suite)
     {
         if (!ValidateCapacity(suite.SuiteCapacity)) return false;
-        else if (!ValidateSuiteNumber(suite.SuiteNumber)) return false;
-        else if (!ValidatePriceCategory(suite.PriceCategory)) return false;
-        else if (!ValidateSuiteType(suite.SuiteType)) return false;
+        if (!ValidateSuiteNumber(suite.SuiteNumber)) return false;
+        if (!ValidatePriceCategory(suite.PriceCategory)) return false;
+        if (!ValidateSuiteType(suite.SuiteType)) return false;
+        Console.WriteLine("TYPE PASSED");
 
+        Console.WriteLine("VALIDATING SUITE RETURNS TRUE");
         return true;
     }
 
@@ -53,13 +55,8 @@ public class SuiteValidator
 
     public bool ValidatePriceCategory(PriceCategory priceCategory)
     {
-        var existingPrices = _priceCategoryRepository.GetAllPriceCategories();
-        foreach (PriceCategory pc in existingPrices)
-        {
-            if (pc.Price == priceCategory.Price) return true; // check if price exists in repository
-        }
-
-        return false;
+        PriceCategoryValidator priceCategoryValidator = new(_priceCategoryRepository);
+        return priceCategoryValidator.PriceCategoryExists(priceCategory);
     }
 
     public bool ValidateSuiteType(SuiteType suiteType)
