@@ -2,7 +2,17 @@ namespace Core.Models;
 
 public class PriceCategory : Entity
 {
-    public decimal Price { get; set; }
+    public decimal Price
+    {
+        get;
+        set
+        {
+            if (value >= 0)
+                field = value;
+            else
+                field = 0;
+        }
+    }
 
     [Obsolete("For Dapper only")]
     public PriceCategory()
@@ -11,7 +21,6 @@ public class PriceCategory : Entity
 
     public PriceCategory(decimal price)
     {
-        if (price >= 0)
-            Price = price;
+        Price = price;
     }
 }
