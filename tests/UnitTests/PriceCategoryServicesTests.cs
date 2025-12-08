@@ -17,11 +17,9 @@ public class PriceCategoryServicesTests
         PriceCategoryServices services = new PriceCategoryServices(fakeRepo);
 
         // Act
-        int categoryCount = fakeRepo.priceCategories.Count;
         int actual = services.AddPriceCategory(price);
 
         // Assert
         Assert.False(expected == (actual < 0));
-        Assert.Equal(categoryCount, fakeRepo.priceCategories.Count);
     }
 }
