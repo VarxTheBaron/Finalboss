@@ -14,7 +14,8 @@ public class SuiteTypeServices
 
     public int AddSuiteType(string name)
     {
-        if (!ValidateSuiteTypeName(name) || SuiteTypeExists(name))
+        SuiteTypeValidator validator = new(_suiteTypeRepository);
+        if (!validator.ValidateSuiteTypeName(name) || validator.SuiteTypeExists(name))
         {
             return -1;
         }
@@ -24,7 +25,8 @@ public class SuiteTypeServices
 
     public bool UpdateSuiteType(int suiteTypeID, string newName)
     {
-        if (!ValidateSuiteTypeName(newName) || SuiteTypeExists(newName))
+        SuiteTypeValidator validator = new(_suiteTypeRepository);
+        if (!validator.ValidateSuiteTypeName(newName) || validator.SuiteTypeExists(newName))
         {
             return false;
         }
@@ -34,25 +36,4 @@ public class SuiteTypeServices
     }
 
     public IEnumerable<SuiteType> GetAllSuiteTypes() => _suiteTypeRepository.GetAllSuiteTypes();
-
-    private bool ValidateSuiteTypeName(string name)
-    {
-        if (string.IsNullOrWhiteSpace(name))
-        {
-            return false;
-        }
-
-        return true;
-    }
-
-    private bool SuiteTypeExists(string name)
-    {
-        IEnumerable<SuiteType> suiteTypes = _suiteTypeRepository.GetAllSuiteTypes();
-        foreach (SuiteType st in suiteTypes)
-        {
-            if (name == st.Name) return true;
-        }
-
-        return false;
-    }
 }
