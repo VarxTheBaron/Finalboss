@@ -1,3 +1,4 @@
+using System.Diagnostics.CodeAnalysis;
 using Core.Interfaces;
 using Core.Models;
 
@@ -13,7 +14,12 @@ public class SuiteTypeServices
 
     public int AddSuiteType(string name)
     {
-        return -1;
+        if (!ValidateSuiteTypeName(name) || SuiteTypeExists(name))
+        {
+            return -1;
+        }
+
+        return _suiteTypeRepository.AddSuiteType(name);
     }
 
     public bool UpdateSuiteType(int suiteTypeID, string newName)
@@ -22,4 +28,25 @@ public class SuiteTypeServices
     }
 
     public IEnumerable<SuiteType> GetAllSuiteTypes() => _suiteTypeRepository.GetAllSuiteTypes();
+
+    private bool ValidateSuiteTypeName(string name)
+    {
+        if (string.IsNullOrWhiteSpace(name))
+        {
+            return false;
+        }
+
+        return true;
+    }
+
+    private bool SuiteTypeExists(string name)
+    {
+        IEnumerable<SuiteType> suiteTypes = _suiteTypeRepository.GetAllSuiteTypes();
+        foreach (SuiteType st in suiteTypes)
+        {
+            if (name == st.Name) return true;
+        }
+
+        return false;
+    }
 }
