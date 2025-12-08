@@ -6,7 +6,14 @@ namespace UnitTests.Fakes;
 
 public class FakeBookingRepository : IBookingRepository
 {
-    public List<Booking> bookings = [];
+    public List<Booking> bookings = [new()];
+
+    private FakeGuestBookingRepository _fakeGuestBookingRepository;
+
+    public FakeBookingRepository(FakeGuestBookingRepository fakeGuestBookingRepository)
+    {
+        _fakeGuestBookingRepository = fakeGuestBookingRepository;
+    }
 
     public int AddBooking(Booking booking)
     {
