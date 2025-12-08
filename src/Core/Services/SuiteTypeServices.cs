@@ -24,7 +24,13 @@ public class SuiteTypeServices
 
     public bool UpdateSuiteType(int suiteTypeID, string newName)
     {
-        return false;
+        if (!ValidateSuiteTypeName(newName) || SuiteTypeExists(newName))
+        {
+            return false;
+        }
+
+        _suiteTypeRepository.UpdateSuiteType(suiteTypeID, newName);
+        return true;
     }
 
     public IEnumerable<SuiteType> GetAllSuiteTypes() => _suiteTypeRepository.GetAllSuiteTypes();

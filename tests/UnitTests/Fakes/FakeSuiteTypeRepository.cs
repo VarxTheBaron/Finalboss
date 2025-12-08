@@ -20,6 +20,6 @@ public class FakeSuiteTypeRepository : ISuiteTypeRepository
 
     public void UpdateSuiteType(int suiteTypeID, string newName)
     {
-        suiteTypes[suiteTypeID].Name = newName;
+        suiteTypes[suiteTypeID - 1].Name = newName;
     }
 }
