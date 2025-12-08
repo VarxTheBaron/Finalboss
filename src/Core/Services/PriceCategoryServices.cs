@@ -22,5 +22,10 @@ public class PriceCategoryServices
         return _priceCategoryRepository.AddPriceCategory(price);
     }
 
+    public bool UpdatePriceCategory(int id, decimal newPrice)
+    {
+        return true;
+    }
+
     public IEnumerable<PriceCategory> GetAllPriceCategories() => _priceCategoryRepository.GetAllPriceCategories();
 }
