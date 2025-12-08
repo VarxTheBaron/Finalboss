@@ -1,6 +1,14 @@
+using Core.Models;
+
 namespace Core.Interfaces;
 
 public interface IBookingRepository
 {
-
+    public IEnumerable<Booking> GetAllBookings();
+    public IEnumerable<Booking> GetLateCheckInBookings();
+    public IEnumerable<Booking> GetCheckedInBookings();
+    public IEnumerable<Booking> GetFutureBookings();
+    public IEnumerable<Booking> GetBookingsByGuestID(int guestID);
+    public Booking GetBookingByID(int bookingID);
+    public void CheckIn(int bookingID);
 }
