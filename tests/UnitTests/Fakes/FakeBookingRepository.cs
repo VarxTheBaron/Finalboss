@@ -6,7 +6,9 @@ namespace UnitTests.Fakes;
 
 public class FakeBookingRepository : IBookingRepository
 {
-    public List<Booking> bookings = [new()];
+    public List<Booking> bookings = [
+        new(1, 500m, 1, DateTime.Today, DateTime.Today.AddDays(1), BookingStatus.Booked),
+        new(1, 500m, 1, DateTime.Today.AddDays(5), DateTime.Today.AddDays(7), BookingStatus.Booked)];
 
     private FakeGuestBookingRepository _fakeGuestBookingRepository;
 
