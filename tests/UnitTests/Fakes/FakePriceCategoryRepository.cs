@@ -20,6 +20,6 @@ public class FakePriceCategoryRepository : IPriceCategoryRepository
 
     public void UpdatePriceCategory(int priceCategoryID, decimal updatedPrice)
     {
-        priceCategories[priceCategoryID].Price = updatedPrice;
+        priceCategories[priceCategoryID - 1].Price = updatedPrice;
     }
 }

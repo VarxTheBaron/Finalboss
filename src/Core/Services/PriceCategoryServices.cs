@@ -24,6 +24,13 @@ public class PriceCategoryServices
 
     public bool UpdatePriceCategory(int id, decimal newPrice)
     {
+        PriceCategoryValidator validator = new(_priceCategoryRepository);
+        if (!validator.ValidatePrice(newPrice))
+        {
+            return false;
+        }
+
+        _priceCategoryRepository.UpdatePriceCategory(id, newPrice);
         return true;
     }
 
