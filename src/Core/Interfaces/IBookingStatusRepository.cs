@@ -4,5 +4,5 @@ namespace Core.Interfaces;
 
 public interface IBookingStatusRepository
 {
-    public IEnumerable<SuiteType> GetAllBookingStatuses();
+    public IEnumerable<BookingStatusModel> GetAllBookingStatuses();
 }
