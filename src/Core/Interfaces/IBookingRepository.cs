@@ -12,4 +12,6 @@ public interface IBookingRepository
     public Booking GetBookingByID(int bookingID);
     public int AddBooking(Booking booking);
     public void CheckIn(int bookingID);
+    public void CheckOut(int bookingID);
+    public void CancelBooking(int bookingID);
 }
