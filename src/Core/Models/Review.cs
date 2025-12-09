@@ -10,14 +10,14 @@ public class Review : Entity
     {
     }
 
-    public Review(decimal score, string reviewText)
+    public Review(decimal score, string reviewText) : this(score)
     {
         ReviewText = reviewText;
-        Score = score;
     }
 
-    public Review(decimal score) : this(score, "")
+    public Review(decimal score)
     {
+        Score = score;
     }
 
 
