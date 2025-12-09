@@ -16,6 +16,7 @@ public class BookingValidator
     {
         if (!ValidatePrice(booking.Price)) return false;
         else if (!ValidateStartEndDates(booking)) return false;
+        else if (!ValidateSuite(booking)) return false;
 
         return true;
     }
@@ -32,5 +33,10 @@ public class BookingValidator
         if (bookingSpan.TotalDays < 1) return false;
 
         return true;
+    }
+
+    private bool ValidateSuite(Booking booking)
+    {
+        return false;
     }
 }
