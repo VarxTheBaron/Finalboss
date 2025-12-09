@@ -34,9 +34,23 @@ public class BookingServicesTests
     public void BookingServices_Validates_Start_And_End_of_Booking()
     {
         // Arrange
+        FakeBookingRepository fakeRepo = new();
+        BookingServices services = new(fakeRepo, fakeRepo);
+        int oldBookingCount = fakeRepo.bookings.Count;
 
-        // Act
+        int suiteID = 1, responsibleGuestID = 1;
+        DateTime start = DateTime.Today;
+        DateTime end = start.AddDays(-10);
+        decimal price = 1000;
+
+        Booking myBooking = new(suiteID, price, responsibleGuestID, start, end);
+
+        // Act        
+        int newID = services.AddBooking(myBooking);
+        int newBookingCount = fakeRepo.bookings.Count;
 
         // Assert
+        Assert.True(newID < 0);
+        Assert.Equal(oldBookingCount, newBookingCount);
     }
 }
