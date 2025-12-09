@@ -55,4 +55,30 @@ public class BookingServicesTests
         Assert.True(newID < 0);
         Assert.Equal(oldBookingCount, newBookingCount);
     }
+
+    [Fact]
+    public void BookingServices_Disallows_Booking_Non_Existant_Suites()
+    {
+        // Arrange    
+        FakeBookingRepository fakeRepo = new();
+        FakeSuiteRepository fakeSuiteRepo = new();
+        BookingServices services = new(fakeRepo, fakeRepo, fakeSuiteRepo);
+        int oldBookingCount = fakeRepo.bookings.Count;
+
+        // suiteID is set to ridonkulous so it shouldn't ever work
+        int suiteID = int.MaxValue, responsibleGuestID = 1;
+        DateTime start = DateTime.Today;
+        DateTime end = start.AddDays(10);
+        decimal price = 1000;
+
+        Booking myBooking = new(suiteID, price, responsibleGuestID, start, end);
+
+        // Act
+        int newID = services.AddBooking(myBooking);
+        int newBookingCount = fakeRepo.bookings.Count;
+
+        // Assert
+        Assert.True(newID < 0);
+        Assert.Equal(oldBookingCount, newBookingCount);
+    }
 }
