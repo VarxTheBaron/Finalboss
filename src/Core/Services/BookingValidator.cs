@@ -19,7 +19,7 @@ public class BookingValidator
 
     private bool ValidateStartEndDates(Booking booking)
     {
-        TimeSpan bookingSpan = booking.StartDate - booking.EndDate;
+        TimeSpan bookingSpan = booking.EndDate - booking.StartDate;
 
         if (bookingSpan.TotalDays < 1) return false;
 
