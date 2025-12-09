@@ -26,7 +26,7 @@ public class Guest : Entity
         }
     }
 
-    public string Phone
+    public string? Phone
     {
         get;
         set
@@ -38,11 +38,14 @@ public class Guest : Entity
         }
     }
 
-    public string Email
+    public string? Email
     {
         get;
         set
         {
+            if (string.IsNullOrWhiteSpace(value))
+                return;
+
             if (value.Contains('@'))
             {
                 field = value;
