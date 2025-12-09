@@ -29,4 +29,14 @@ public class BookingServicesTests
         Assert.True(newID < 0);
         Assert.Equal(oldBookingCount, newBookingCount);
     }
+
+    [Fact]
+    public void BookingServices_Validates_Start_And_End_of_Booking()
+    {
+        // Arrange
+
+        // Act
+
+        // Assert
+    }
 }
