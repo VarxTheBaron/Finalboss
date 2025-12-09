@@ -23,9 +23,7 @@ public class SuiteValidator
         if (!ValidateSuiteNumber(suite.SuiteNumber)) return false;
         if (!ValidatePriceCategory(suite.PriceCategory)) return false;
         if (!ValidateSuiteType(suite.SuiteType)) return false;
-        Console.WriteLine("TYPE PASSED");
 
-        Console.WriteLine("VALIDATING SUITE RETURNS TRUE");
         return true;
     }
 
