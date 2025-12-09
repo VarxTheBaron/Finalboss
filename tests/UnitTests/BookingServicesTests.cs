@@ -26,6 +26,7 @@ public class BookingServicesTests
         int newBookingCount = fakeRepo.bookings.Count;
 
         // Asset
+        Assert.True(newID < 0);
         Assert.Equal(oldBookingCount, newBookingCount);
     }
 }
