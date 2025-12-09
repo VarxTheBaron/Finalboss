@@ -1,9 +1,17 @@
+using Core.Interfaces;
 using Core.Models;
 
 namespace Core.Services;
 
 public class BookingValidator
 {
+    ISuiteRepository _suiteRepository;
+
+    public BookingValidator(ISuiteRepository suiteRepository)
+    {
+        _suiteRepository = suiteRepository;
+    }
+
     public bool ValidateBooking(Booking booking)
     {
         if (!ValidatePrice(booking.Price)) return false;

@@ -18,7 +18,7 @@ public class BookingServices
 
     public int AddBooking(Booking booking)
     {
-        BookingValidator validator = new();
+        BookingValidator validator = new(_suiteRepository);
 
         if (!validator.ValidateBooking(booking))
         {
