@@ -65,6 +65,10 @@ public class BookingServicesTests
         BookingServices services = new(fakeRepo, fakeRepo, fakeSuiteRepo);
         int oldBookingCount = fakeRepo.bookings.Count;
 
+        //Register suites
+        fakeSuiteRepo.RegisterSuite(new Suite(new SuiteType("Standard"), new PriceCategory(500m), 1, 1));
+        fakeSuiteRepo.RegisterSuite(new Suite(new SuiteType("Standard"), new PriceCategory(500m), 2, 1));
+
         // suiteID is set to ridonkulous so it shouldn't ever work
         int suiteID = int.MaxValue, responsibleGuestID = 1;
         DateTime start = DateTime.Today;
