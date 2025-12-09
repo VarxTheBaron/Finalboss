@@ -18,26 +18,26 @@ public class Booking : Entity
     {
     }
 
-    public Booking(int suiteID, PriceCategory priceCategory, int responsibleGuestID, DateTime start, DateTime end, BookingStatus bookingStatus, string notes) : this(suiteID, priceCategory.Price, responsibleGuestID, start, end, bookingStatus, notes)
+    public Booking(int suiteID, PriceCategory priceCategory, int responsibleGuestID, DateTime start, DateTime end, string notes) : this(suiteID, priceCategory.Price, responsibleGuestID, start, end, notes)
     {
     }
 
-    public Booking(int suiteID, PriceCategory priceCategory, int responsibleGuestID, DateTime start, DateTime end, BookingStatus bookingStatus) : this(suiteID, priceCategory.Price, responsibleGuestID, start, end, bookingStatus, "")
+    public Booking(int suiteID, PriceCategory priceCategory, int responsibleGuestID, DateTime start, DateTime end) : this(suiteID, priceCategory.Price, responsibleGuestID, start, end, "")
     {
     }
 
-    public Booking(int suiteID, decimal specialPrice, int responsibleGuestID, DateTime start, DateTime end, BookingStatus bookingStatus) : this(suiteID, specialPrice, responsibleGuestID, start, end, bookingStatus, "")
+    public Booking(int suiteID, decimal specialPrice, int responsibleGuestID, DateTime start, DateTime end) : this(suiteID, specialPrice, responsibleGuestID, start, end, "")
     {
     }
 
-    public Booking(int suiteID, decimal specialPrice, int responsibleGuestID, DateTime start, DateTime end, BookingStatus bookingStatus, string notes)
+    public Booking(int suiteID, decimal specialPrice, int responsibleGuestID, DateTime start, DateTime end, string notes)
     {
         SuiteID = suiteID;
         Price = specialPrice;
         ResponsibleGuestID = responsibleGuestID;
         StartDate = start;
         EndDate = end;
-        BookingStatus = bookingStatus;
+        BookingStatus = BookingStatus.Booked;
         Notes = notes;
     }
 
