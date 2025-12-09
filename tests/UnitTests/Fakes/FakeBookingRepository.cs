@@ -4,18 +4,11 @@ using Core.Enums;
 
 namespace UnitTests.Fakes;
 
-public class FakeBookingRepository : IBookingRepository
+public class FakeBookingRepository : IBookingRepository, IGuestBookingRepository
 {
     public List<Booking> bookings = [
         new(1, 500m, 1, DateTime.Today, DateTime.Today.AddDays(1), BookingStatus.Booked),
         new(1, 500m, 1, DateTime.Today.AddDays(5), DateTime.Today.AddDays(7), BookingStatus.Booked)];
-
-    private FakeGuestBookingRepository _fakeGuestBookingRepository;
-
-    public FakeBookingRepository(FakeGuestBookingRepository fakeGuestBookingRepository)
-    {
-        _fakeGuestBookingRepository = fakeGuestBookingRepository;
-    }
 
     public int AddBooking(Booking booking)
     {
@@ -64,6 +57,21 @@ public class FakeBookingRepository : IBookingRepository
     }
 
     public IEnumerable<Booking> GetLateCheckInBookings()
+    {
+        throw new NotImplementedException();
+    }
+
+    public IEnumerable<Guest> GetGuestsFromBooking(int bookingID)
+    {
+        throw new NotImplementedException();
+    }
+
+    public void AddGuestToBooking(int bookingID, int guestID)
+    {
+        throw new NotImplementedException();
+    }
+
+    public void RemoveGuestFromBooking(int bookingID, int guestID)
     {
         throw new NotImplementedException();
     }
