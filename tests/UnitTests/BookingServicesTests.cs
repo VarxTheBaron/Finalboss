@@ -1,3 +1,7 @@
+using Core.Models;
+using Core.Services;
+using UnitTests.Fakes;
+
 namespace UnitTests;
 
 public class BookingServicesTests
@@ -6,9 +10,20 @@ public class BookingServicesTests
     public void BookingServices_Does_Not_Allow_Negative_Prices()
     {
         // Arrange
+        FakeBookingRepository fakeRepo = new();
+        BookingServices services = new(fakeRepo, fakeRepo);
+
+        int suiteID = 1, responsibleGuestID = 1;
+        DateTime start = DateTime.Today;
+        DateTime end = start.AddDays(10);
+        decimal price = -100;
+
+        Booking myBooking = new(suiteID, price, responsibleGuestID, start, end);
 
         // Act
+        int newID = services.AddBooking(myBooking);
 
         // Asset
+        Assert.True(newID < 0);
     }
 }
