@@ -37,6 +37,8 @@ public class BookingValidator
 
     private bool ValidateSuite(Booking booking)
     {
-        return false;
+        if (!_suiteRepository.SuiteExists(booking.SuiteID)) return false;
+
+        return true;
     }
 }
