@@ -79,4 +79,12 @@ public class FakeSuiteRepository : ISuiteRepository
     {
         throw new NotImplementedException();
     }
+
+    public bool SuiteExists(int suiteID)
+    {
+        if (suites.Count > 0 && suiteID <= suites.Count)
+            return true;
+        else
+            return false;
+    }
 }

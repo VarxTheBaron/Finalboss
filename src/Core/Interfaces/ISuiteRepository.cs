@@ -10,6 +10,7 @@ public interface ISuiteRepository
     public IEnumerable<Suite> GetAvailableSuites(DateTime to);
     public IEnumerable<Suite> GetOccupiedSuites();
     public Suite GetSuiteById(int id);
+    public bool SuiteExists(int suiteID);
     public int RegisterSuite(Suite newSuite);
     public void UpdateSuiteNumber(int suiteID, int newNumber);
     public void UpdateSuiteCapacity(int suiteID, int newCapacity);
