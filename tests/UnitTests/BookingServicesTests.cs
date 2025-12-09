@@ -11,7 +11,8 @@ public class BookingServicesTests
     {
         // Arrange
         FakeBookingRepository fakeRepo = new();
-        BookingServices services = new(fakeRepo, fakeRepo);
+        FakeSuiteRepository fakeSuiteRepo = new();
+        BookingServices services = new(fakeRepo, fakeRepo, fakeSuiteRepo);
         int oldBookingCount = fakeRepo.bookings.Count;
 
         int suiteID = 1, responsibleGuestID = 1;
@@ -35,7 +36,8 @@ public class BookingServicesTests
     {
         // Arrange
         FakeBookingRepository fakeRepo = new();
-        BookingServices services = new(fakeRepo, fakeRepo);
+        FakeSuiteRepository fakeSuiteRepo = new();
+        BookingServices services = new(fakeRepo, fakeRepo, fakeSuiteRepo);
         int oldBookingCount = fakeRepo.bookings.Count;
 
         int suiteID = 1, responsibleGuestID = 1;

@@ -7,11 +7,13 @@ public class BookingServices
 {
     IBookingRepository _bookingRepository;
     IGuestBookingRepository _guestBookingRepository;
+    ISuiteRepository _suiteRepository;
 
-    public BookingServices(IBookingRepository bookingRepository, IGuestBookingRepository guestBookingRepository)
+    public BookingServices(IBookingRepository bookingRepository, IGuestBookingRepository guestBookingRepository, ISuiteRepository suiteRepository)
     {
         _bookingRepository = bookingRepository;
         _guestBookingRepository = guestBookingRepository;
+        _suiteRepository = suiteRepository;
     }
 
     public int AddBooking(Booking booking)
