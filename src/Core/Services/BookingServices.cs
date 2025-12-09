@@ -16,6 +16,13 @@ public class BookingServices
 
     public int AddBooking(Booking booking)
     {
+        BookingValidator validator = new();
+
+        if (!validator.ValidateBooking(booking))
+        {
+            return -1;
+        }
+
         return _bookingRepository.AddBooking(booking);
     }
 }
