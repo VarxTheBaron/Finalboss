@@ -12,6 +12,7 @@ public class BookingServicesTests
         // Arrange
         FakeBookingRepository fakeRepo = new();
         BookingServices services = new(fakeRepo, fakeRepo);
+        int oldBookingCount = fakeRepo.bookings.Count;
 
         int suiteID = 1, responsibleGuestID = 1;
         DateTime start = DateTime.Today;
@@ -22,8 +23,9 @@ public class BookingServicesTests
 
         // Act
         int newID = services.AddBooking(myBooking);
+        int newBookingCount = fakeRepo.bookings.Count;
 
         // Asset
-        Assert.True(newID < 0);
+        Assert.Equal(oldBookingCount, newBookingCount);
     }
 }
