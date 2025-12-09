@@ -7,6 +7,7 @@ public class BookingValidator
     public bool ValidateBooking(Booking booking)
     {
         if (!ValidatePrice(booking.Price)) return false;
+        else if (!ValidateStartEndDates(booking)) return false;
 
         return true;
     }
@@ -14,5 +15,14 @@ public class BookingValidator
     private bool ValidatePrice(decimal price)
     {
         return price >= 0;
+    }
+
+    private bool ValidateStartEndDates(Booking booking)
+    {
+        TimeSpan bookingSpan = booking.StartDate - booking.EndDate;
+
+        if (bookingSpan.TotalDays < 1) return false;
+
+        return true;
     }
 }
