@@ -28,14 +28,15 @@ public class BookingServices
         return _bookingRepository.AddBooking(booking);
     }
 
-    public void AddGuestToBooking(int bookingID, int guestID)
+    public bool AddGuestToBooking(int bookingID, int guestID)
     {
         if (GuestIsOnBooking(bookingID, guestID))
         {
-            return;
+            return false;
         }
 
         _guestBookingRepository.AddGuestToBooking(bookingID, guestID);
+        return true;
     }
 
     private bool GuestIsOnBooking(int bookingID, int guestID)

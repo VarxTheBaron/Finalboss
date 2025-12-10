@@ -104,9 +104,10 @@ public class BookingServicesTests
 
         // Act
         int oldGuestCount = fakeRepo.guestsBookings.Count;
-        services.AddGuestToBooking(bookingID, responsibleGuestID); // ReponsibleGuestID should've been added from adding the booking
+        bool acutal = services.AddGuestToBooking(bookingID, responsibleGuestID); // ReponsibleGuestID should've been added from adding the booking
 
         // Assert
         Assert.Equal(oldGuestCount, fakeRepo.guestsBookings.Count);
+        Assert.False(acutal);
     }
 }
