@@ -27,4 +27,26 @@ public class BookingServices
 
         return _bookingRepository.AddBooking(booking);
     }
+
+    public void AddGuestToBooking(int bookingID, int guestID)
+    {
+        if (GuestIsOnBooking(bookingID, guestID))
+        {
+            return;
+        }
+
+        _guestBookingRepository.AddGuestToBooking(bookingID, guestID);
+    }
+
+    private bool GuestIsOnBooking(int bookingID, int guestID)
+    {
+        IEnumerable<Guest> guests = _guestBookingRepository.GetGuestsFromBooking(bookingID);
+
+        foreach (Guest guest in guests)
+        {
+            if (guestID == guest.Id) return true;
+        }
+
+        return false;
+    }
 }
