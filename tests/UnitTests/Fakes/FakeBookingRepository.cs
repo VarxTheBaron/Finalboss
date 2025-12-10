@@ -84,4 +84,16 @@ public class FakeBookingRepository : IBookingRepository, IGuestBookingRepository
     {
         throw new NotImplementedException();
     }
+
+    public IEnumerable<Booking> GetBookingsBySuiteID(int suiteID)
+    {
+        List<Booking> suiteBookings = [];
+
+        foreach (Booking b in bookings)
+        {
+            suiteBookings.Add(b);
+        }
+
+        return suiteBookings;
+    }
 }

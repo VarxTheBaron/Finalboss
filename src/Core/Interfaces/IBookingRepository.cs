@@ -9,6 +9,7 @@ public interface IBookingRepository
     public IEnumerable<Booking> GetCheckedInBookings();
     public IEnumerable<Booking> GetFutureBookings();
     public IEnumerable<Booking> GetBookingsByGuestID(int guestID);
+    public IEnumerable<Booking> GetBookingsBySuiteID(int suiteID);
     public Booking GetBookingByID(int bookingID);
     public int AddBooking(Booking booking);
     public void CheckIn(int bookingID);
