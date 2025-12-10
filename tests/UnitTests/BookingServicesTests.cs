@@ -85,4 +85,28 @@ public class BookingServicesTests
         Assert.True(newID < 0);
         Assert.Equal(oldBookingCount, newBookingCount);
     }
+
+    [Fact]
+    public void BookingServices_Checks_If_Guest_Is_Already_Reigstered_On_A_Booking()
+    {
+        // Arrange
+        FakeBookingRepository fakeRepo = new();
+        FakeSuiteRepository fakeSuiteRepo = new();
+        BookingServices services = new(fakeRepo, fakeRepo, fakeSuiteRepo);
+
+        int suiteID = 1, responsibleGuestID = 0; // default ID
+        DateTime start = DateTime.Today;
+        DateTime end = start.AddDays(10);
+        decimal price = 1000;
+
+        Booking myBooking = new(suiteID, price, responsibleGuestID, start, end);
+        int bookingID = services.AddBooking(myBooking);
+
+        // Act
+        int oldGuestCount = fakeRepo.guestsBookings.Count;
+        services.AddGuestToBooking(bookingID, responsibleGuestID); // ReponsibleGuestID should've been added from adding the booking
+
+        // Assert
+        Assert.Equal(oldGuestCount, fakeRepo.guestsBookings.Count);
+    }
 }
