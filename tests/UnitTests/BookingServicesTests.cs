@@ -112,31 +112,28 @@ public class BookingServicesTests
     }
 
     [Fact]
-    public void BookingServices_Does_Not_Book_Same_Suite_Twice_At_The_Same_Time()
+    public void BookingServices_Does_Not_Allow_Double_Bookings()
     {
         // Arrange
         FakeBookingRepository fakeRepo = new();
         FakeSuiteRepository fakeSuiteRepo = new();
         BookingServices services = new(fakeRepo, fakeRepo, fakeSuiteRepo);
 
-        DateTime start = DateTime.Today;
+        DateTime start = DateTime.Today.AddDays(20);
         DateTime end = start.AddDays(10);
         decimal price = 1000;
-        Booking booking = new(1, price, 1, start, end);
         Booking futureBooking = new(1, price, 1, start.AddDays(5), end.AddDays(5));
-        Booking furtherFutureBooking = new(1, price, 1, end, end.AddDays(5));
+        Booking booking = new(1, price, 1, start, end);
+        Booking furtherFutureBooking = new(1, price, 1, end.AddDays(5), end.AddDays(10));
 
         // Act
-        int bookingID = services.AddBooking(booking);
         int futureBookingID = services.AddBooking(futureBooking);
+        int bookingID = services.AddBooking(booking);
         int furtherFutureBookingID = services.AddBooking(furtherFutureBooking);
 
         // Assert
-        // Console.WriteLine($"asserting true: bookingID {bookingID}");
-        Assert.True(bookingID > 0);
-        // Console.WriteLine($"asserting true: futureID {futureBookingID}");
-        Assert.True(futureBookingID < 0);
-        // Console.WriteLine($"asserting true: further future {furtherFutureBookingID}");
+        Assert.True(futureBookingID > 0);
+        Assert.False(bookingID > 0);
         Assert.True(furtherFutureBookingID > 0);
     }
 }
