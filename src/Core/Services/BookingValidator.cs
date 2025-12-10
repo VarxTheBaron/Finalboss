@@ -1,3 +1,5 @@
+using System.Globalization;
+using Core.Enums;
 using Core.Interfaces;
 using Core.Models;
 
@@ -6,10 +8,12 @@ namespace Core.Services;
 public class BookingValidator
 {
     ISuiteRepository _suiteRepository;
+    IBookingRepository _bookingRepository;
 
-    public BookingValidator(ISuiteRepository suiteRepository)
+    public BookingValidator(ISuiteRepository suiteRepository, IBookingRepository bookingRepository)
     {
         _suiteRepository = suiteRepository;
+        _bookingRepository = bookingRepository;
     }
 
     public bool ValidateBooking(Booking booking)
@@ -17,6 +21,7 @@ public class BookingValidator
         if (!ValidatePrice(booking.Price)) return false;
         else if (!ValidateStartEndDates(booking)) return false;
         else if (!ValidateSuite(booking)) return false;
+        else if (!ValidateDoubleBooking(booking)) return false;
 
         return true;
     }
@@ -40,5 +45,30 @@ public class BookingValidator
         if (!_suiteRepository.SuiteExists(booking.SuiteID)) return false;
 
         return true;
+    }
+
+    private bool ValidateDoubleBooking(Booking booking)
+    {
+        IEnumerable<Booking> suiteBookings = _bookingRepository.GetBookingsBySuiteID(booking.SuiteID);
+
+        foreach (Booking b in suiteBookings)
+        {
+            if (b.BookingStatus == BookingStatus.Canceled || b.BookingStatus == BookingStatus.CheckedOut)
+            {
+                continue;
+            }
+
+            // If "booking" and "b" overlaps, the booking is invalid
+            if (BookingsOverlaps(booking, b)) return false;
+        }
+
+        return true;
+    }
+
+    private bool BookingsOverlaps(Booking a, Booking b)
+    {
+        bool overlap = (a.EndDate > b.StartDate) && (a.StartDate < b.EndDate);
+
+        return overlap;
     }
 }
