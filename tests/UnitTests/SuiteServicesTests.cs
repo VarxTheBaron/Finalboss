@@ -23,7 +23,7 @@ public class SuiteServicesTests
 
         // Assert
         Assert.Equal(-1, incorrect);
-        Assert.Equal(1, correct);
+        Assert.Equal(fakeRepo.suites.Count, correct);
     }
 
     [Theory]
