@@ -95,7 +95,7 @@ public class BookingServicesTests
         BookingServices services = new(fakeRepo, fakeRepo, fakeSuiteRepo);
 
         int suiteID = 1, responsibleGuestID = 0; // default ID
-        DateTime start = DateTime.Today;
+        DateTime start = DateTime.Today.AddDays(10);
         DateTime end = start.AddDays(10);
         decimal price = 1000;
 
