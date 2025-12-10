@@ -6,6 +6,8 @@ namespace UnitTests.Fakes;
 
 public class FakeBookingRepository : IBookingRepository, IGuestBookingRepository
 {
+    public List<int> guestsBookings = [];
+
     public List<Booking> bookings = [
         new(1, 500m, 1, DateTime.Today, DateTime.Today.AddDays(1)),
         new(1, 500m, 1, DateTime.Today.AddDays(5), DateTime.Today.AddDays(7))];
@@ -13,6 +15,7 @@ public class FakeBookingRepository : IBookingRepository, IGuestBookingRepository
     public int AddBooking(Booking booking)
     {
         bookings.Add(booking);
+        AddGuestToBooking(booking.Id, booking.ResponsibleGuestID);
         return bookings.Count;
     }
 
@@ -63,12 +66,18 @@ public class FakeBookingRepository : IBookingRepository, IGuestBookingRepository
 
     public IEnumerable<Guest> GetGuestsFromBooking(int bookingID)
     {
-        throw new NotImplementedException();
+        List<Guest> guests = [];
+        foreach (int i in guestsBookings)
+        {
+            guests.Add(new Guest($"Johnny john", "19901010-1234", "0701234567", "abc@abc.com"));
+        }
+
+        return guests;
     }
 
     public void AddGuestToBooking(int bookingID, int guestID)
     {
-        throw new NotImplementedException();
+        guestsBookings.Add(guestID);
     }
 
     public void RemoveGuestFromBooking(int bookingID, int guestID)
