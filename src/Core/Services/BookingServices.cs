@@ -93,4 +93,10 @@ public class BookingServices
         _bookingRepository.CheckIn(bookingID);
         return true;
     }
+
+    public bool CheckOut(int bookingID)
+    {
+
+        return false;
+    }
 }
