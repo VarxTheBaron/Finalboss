@@ -67,8 +67,8 @@ public class BookingValidator
 
     private bool BookingsOverlaps(Booking a, Booking b)
     {
-        bool overlap = (a.EndDate > b.StartDate) && (a.StartDate < b.EndDate);
+        bool noOverlap = (a.EndDate <= b.StartDate) || (a.StartDate >= b.EndDate);
 
-        return overlap;
+        return !noOverlap;
     }
 }
