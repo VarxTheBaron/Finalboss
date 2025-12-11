@@ -62,11 +62,9 @@ public class BookingServices
 
         if (guests.Count() >= suite.SuiteCapacity)
         {
-            Console.WriteLine("suite cap reached");
             return true;
         }
 
-        Console.WriteLine("suite cap not reached");
         return false;
     }
 
