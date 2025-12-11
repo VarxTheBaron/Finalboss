@@ -138,11 +138,8 @@ public class BookingServicesTests
         int furtherFutureBookingID = services.AddBooking(furtherFutureBooking);
 
         // Assert
-        // Console.WriteLine($"Asserting futurebooking {futureBookingID}");
         Assert.True(futureBookingID > 0);
-        // Console.WriteLine($"Asserting booking {bookingID}");
         Assert.False(bookingID > 0);
-        // Console.WriteLine($"Asserting furtherfuture {furtherFutureBookingID}");
         Assert.True(furtherFutureBookingID > 0);
     }
 
