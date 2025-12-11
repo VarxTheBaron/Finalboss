@@ -160,4 +160,25 @@ public class BookingServicesTests
         // Assert
         Assert.False(actual);
     }
+
+    [Fact]
+    public void BookingServices_Does_Not_Allow_Non_Existant_Guests_To_Book()
+    {
+        // Arrange
+        FakeBookingRepository fakeRepo = new();
+        FakeSuiteRepository fakeSuiteRepo = new();
+        BookingServices services = new(fakeRepo, fakeRepo, fakeSuiteRepo);
+
+        DateTime start = DateTime.Today.AddDays(20);
+        DateTime end = start.AddDays(10);
+        decimal price = 1000;
+
+        // Act
+        int guestID = int.MaxValue; // shouldn't be allowed
+        Booking booking = new(1, price, guestID, start, end);
+        int bookingID = services.AddBooking(booking);
+
+        // Assert
+        Assert.Equal(-1, bookingID);
+    }
 }
