@@ -262,7 +262,8 @@ public class BookingServicesTests
 
         // Act
         bool checkoutBeforeCheckingIn = services.CheckOut(bookingID);
-        services.CheckIn(bookingID);
+        // set directly if test is run before 3 o' clock (you can't check in before that)
+        fakeRepo.GetBookingByID(bookingID).BookingStatus = BookingStatus.CheckedIn;
         bool checkout = services.CheckOut(bookingID);
 
         // Assert
