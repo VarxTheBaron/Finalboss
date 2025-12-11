@@ -59,13 +59,13 @@ public class BookingValidator
             }
 
             // If "booking" and "b" overlaps, the booking is invalid
-            if (BookingsOverlaps(booking, b)) return false;
+            if (BookingsOverlap(booking, b)) return false;
         }
 
         return true;
     }
 
-    private bool BookingsOverlaps(Booking a, Booking b)
+    private bool BookingsOverlap(Booking a, Booking b)
     {
         bool noOverlap = (a.EndDate <= b.StartDate) || (a.StartDate >= b.EndDate);
 
