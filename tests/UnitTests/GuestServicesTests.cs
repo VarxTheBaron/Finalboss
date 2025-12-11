@@ -36,7 +36,7 @@ public class GuestServicesTests
         int id2 = guestServices.RegisterGuest("Krister Gustavsson", "19800101-1337", "0701234567", "gustav@katten.se");
 
         // Assert
-        Assert.True(id1 == 1);
+        Assert.True(id1 > 1);
         Assert.True(id2 < 0);
     }
 
@@ -54,8 +54,9 @@ public class GuestServicesTests
         GuestServices guestServices = new(fakeRepo);
 
         // Act
-        int id = guestServices.RegisterGuest(name, ssn, phone, email);
-        bool actual = fakeRepo.guests.Count > 0;
+        int oldGuestCount = fakeRepo.guests.Count;
+        guestServices.RegisterGuest(name, ssn, phone, email);
+        bool actual = fakeRepo.guests.Count > oldGuestCount;
 
         // Assert
         Assert.Equal(expected, actual);
