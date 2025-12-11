@@ -232,11 +232,17 @@ public class BookingServicesTests
         bool actual = services.CheckIn(bookingID);
 
         // Assert
-        Assert.Equal(BookingStatus.CheckedIn, fakeRepo.GetBookingByID(bookingID).BookingStatus);
         // rule = check in only after 3 o' clock
         if (DateTime.Now.Hour >= 15)
+        {
+            Assert.Equal(BookingStatus.CheckedIn, fakeRepo.GetBookingByID(bookingID).BookingStatus);
             Assert.True(actual);
+        }
         else
+        {
+            Assert.Equal(BookingStatus.Booked, fakeRepo.GetBookingByID(bookingID).BookingStatus);
             Assert.False(actual);
+
+        }
     }
 }
