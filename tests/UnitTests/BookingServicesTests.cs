@@ -12,7 +12,8 @@ public class BookingServicesTests
         // Arrange
         FakeBookingRepository fakeRepo = new();
         FakeSuiteRepository fakeSuiteRepo = new();
-        BookingServices services = new(fakeRepo, fakeRepo, fakeSuiteRepo);
+        FakeGuestRepository fakeGuestRepository = new();
+        BookingServices services = new(fakeRepo, fakeRepo, fakeSuiteRepo, fakeGuestRepository);
         int oldBookingCount = fakeRepo.bookings.Count;
 
         int suiteID = 1, responsibleGuestID = 1;
@@ -37,7 +38,8 @@ public class BookingServicesTests
         // Arrange
         FakeBookingRepository fakeRepo = new();
         FakeSuiteRepository fakeSuiteRepo = new();
-        BookingServices services = new(fakeRepo, fakeRepo, fakeSuiteRepo);
+        FakeGuestRepository fakeGuestRepository = new();
+        BookingServices services = new(fakeRepo, fakeRepo, fakeSuiteRepo, fakeGuestRepository);
         int oldBookingCount = fakeRepo.bookings.Count;
 
         int suiteID = 1, responsibleGuestID = 1;
@@ -62,7 +64,8 @@ public class BookingServicesTests
         // Arrange    
         FakeBookingRepository fakeRepo = new();
         FakeSuiteRepository fakeSuiteRepo = new();
-        BookingServices services = new(fakeRepo, fakeRepo, fakeSuiteRepo);
+        FakeGuestRepository fakeGuestRepository = new();
+        BookingServices services = new(fakeRepo, fakeRepo, fakeSuiteRepo, fakeGuestRepository);
         int oldBookingCount = fakeRepo.bookings.Count;
 
         //Register suites
@@ -92,9 +95,10 @@ public class BookingServicesTests
         // Arrange
         FakeBookingRepository fakeRepo = new();
         FakeSuiteRepository fakeSuiteRepo = new();
-        BookingServices services = new(fakeRepo, fakeRepo, fakeSuiteRepo);
+        FakeGuestRepository fakeGuestRepository = new();
+        BookingServices services = new(fakeRepo, fakeRepo, fakeSuiteRepo, fakeGuestRepository);
 
-        int suiteID = 1, responsibleGuestID = 0; // default ID
+        int suiteID = 1, responsibleGuestID = 1;
         DateTime start = DateTime.Today.AddDays(10);
         DateTime end = start.AddDays(10);
         decimal price = 1000;
@@ -117,7 +121,8 @@ public class BookingServicesTests
         // Arrange
         FakeBookingRepository fakeRepo = new();
         FakeSuiteRepository fakeSuiteRepo = new();
-        BookingServices services = new(fakeRepo, fakeRepo, fakeSuiteRepo);
+        FakeGuestRepository fakeGuestRepository = new();
+        BookingServices services = new(fakeRepo, fakeRepo, fakeSuiteRepo, fakeGuestRepository);
 
         DateTime start = DateTime.Today.AddDays(20);
         DateTime end = start.AddDays(10);
@@ -146,7 +151,8 @@ public class BookingServicesTests
         // Arrange
         FakeBookingRepository fakeRepo = new();
         FakeSuiteRepository fakeSuiteRepo = new();
-        BookingServices services = new(fakeRepo, fakeRepo, fakeSuiteRepo);
+        FakeGuestRepository fakeGuestRepository = new();
+        BookingServices services = new(fakeRepo, fakeRepo, fakeSuiteRepo, fakeGuestRepository);
 
         DateTime start = DateTime.Today.AddDays(20);
         DateTime end = start.AddDays(10);
@@ -167,7 +173,8 @@ public class BookingServicesTests
         // Arrange
         FakeBookingRepository fakeRepo = new();
         FakeSuiteRepository fakeSuiteRepo = new();
-        BookingServices services = new(fakeRepo, fakeRepo, fakeSuiteRepo);
+        FakeGuestRepository fakeGuestRepository = new();
+        BookingServices services = new(fakeRepo, fakeRepo, fakeSuiteRepo, fakeGuestRepository);
 
         DateTime start = DateTime.Today.AddDays(20);
         DateTime end = start.AddDays(10);
