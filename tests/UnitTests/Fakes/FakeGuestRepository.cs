@@ -6,7 +6,9 @@ namespace UnitTests.Fakes;
 public class FakeGuestRepository : IGuestRepository
 {
 
-    public List<Guest> guests = new List<Guest>();
+    public List<Guest> guests = [
+        new("Johnny JohnJohn", "19901010-1337", "0701234567", "johnny@abc.com"),
+        new("Johnny boy", "19901010-1010", "0701234569", "dragonslayer@abc.com")];
     public int RegisterGuest(string name, string ssn, string phone, string email)
     {
         Guest guest = new Guest(name, ssn, phone, email);
