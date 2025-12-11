@@ -154,11 +154,10 @@ public class BookingServicesTests
         Booking booking = new(1, price, 1, start, end);
         int bookingID = services.AddBooking(booking);
 
-        // Act
-        int oldGuestCount = fakeRepo.guestsBookings.Count;
-        services.AddGuestToBooking(bookingID, 2);
+        // Act;
+        bool actual = services.AddGuestToBooking(bookingID, 2);
 
         // Assert
-        Assert.Equal(oldGuestCount, fakeRepo.guestsBookings.Count);
+        Assert.False(actual);
     }
 }
