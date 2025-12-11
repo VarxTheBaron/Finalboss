@@ -34,6 +34,7 @@ public class BookingServices
     {
         if (GuestIsOnBooking(bookingID, guestID)) return false;
         else if (SuiteCapReached(bookingID)) return false;
+        else if (!GuestExists(guestID)) return false;
 
 
         _guestBookingRepository.AddGuestToBooking(bookingID, guestID);
