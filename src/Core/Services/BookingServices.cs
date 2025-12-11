@@ -5,6 +5,8 @@ namespace Core.Services;
 
 public class BookingServices
 {
+    private int checkInHour = 15;
+
     private IBookingRepository _bookingRepository;
     private IGuestBookingRepository _guestBookingRepository;
     private ISuiteRepository _suiteRepository;
@@ -83,6 +85,11 @@ public class BookingServices
 
     public bool CheckIn(int bookingID)
     {
+        if (DateTime.Now.Hour < checkInHour)
+        {
+            return false;
+        }
+
         _bookingRepository.CheckIn(bookingID);
         return true;
     }
