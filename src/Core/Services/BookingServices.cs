@@ -30,10 +30,9 @@ public class BookingServices
 
     public bool AddGuestToBooking(int bookingID, int guestID)
     {
-        if (GuestIsOnBooking(bookingID, guestID))
-        {
-            return false;
-        }
+        if (GuestIsOnBooking(bookingID, guestID)) return false;
+        else if (SuiteCapReached(bookingID)) return false;
+
 
         _guestBookingRepository.AddGuestToBooking(bookingID, guestID);
         return true;
@@ -48,6 +47,22 @@ public class BookingServices
             if (guestID == guest.Id) return true;
         }
 
+        return false;
+    }
+
+    private bool SuiteCapReached(int bookingID)
+    {
+        IEnumerable<Guest> guests = _guestBookingRepository.GetGuestsFromBooking(bookingID);
+        Booking booking = _bookingRepository.GetBookingByID(bookingID);
+        Suite suite = _suiteRepository.GetSuiteById(booking.SuiteID);
+
+        if (guests.Count() >= suite.SuiteCapacity)
+        {
+            Console.WriteLine("suite cap reached");
+            return true;
+        }
+
+        Console.WriteLine("suite cap not reached");
         return false;
     }
 }
