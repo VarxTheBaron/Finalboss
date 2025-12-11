@@ -80,4 +80,10 @@ public class BookingServices
             return false;
         }
     }
+
+    public bool CheckIn(int bookingID)
+    {
+        _bookingRepository.CheckIn(bookingID);
+        return true;
+    }
 }
