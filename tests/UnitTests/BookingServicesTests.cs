@@ -1,3 +1,4 @@
+using Core.Enums;
 using Core.Models;
 using Core.Services;
 using UnitTests.Fakes;
@@ -210,5 +211,32 @@ public class BookingServicesTests
 
         // Assert
         Assert.False(actual);
+    }
+
+    [Fact]
+    public void BookingServices_Checks_In_Correctly()
+    {
+        // Arrange
+        FakeBookingRepository fakeRepo = new();
+        FakeSuiteRepository fakeSuiteRepo = new();
+        FakeGuestRepository fakeGuestRepository = new();
+        BookingServices services = new(fakeRepo, fakeRepo, fakeSuiteRepo, fakeGuestRepository);
+
+        DateTime start = DateTime.Today.AddDays(20);
+        DateTime end = start.AddDays(10);
+        decimal price = 1000;
+        Booking booking = new(1, price, 1, start, end);
+        int bookingID = services.AddBooking(booking);
+
+        // Act
+        bool actual = services.CheckIn(bookingID);
+
+        // Assert
+        Assert.Equal(BookingStatus.CheckedIn, fakeRepo.GetBookingByID(bookingID).BookingStatus);
+        // rule = check in only after 3 o' clock
+        if (DateTime.Now.Hour >= 15)
+            Assert.True(actual);
+        else
+            Assert.False(actual);
     }
 }
