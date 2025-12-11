@@ -1,4 +1,3 @@
-using System.Globalization;
 using Core.Enums;
 using Core.Interfaces;
 using Core.Models;
@@ -67,6 +66,7 @@ public class BookingValidator
 
     private bool BookingsOverlap(Booking a, Booking b)
     {
+        //               checks if a is to the left || checks if a is to the right
         bool noOverlap = (a.EndDate <= b.StartDate) || (a.StartDate >= b.EndDate);
 
         return !noOverlap;
