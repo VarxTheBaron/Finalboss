@@ -242,7 +242,6 @@ public class BookingServicesTests
         {
             Assert.Equal(BookingStatus.Booked, fakeRepo.GetBookingByID(bookingID).BookingStatus);
             Assert.False(actual);
-
         }
     }
 }
