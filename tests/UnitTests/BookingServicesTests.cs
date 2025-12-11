@@ -139,4 +139,26 @@ public class BookingServicesTests
         // Console.WriteLine($"Asserting furtherfuture {furtherFutureBookingID}");
         Assert.True(furtherFutureBookingID > 0);
     }
+
+    [Fact]
+    public void BookingServices_Caps_Guest_Registration_At_Suite_Capacity()
+    {
+        // Arrange
+        FakeBookingRepository fakeRepo = new();
+        FakeSuiteRepository fakeSuiteRepo = new();
+        BookingServices services = new(fakeRepo, fakeRepo, fakeSuiteRepo);
+
+        DateTime start = DateTime.Today.AddDays(20);
+        DateTime end = start.AddDays(10);
+        decimal price = 1000;
+        Booking booking = new(1, price, 1, start, end);
+        int bookingID = services.AddBooking(booking);
+
+        // Act
+        int oldGuestCount = fakeRepo.guestsBookings.Count;
+        services.AddGuestToBooking(bookingID, 2);
+
+        // Assert
+        Assert.Equal(oldGuestCount, fakeRepo.guestsBookings.Count);
+    }
 }
