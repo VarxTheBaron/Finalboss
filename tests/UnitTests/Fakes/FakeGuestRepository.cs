@@ -39,7 +39,7 @@ public class FakeGuestRepository : IGuestRepository
 
     public Guest GetGuestByID(int id)
     {
-        throw new NotImplementedException();
+        return guests[id - 1];
     }
 
     public Guest GetGuestBySSN(string ssn)
