@@ -1,3 +1,4 @@
+using Core.Enums;
 using Core.Interfaces;
 using Core.Models;
 
@@ -96,7 +97,14 @@ public class BookingServices
 
     public bool CheckOut(int bookingID)
     {
+        Booking booking = _bookingRepository.GetBookingByID(bookingID);
 
-        return false;
+        if (booking.BookingStatus != BookingStatus.CheckedIn)
+        {
+            return false;
+        }
+
+        _bookingRepository.CheckOut(bookingID);
+        return true;
     }
 }
