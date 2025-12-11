@@ -8,19 +8,21 @@ public class BookingServices
     IBookingRepository _bookingRepository;
     IGuestBookingRepository _guestBookingRepository;
     ISuiteRepository _suiteRepository;
+    IGuestRepository _guestRepository;
 
-    public BookingServices(IBookingRepository bookingRepository, IGuestBookingRepository guestBookingRepository, ISuiteRepository suiteRepository)
+    public BookingServices(IBookingRepository bookingRepository, IGuestBookingRepository guestBookingRepository, ISuiteRepository suiteRepository, IGuestRepository guestRepository)
     {
         _bookingRepository = bookingRepository;
         _guestBookingRepository = guestBookingRepository;
         _suiteRepository = suiteRepository;
+        _guestRepository = guestRepository;
     }
 
     public int AddBooking(Booking booking)
     {
         BookingValidator validator = new(_suiteRepository, _bookingRepository);
 
-        if (!validator.ValidateBooking(booking))
+        if (!GuestExists(booking.ResponsibleGuestID) || !validator.ValidateBooking(booking))
         {
             return -1;
         }
@@ -53,6 +55,7 @@ public class BookingServices
     private bool SuiteCapReached(int bookingID)
     {
         IEnumerable<Guest> guests = _guestBookingRepository.GetGuestsFromBooking(bookingID);
+        Console.WriteLine(bookingID);
         Booking booking = _bookingRepository.GetBookingByID(bookingID);
         Suite suite = _suiteRepository.GetSuiteById(booking.SuiteID);
 
@@ -64,5 +67,18 @@ public class BookingServices
 
         Console.WriteLine("suite cap not reached");
         return false;
+    }
+
+    private bool GuestExists(int guestID)
+    {
+        try
+        {
+            Guest guest = _guestRepository.GetGuestByID(guestID);
+            return true;
+        }
+        catch
+        {
+            return false;
+        }
     }
 }
