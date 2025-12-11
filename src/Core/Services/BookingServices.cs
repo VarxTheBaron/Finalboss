@@ -5,10 +5,10 @@ namespace Core.Services;
 
 public class BookingServices
 {
-    IBookingRepository _bookingRepository;
-    IGuestBookingRepository _guestBookingRepository;
-    ISuiteRepository _suiteRepository;
-    IGuestRepository _guestRepository;
+    private IBookingRepository _bookingRepository;
+    private IGuestBookingRepository _guestBookingRepository;
+    private ISuiteRepository _suiteRepository;
+    private IGuestRepository _guestRepository;
 
     public BookingServices(IBookingRepository bookingRepository, IGuestBookingRepository guestBookingRepository, ISuiteRepository suiteRepository, IGuestRepository guestRepository)
     {
