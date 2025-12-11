@@ -77,7 +77,7 @@ public class FakeSuiteRepository : ISuiteRepository
 
     public Suite GetSuiteById(int id)
     {
-        throw new NotImplementedException();
+        return suites[id - 1];
     }
 
     public bool SuiteExists(int suiteID)
