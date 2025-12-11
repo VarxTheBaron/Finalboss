@@ -5,7 +5,9 @@ namespace UnitTests.Fakes;
 
 public class FakeSuiteRepository : ISuiteRepository
 {
-    public List<Suite> suites = [new Suite(new SuiteType("Standard"), new PriceCategory(500m), 1, 1)];
+    public List<Suite> suites = [
+        new Suite(new SuiteType("Standard"), new PriceCategory(500m), 1, 1),
+        new Suite(new SuiteType("Standard"), new PriceCategory(500m), 2, 2)];
     public List<PriceCategory> priceCategories = [new(500), new(1000)];
     public List<SuiteType> suiteTypes = [new("Standard"), new("Deluxe")];
 
