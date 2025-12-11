@@ -244,4 +244,31 @@ public class BookingServicesTests
             Assert.False(actual);
         }
     }
+
+    [Fact]
+    public void BookingServices_Checks_Out_Properly()
+    {
+        // Arrange
+        FakeBookingRepository fakeRepo = new();
+        FakeSuiteRepository fakeSuiteRepo = new();
+        FakeGuestRepository fakeGuestRepository = new();
+        BookingServices services = new(fakeRepo, fakeRepo, fakeSuiteRepo, fakeGuestRepository);
+
+        DateTime start = DateTime.Today.AddDays(20);
+        DateTime end = start.AddDays(10);
+        decimal price = 1000;
+        Booking booking = new(1, price, 1, start, end);
+        int bookingID = services.AddBooking(booking);
+
+        // Act
+        bool checkoutBeforeCheckingIn = services.CheckOut(bookingID);
+        services.CheckIn(bookingID);
+        bool checkout = services.CheckOut(bookingID);
+
+        // Assert
+        Assert.False(checkoutBeforeCheckingIn);
+        Assert.True(checkout);
+        Assert.Equal(BookingStatus.CheckedOut, fakeRepo.GetBookingByID(bookingID).BookingStatus);
+
+    }
 }
