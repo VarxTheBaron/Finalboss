@@ -217,7 +217,8 @@ public class BookingServicesTests
         FakeBookingRepository fakeRepo = new();
         FakeSuiteRepository fakeSuiteRepo = new();
         FakeGuestRepository fakeGuestRepository = new();
-        BookingServices services = new(fakeRepo, fakeRepo, fakeSuiteRepo, fakeGuestRepository);
+        int timeoffsethours = 15 % DateTime.Now.Hour; // remainging hours until at least 3 pm (check in time)
+        BookingServices services = new(fakeRepo, fakeRepo, fakeSuiteRepo, fakeGuestRepository, timeoffsethours);
 
         DateTime start = DateTime.Today.AddDays(20);
         DateTime end = start.AddDays(10);
@@ -229,17 +230,8 @@ public class BookingServicesTests
         bool actual = services.CheckIn(bookingID);
 
         // Assert
-        // rule = check in only after 3 o' clock
-        if (DateTime.Now.Hour >= 15)
-        {
-            Assert.Equal(BookingStatus.CheckedIn, fakeRepo.GetBookingByID(bookingID).BookingStatus);
-            Assert.True(actual);
-        }
-        else
-        {
-            Assert.Equal(BookingStatus.Booked, fakeRepo.GetBookingByID(bookingID).BookingStatus);
-            Assert.False(actual);
-        }
+        Assert.Equal(BookingStatus.CheckedIn, fakeRepo.GetBookingByID(bookingID).BookingStatus);
+        Assert.True(actual);
     }
 
     [Fact]
