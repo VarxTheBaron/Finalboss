@@ -35,7 +35,7 @@ public class ReviewValidator
         return true;
     }
 
-    public bool ScoreLimitCheck(decimal score)
+    public bool ScoreLimitCheck(double score)
     {
         if (score < ScoreLowerLimit) return false;
         else if (score > ScoreHigherLimit) return false;

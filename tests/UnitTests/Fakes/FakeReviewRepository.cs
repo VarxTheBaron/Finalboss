@@ -6,7 +6,6 @@ namespace UnitTests.Fakes;
 public class FakeReviewRepository : IReviewRepository
 {
     public List<Review> reviews = [];
-    public decimal averageSuiteScore = 2.5m;
 
     public int AddReview(Review review)
     {
@@ -24,9 +23,9 @@ public class FakeReviewRepository : IReviewRepository
         return reviews;
     }
 
-    public decimal GetAverageScore()
+    public double GetAverageScore()
     {
-        decimal totalScore = 0;
+        double totalScore = 0;
         foreach (Review r in reviews)
         {
             totalScore += r.Score;
@@ -34,8 +33,10 @@ public class FakeReviewRepository : IReviewRepository
         return totalScore / reviews.Count;
     }
 
-    public decimal GetAverageScoreForSuite(int suiteID)
+    public double GetAverageScoreForSuite(int suiteID)
     {
+        double averageSuiteScore = Random.Shared.NextDouble();
+
         return averageSuiteScore;
     }
 
