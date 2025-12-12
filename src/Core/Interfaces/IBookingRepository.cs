@@ -11,6 +11,7 @@ public interface IBookingRepository
     public IEnumerable<Booking> GetBookingsByGuestID(int guestID);
     public IEnumerable<Booking> GetBookingsBySuiteID(int suiteID);
     public Booking GetBookingByID(int bookingID);
+    public bool BookingExists(int bookingID);
     public int AddBooking(Booking booking);
     public void CheckIn(int bookingID);
     public void CheckOut(int bookingID);
