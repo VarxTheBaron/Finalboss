@@ -307,4 +307,32 @@ public class BookingServicesTests
         // Assert
         Assert.False(cancelcation);
     }
+
+    [Fact]
+    public void BookingServices_Removes_Guest_From_Booking_Correctly()
+    {
+        // Arrange
+        FakeBookingRepository fakeRepo = new();
+        FakeSuiteRepository fakeSuiteRepo = new();
+        FakeGuestRepository fakeGuestRepository = new();
+        BookingServices services = new(fakeRepo, fakeRepo, fakeSuiteRepo, fakeGuestRepository);
+
+        DateTime start = DateTime.Today.AddDays(20);
+        DateTime end = start.AddDays(10);
+        int responsibleGuestID = 1;
+        int additionalGuestID = 2;
+        int suiteID = 2;
+        decimal price = 1000;
+        Booking booking = new(suiteID, price, responsibleGuestID, start, end);
+        int bookingID = services.AddBooking(booking);
+        services.AddGuestToBooking(bookingID, additionalGuestID);
+
+        // Act
+        bool removeResponsibleGuest = services.RemoveGuestFromBooking(bookingID, responsibleGuestID);
+        bool removeAdditionalGuest = services.RemoveGuestFromBooking(bookingID, additionalGuestID);
+
+        // Assert
+        Assert.False(removeResponsibleGuest);
+        Assert.True(removeAdditionalGuest);
+    }
 }
