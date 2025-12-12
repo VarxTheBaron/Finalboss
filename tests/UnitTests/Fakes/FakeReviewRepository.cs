@@ -8,7 +8,7 @@ public class FakeReviewRepository : IReviewRepository
     public List<Review> reviews = [];
     public decimal averageSuiteScore = 2.5m;
 
-    public int AddReview(int bookingID, Review review)
+    public int AddReview(Review review)
     {
         reviews.Add(review);
         return reviews.Count;
