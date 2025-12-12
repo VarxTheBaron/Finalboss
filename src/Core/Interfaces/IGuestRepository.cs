@@ -12,4 +12,5 @@ public interface IGuestRepository
     public Guest GetGuestByID(int id);
     public Guest GetGuestBySSN(string ssn);
     public bool GuestExists(int id);
+    public bool GuestExists(string ssn);
 }

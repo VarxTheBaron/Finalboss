@@ -54,4 +54,16 @@ public class FakeGuestRepository : IGuestRepository
         else
             return false;
     }
+
+    public bool GuestExists(string ssn)
+    {
+        IEnumerable<Guest> guests = GetAllGuests();
+
+        foreach (Guest g in guests)
+        {
+            if (g.SocialSecurityNumber == ssn) return true;
+        }
+
+        return false;
+    }
 }
