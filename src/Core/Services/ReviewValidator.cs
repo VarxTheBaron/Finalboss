@@ -10,6 +10,7 @@ public class ReviewValidator
 
     public static int ScoreLowerLimit { get; } = 1;
     public static int ScoreHigherLimit { get; } = 5;
+    public static int ReviewTextMaxLength { get; } = 500;
 
     public ReviewValidator(IReviewRepository reviewRepository, IBookingRepository bookingRepository)
     {
@@ -22,6 +23,14 @@ public class ReviewValidator
         if (_reviewRepository.ReviewExistsForBooking(review.BookingID)) return false;
         else if (_bookingRepository.BookingExists(review.BookingID)) return false;
         else if (ScoreLimitCheck(review.Score)) return false;
+
+        if (review.ReviewText != null)
+        {
+            if (review.ReviewText.Length > ReviewTextMaxLength)
+            {
+                return false;
+            }
+        }
 
         return true;
     }
