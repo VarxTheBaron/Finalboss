@@ -47,4 +47,11 @@ public class FakeGuestRepository : IGuestRepository
         throw new NotImplementedException();
     }
 
+    public bool GuestExists(int id)
+    {
+        if (id >= 0 && id < guests.Count)
+            return true;
+        else
+            return false;
+    }
 }
