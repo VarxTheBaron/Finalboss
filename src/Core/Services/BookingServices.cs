@@ -54,7 +54,7 @@ public class BookingServices
 
     public bool CheckIn(int bookingID)
     {
-        if (DateTime.Now.Hour < checkInHour)
+        if (DateTime.Now.Hour + _timeOffsetHours < checkInHour)
         {
             return false;
         }
