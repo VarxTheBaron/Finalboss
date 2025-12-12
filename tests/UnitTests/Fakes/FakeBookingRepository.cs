@@ -82,7 +82,7 @@ public class FakeBookingRepository : IBookingRepository, IGuestBookingRepository
 
     public void RemoveGuestFromBooking(int bookingID, int guestID)
     {
-        throw new NotImplementedException();
+        guestsBookings.Remove(guestID);
     }
 
     public IEnumerable<Booking> GetBookingsBySuiteID(int suiteID)
