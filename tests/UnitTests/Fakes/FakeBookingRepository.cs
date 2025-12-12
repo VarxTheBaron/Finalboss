@@ -99,7 +99,7 @@ public class FakeBookingRepository : IBookingRepository, IGuestBookingRepository
 
     public bool BookingExists(int bookingID)
     {
-        if (bookingID >= 0 && bookingID < bookings.Count)
+        if (bookingID > 0 && bookingID <= bookings.Count)
             return true;
 
         return false;

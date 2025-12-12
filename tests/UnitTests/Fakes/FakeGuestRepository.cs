@@ -49,7 +49,7 @@ public class FakeGuestRepository : IGuestRepository
 
     public bool GuestExists(int id)
     {
-        if (id >= 0 && id < guests.Count)
+        if (id > 0 && id <= guests.Count)
             return true;
         else
             return false;
