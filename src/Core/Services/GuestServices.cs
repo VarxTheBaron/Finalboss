@@ -13,7 +13,7 @@ public class GuestServices
 
     public int RegisterGuest(string name, string ssn, string phone, string email)
     {
-        if (!ValidateGuest(name, ssn, phone, email) || GuestExists(ssn))
+        if (!ValidateGuest(name, ssn, phone, email) || _guestRepository.GuestExists(ssn))
         {
             return -1;
         }
@@ -22,21 +22,6 @@ public class GuestServices
             return _guestRepository.RegisterGuest(name, ssn, phone, email);
         }
 
-    }
-
-    private bool GuestExists(string ssn)
-    {
-        IEnumerable<Guest> guests = _guestRepository.GetAllGuests();
-
-        foreach (Guest g in guests)
-        {
-            if (g.SocialSecurityNumber == ssn)
-            {
-                return true;
-            }
-        }
-
-        return false;
     }
 
     private bool ValidateGuest(string name, string ssn, string phone, string email)
