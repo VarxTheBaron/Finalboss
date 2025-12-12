@@ -291,4 +291,28 @@ public class BookingServicesTests
         Assert.True(cancelation);
         Assert.Equal(BookingStatus.Canceled, fakeRepo.GetBookingByID(bookingID).BookingStatus);
     }
+
+    [Fact]
+    public void BookingServices_Only_Cancels_Booked_Bookings()
+    {
+        // Arrange
+        FakeBookingRepository fakeRepo = new();
+        FakeSuiteRepository fakeSuiteRepo = new();
+        FakeGuestRepository fakeGuestRepository = new();
+        int timeoffsethours = 15 % DateTime.Now.Hour; // remainging hours until at least 3 pm (check in time)
+        BookingServices services = new(fakeRepo, fakeRepo, fakeSuiteRepo, fakeGuestRepository, timeoffsethours);
+
+        DateTime start = DateTime.Today.AddDays(20);
+        DateTime end = start.AddDays(10);
+        decimal price = 1000;
+        Booking booking = new(1, price, 1, start, end);
+        int bookingID = services.AddBooking(booking);
+
+        // Act
+        services.CheckIn(bookingID);
+        bool cancelcation = services.CancelBooking(bookingID);
+
+        // Assert
+        Assert.False(cancelcation);
+    }
 }
