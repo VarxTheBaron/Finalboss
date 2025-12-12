@@ -13,11 +13,6 @@ public class FakeReviewRepository : IReviewRepository
         return reviews.Count;
     }
 
-    public void EditReview(int reviewID, Review newReviewInfo)
-    {
-        reviews[reviewID] = newReviewInfo;
-    }
-
     public IEnumerable<Review> GetAllReviews()
     {
         return reviews;
