@@ -1,15 +1,35 @@
+using Core.Models;
+using Core.Services;
+using UnitTests.Fakes;
+
 namespace UnitTests;
 
 public class ReviewServicesTests
 {
     [Theory]
-    [InlineData(1, "blabla", true)]
-    public void ReviewServices_Validates_Reviews(decimal score, string? reviewText, bool expected)
+    [InlineData(1, 1, "blabla", true)]
+    public void ReviewServices_Validates_Reviews(int bookingID, decimal score, string? reviewText, bool expected)
     {
         // Arrange
+        FakeReviewRepository fakeReviewRepository = new();
+        ReviewServices services = new ReviewServices(fakeReviewRepository);
+
+        Review review;
+
+        if (reviewText == null)
+        {
+            review = new Review(bookingID, score);
+        }
+        else
+        {
+            review = new Review(bookingID, score, reviewText);
+        }
 
         // Act
+        int reviewID = services.AddReview(review);
+        bool actual = reviewID > 0;
 
         // Assert
+        Assert.Equal(expected, actual);
     }
 }
