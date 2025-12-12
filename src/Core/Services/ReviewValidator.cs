@@ -8,6 +8,9 @@ public class ReviewValidator
     IReviewRepository _reviewRepository;
     IBookingRepository _bookingRepository;
 
+    public static int ScoreLowerLimit { get; } = 1;
+    public static int ScoreHigherLimit { get; } = 5;
+
     public ReviewValidator(IReviewRepository reviewRepository, IBookingRepository bookingRepository)
     {
         _reviewRepository = reviewRepository;
@@ -18,6 +21,15 @@ public class ReviewValidator
     {
         if (_reviewRepository.ReviewExistsForBooking(review.BookingID)) return false;
         else if (_bookingRepository.BookingExists(review.BookingID)) return false;
+        else if (ScoreLimitCheck(review.Score)) return false;
+
+        return true;
+    }
+
+    public bool ScoreLimitCheck(decimal score)
+    {
+        if (score < ScoreLowerLimit) return false;
+        else if (score > ScoreHigherLimit) return false;
 
         return true;
     }
