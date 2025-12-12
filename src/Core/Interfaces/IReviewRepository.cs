@@ -8,6 +8,6 @@ public interface IReviewRepository
     public IEnumerable<Review> GetAllReviews();
     public IEnumerable<Review> GetReviewsBetweenDates(DateTime from, DateTime to);
     public double GetAverageScore();
-    public double GetAverageScoreForSuite(int suiteID);
+    public double GetAverageScore(int suiteID);
     public bool ReviewExistsForBooking(int bookingID);
 }

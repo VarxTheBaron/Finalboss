@@ -28,7 +28,7 @@ public class FakeReviewRepository : IReviewRepository
         return totalScore / reviews.Count;
     }
 
-    public double GetAverageScoreForSuite(int suiteID)
+    public double GetAverageScore(int suiteID)
     {
         double averageSuiteScore = Random.Shared.NextDouble();
 
