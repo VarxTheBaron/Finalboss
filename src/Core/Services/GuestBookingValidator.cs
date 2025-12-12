@@ -42,7 +42,6 @@ public class GuestBookingValidator
     private bool SuiteCapReached(int bookingID)
     {
         IEnumerable<Guest> guests = _guestBookingRepository.GetGuestsFromBooking(bookingID);
-        Console.WriteLine(bookingID);
         Booking booking = _bookingRepository.GetBookingByID(bookingID);
         Suite suite = _suiteRepository.GetSuiteById(booking.SuiteID);
 
