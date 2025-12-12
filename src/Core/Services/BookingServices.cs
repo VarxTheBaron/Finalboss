@@ -41,6 +41,11 @@ public class BookingServices
 
     public bool AddGuestToBooking(int bookingID, int guestID)
     {
+        if (!_bookingRepository.BookingExists(bookingID))
+        {
+            return false;
+        }
+
         GuestBookingValidator validator = new(_guestBookingRepository, _bookingRepository, _suiteRepository, _guestRepository);
 
         if (!validator.ValidateGuestBooking(bookingID, guestID))
@@ -54,6 +59,11 @@ public class BookingServices
 
     public bool CheckIn(int bookingID)
     {
+        if (!_bookingRepository.BookingExists(bookingID))
+        {
+            return false;
+        }
+
         if (DateTime.Now.Hour + _timeOffsetHours < checkInHour)
         {
             return false;
@@ -65,6 +75,11 @@ public class BookingServices
 
     public bool CheckOut(int bookingID)
     {
+        if (!_bookingRepository.BookingExists(bookingID))
+        {
+            return false;
+        }
+
         Booking booking = _bookingRepository.GetBookingByID(bookingID);
 
         if (booking.BookingStatus != BookingStatus.CheckedIn)
