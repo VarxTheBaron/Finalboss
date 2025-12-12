@@ -21,8 +21,8 @@ public class ReviewValidator
     public bool ValidateReview(Review review)
     {
         if (_reviewRepository.ReviewExistsForBooking(review.BookingID)) return false;
-        else if (_bookingRepository.BookingExists(review.BookingID)) return false;
-        else if (ScoreLimitCheck(review.Score)) return false;
+        else if (!_bookingRepository.BookingExists(review.BookingID)) return false;
+        else if (!ScoreLimitCheck(review.Score)) return false;
 
         if (review.ReviewText != null)
         {
