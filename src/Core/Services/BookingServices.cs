@@ -7,6 +7,7 @@ namespace Core.Services;
 public class BookingServices
 {
     private int checkInHour = 15;
+    private int _timeOffsetHours;
 
     private IBookingRepository _bookingRepository;
     private IGuestBookingRepository _guestBookingRepository;
@@ -19,6 +20,11 @@ public class BookingServices
         _guestBookingRepository = guestBookingRepository;
         _suiteRepository = suiteRepository;
         _guestRepository = guestRepository;
+    }
+
+    public BookingServices(IBookingRepository bookingRepository, IGuestBookingRepository guestBookingRepository, ISuiteRepository suiteRepository, IGuestRepository guestRepository, int timeOffsetHours) : this(bookingRepository, guestBookingRepository, suiteRepository, guestRepository)
+    {
+        _timeOffsetHours = timeOffsetHours;
     }
 
     public int AddBooking(Booking booking)
