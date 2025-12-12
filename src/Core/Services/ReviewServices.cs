@@ -14,6 +14,13 @@ public class ReviewServices
 
     public int AddReview(Review review)
     {
-        return 1;
+        ReviewValidator validator = new ReviewValidator(_reviewRepository);
+
+        if (!validator.ValidateReview(review))
+        {
+            return -1;
+        }
+
+        return _reviewRepository.AddReview(review);
     }
 }
