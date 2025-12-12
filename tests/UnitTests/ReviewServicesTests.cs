@@ -15,7 +15,8 @@ public class ReviewServicesTests
     {
         // Arrange
         FakeReviewRepository fakeReviewRepository = new();
-        ReviewServices services = new ReviewServices(fakeReviewRepository);
+        FakeBookingRepository fakeBookingRepository = new();
+        ReviewServices services = new ReviewServices(fakeReviewRepository, fakeBookingRepository);
 
         Review review;
 
