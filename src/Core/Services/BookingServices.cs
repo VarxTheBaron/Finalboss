@@ -93,4 +93,14 @@ public class BookingServices
         _bookingRepository.CancelBooking(bookingID);
         return true;
     }
+
+    public bool RemoveGuestFromBooking(int bookingID, int guestID)
+    {
+        if (!_bookingRepository.BookingExists(bookingID)) return false;
+        else if (_bookingRepository.GetBookingByID(bookingID).ResponsibleGuestID == guestID) return false;
+        else if (!_guestRepository.GuestExists(guestID)) return false;
+
+        _guestBookingRepository.RemoveGuestFromBooking(bookingID, guestID);
+        return true;
+    }
 }
