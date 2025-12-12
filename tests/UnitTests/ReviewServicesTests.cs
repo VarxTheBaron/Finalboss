@@ -8,6 +8,9 @@ public class ReviewServicesTests
 {
     [Theory]
     [InlineData(1, 1, "blabla", true)]
+    [InlineData(1, 1, null, true)]
+    [InlineData(1, 6, "blabla", false)]
+    [InlineData(int.MaxValue, 1, "blabla", false)]
     public void ReviewServices_Validates_Reviews(int bookingID, decimal score, string? reviewText, bool expected)
     {
         // Arrange
