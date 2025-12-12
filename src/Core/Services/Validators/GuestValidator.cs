@@ -1,6 +1,4 @@
-using System.Runtime.Serialization.Formatters.Binary;
-
-namespace Core.Services;
+namespace Core.Services.Validators;
 
 public class GuestValidator
 {

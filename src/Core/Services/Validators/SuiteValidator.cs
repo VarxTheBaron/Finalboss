@@ -2,7 +2,7 @@
 using Core.Interfaces;
 using Core.Models;
 
-namespace Core.Services;
+namespace Core.Services.Validators;
 
 public class SuiteValidator
 {
