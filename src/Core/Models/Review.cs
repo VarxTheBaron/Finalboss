@@ -2,6 +2,7 @@ namespace Core.Models;
 
 public class Review : Entity
 {
+    public int BookingID { get; set; }
     public string? ReviewText { get; set; }
     public decimal Score { get; set; }
 
@@ -10,13 +11,14 @@ public class Review : Entity
     {
     }
 
-    public Review(decimal score, string reviewText) : this(score)
+    public Review(int bookingID, decimal score, string reviewText) : this(bookingID, score)
     {
         ReviewText = reviewText;
     }
 
-    public Review(decimal score)
+    public Review(int bookingID, decimal score)
     {
+        BookingID = bookingID;
         Score = score;
     }
 
