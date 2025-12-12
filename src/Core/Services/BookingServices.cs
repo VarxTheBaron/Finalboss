@@ -69,4 +69,22 @@ public class BookingServices
         _bookingRepository.CheckOut(bookingID);
         return true;
     }
+
+    public bool CancelBooking(int bookingID)
+    {
+        if (!_bookingRepository.BookingExists(bookingID))
+        {
+            return false;
+        }
+
+        Booking booking = _bookingRepository.GetBookingByID(bookingID);
+        if (booking.BookingStatus != BookingStatus.Booked)
+        {
+            return false;
+        }
+
+
+        _bookingRepository.CancelBooking(bookingID);
+        return true;
+    }
 }
