@@ -6,39 +6,51 @@ namespace UnitTests.Fakes;
 public class FakeReviewRepository : IReviewRepository
 {
     public List<Review> reviews = [];
+    public decimal averageSuiteScore = 2.5m;
 
     public int AddReview(int bookingID, Review review)
     {
-        throw new NotImplementedException();
+        reviews.Add(review);
+        return reviews.Count;
     }
 
-    public bool EditReview(int reviewID, Review newReviewInfo)
+    public void EditReview(int reviewID, Review newReviewInfo)
     {
-        throw new NotImplementedException();
+        reviews[reviewID] = newReviewInfo;
     }
 
     public IEnumerable<Review> GetAllReviews()
     {
-        throw new NotImplementedException();
+        return reviews;
     }
 
     public decimal GetAverageScore()
     {
-        throw new NotImplementedException();
+        decimal totalScore = 0;
+        foreach (Review r in reviews)
+        {
+            totalScore += r.Score;
+        }
+        return totalScore / reviews.Count;
     }
 
     public decimal GetAverageScoreForSuite(int suiteID)
     {
-        throw new NotImplementedException();
+        return averageSuiteScore;
     }
 
     public IEnumerable<Review> GetReviewsBetweenDates(DateTime from, DateTime to)
     {
-        throw new NotImplementedException();
+        return reviews;
     }
 
     public bool ReviewExistsForBooking(int bookingID)
     {
-        throw new NotImplementedException();
+        foreach (Review r in reviews)
+        {
+            if (r.BookingID == bookingID) return true;
+        }
+
+        return false;
     }
 }
