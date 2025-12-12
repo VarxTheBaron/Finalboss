@@ -330,9 +330,12 @@ public class BookingServicesTests
         // Act
         bool removeResponsibleGuest = services.RemoveGuestFromBooking(bookingID, responsibleGuestID);
         bool removeAdditionalGuest = services.RemoveGuestFromBooking(bookingID, additionalGuestID);
+        bool removeNonExistantGuest = services.RemoveGuestFromBooking(bookingID, int.MaxValue);
 
         // Assert
+        Assert.Single(fakeRepo.guestsBookings);
         Assert.False(removeResponsibleGuest);
         Assert.True(removeAdditionalGuest);
+        Assert.False(removeNonExistantGuest);
     }
 }
