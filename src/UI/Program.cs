@@ -19,12 +19,14 @@ internal class Program
 
     private static ISubMenu[] SetUpSubMenus(IDbConnection db)
     {
+        GuestServices guestServices = new(new SqlGuestRepository(db));
+
         ISubMenu[] subMenus = [new CheckInMenu("Check in"),
             new CheckOutMenu("Check out"),
             new BookingMenu("Make booking"),
             new UnbookingMenu("Cancel booking"),
             new SuiteMenu("Suite management"),
-            SetupGuestManagementMenu(db),
+            SetupGuestManagementMenu(guestServices),
             new ExitMenu("Exit program")];
 
         return subMenus;
@@ -42,10 +44,10 @@ internal class Program
         return new MySqlConnection(connectionString);
     }
 
-    private static GuestManagementMenu SetupGuestManagementMenu(IDbConnection db)
+    private static GuestManagementMenu SetupGuestManagementMenu(GuestServices services)
     {
-        GuestRegistrationMenu guestRegMenu = new("Register guest", new GuestServices(new SqlGuestRepository(db)));
-        ViewAllGuests viewAllGuests = new ViewAllGuests("View all registered guests", new GuestServices(new SqlGuestRepository(db)));
+        GuestRegistrationMenu guestRegMenu = new("Register guest", services);
+        ViewAllGuests viewAllGuests = new ViewAllGuests("View all registered guests", services);
 
         ISubMenu[] guestMenus = [guestRegMenu, viewAllGuests];
 
