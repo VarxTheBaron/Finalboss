@@ -20,27 +20,28 @@ public class UpdateSuiteCapacityView : ISubMenu
     {
         List<Suite> suites = _suiteServices.GetAllSuites().ToList();
 
-        while (true)
+
+        ShowSuites(suites);
+
+        int suiteID = ChooseSuite();
+        if (suiteID == 0) return;
+
+        int newCapacity = GetNewCapacity(suiteID);
+        if (newCapacity == 0) return;
+
+        bool successChange = _suiteServices.UpdateSuiteCapacity(suiteID, newCapacity);
+
+        if (successChange)
         {
-            ShowSuites(suites);
-
-            int suiteID = ChooseSuite();
-            if (suiteID == 0) return;
-
-            int newCapacity = GetNewCapacity(suiteID);
-            if (newCapacity == 0) return;
-
-            bool successChange = _suiteServices.UpdateSuiteCapacity(suiteID, newCapacity);
-
-            if (successChange)
-            {
-                Console.WriteLine($"Successfully changed capacity of suite {suiteID} to {newCapacity}");
-            }
-            else
-            {
-                Console.WriteLine("Suite capacity update failed, try again.");
-            }
+            Console.WriteLine($"Successfully changed capacity of suite {suiteID} to {newCapacity}");
         }
+        else
+        {
+            Console.WriteLine("Suite capacity update failed, try again.");
+        }
+
+        UserInput.WaitUntilKeyPress();
+
     }
 
     private void ShowSuites(List<Suite> suites)
