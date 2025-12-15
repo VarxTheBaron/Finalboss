@@ -48,11 +48,11 @@ internal class Program
 
     private static SecondaryMenu SetupGuestManagementMenu(GuestServices services)
     {
-        GuestRegistrationView guestRegMenu = new GuestRegistrationView("Register guest", services);
-        ViewAllGuests viewAllGuests = new ViewAllGuests("View all registered guests", services);
-        ViewCheckedInGuests viewCheeckedInGuests = new ViewCheckedInGuests("View all checked in guests", services);
-        ViewLateGuests viewLateGuests = new ViewLateGuests("View guests that has not checked in yet", services);
-        VieWDueCheckouts vieWDueCheckouts = new VieWDueCheckouts("View guests that has not checked out yet", services);
+        ISubMenu guestRegMenu = new GuestRegistrationView("Register guest", services);
+        ISubMenu viewAllGuests = new ViewAllGuests("View all registered guests", services);
+        ISubMenu viewCheeckedInGuests = new ViewCheckedInGuests("View all checked in guests", services);
+        ISubMenu viewLateGuests = new ViewLateGuests("View guests that has not checked in yet", services);
+        ISubMenu vieWDueCheckouts = new VieWDueCheckouts("View guests that has not checked out yet", services);
 
         ISubMenu[] guestMenus = [guestRegMenu, viewAllGuests, viewCheeckedInGuests, viewLateGuests, vieWDueCheckouts];
 
@@ -61,9 +61,9 @@ internal class Program
 
     private static SecondaryMenu SetUpSuiteMenu(SuiteServices services)
     {
-        AddSuiteView addSuiteView = new AddSuiteView("Register new suite", services);
+        ISubMenu addSuiteView = new AddSuiteView("Register new suite", services);
         ISubMenu updateSuiteNumberView = new UpdateSuiteNumberView("Update suite number of specific suite", services);
-        UpdateSuiteCapacityView updateSuiteCapacityView = new UpdateSuiteCapacityView("Update capacity of suites", services);
+        ISubMenu updateSuiteCapacityView = new UpdateSuiteCapacityView("Update capacity of suites", services);
 
         ISubMenu[] suiteMenus = [addSuiteView, updateSuiteNumberView, updateSuiteCapacityView];
 
