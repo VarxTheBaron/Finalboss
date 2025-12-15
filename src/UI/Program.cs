@@ -74,7 +74,7 @@ internal class Program
         ISubMenu updateSuiteTypeView = new UpdateSuiteTypeView("Update suite type of suite", suiteServices, suiteTypeServices);
         ISubMenu updateSuitePriceView = new UpdateSuitePriceView("Update price of suite", suiteServices, priceCategoryServices);
 
-        ISubMenu[] suiteMenus = [addSuiteView, updateSuiteNumberView, updateSuiteCapacityView, updateSuiteTypeView];
+        ISubMenu[] suiteMenus = [addSuiteView, updateSuiteNumberView, updateSuiteCapacityView, updateSuiteTypeView, updateSuitePriceView];
 
         return new SecondaryMenu("Suite Management", suiteMenus);
     }
