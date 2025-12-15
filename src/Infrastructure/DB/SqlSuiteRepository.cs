@@ -98,7 +98,10 @@ public class SqlSuiteRepository : ISuiteRepository
 
     public void UpdateSuiteType(int suiteID, SuiteType newType)
     {
-        throw new NotImplementedException();
+        _dbconn.Execute(@"
+        UPDATE Suite
+        SET SuiteTypeID = @NewSuiteTypeID
+        WHERE ID = @SuiteID", new { SuiteID = suiteID, NewSuiteTypeID = newType.Id });
     }
 
     private List<Suite> OrganizeSuitesInfo(IEnumerable<(int SuiteID, int SuiteNumber, int SuiteCapacity, int SuiteTypeID, string SuiteTypeName, int PriceCategoryID, decimal Price)> suitesInfo)
