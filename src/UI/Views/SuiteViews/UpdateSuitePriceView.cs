@@ -27,5 +27,34 @@ public class UpdateSuitePriceView : UpdateSuite, ISubMenu
 
         int suiteID = ChooseSuite(suites);
         if (suiteID == 0) return;
+
+        PriceCategory? priceCategory = ChooseNewPriceCategory(priceCategories);
+        if (priceCategory == null) return;
+    }
+
+    private PriceCategory? ChooseNewPriceCategory(List<PriceCategory> priceCategories)
+    {
+        while (true)
+        {
+            ShowPriceCategories(priceCategories);
+
+            Console.WriteLine("Type ID of price category you want to change to");
+            int option = UserInput.GetInt("price category ID (0 to cancel)>");
+
+            if (option == 0) return null;
+
+            foreach (PriceCategory pc in priceCategories)
+            {
+                if (option == pc.Id) return pc;
+            }
+        }
+    }
+
+    private void ShowPriceCategories(List<PriceCategory> priceCategories)
+    {
+        foreach (PriceCategory pc in priceCategories)
+        {
+            Console.WriteLine($"(ID {pc.Id}) {pc.Price}");
+        }
     }
 }
