@@ -38,7 +38,7 @@ class GuestManagementMenu : ISubMenu
 
     private bool ChooseMenu()
     {
-        int option = UserInput.GetIntKey(">");
+        int option = UserInput.GetIntKey("Choose menu (0 to go back)>");
         bool continueMenuLoop = true;
 
         if (option <= 0)
