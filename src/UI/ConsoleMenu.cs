@@ -1,4 +1,4 @@
-using ui;
+using UI.Interfaces;
 
 namespace UI;
 

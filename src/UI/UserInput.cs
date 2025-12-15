@@ -1,5 +1,5 @@
 
-namespace ui;
+namespace UI;
 
 public static class UserInput
 {

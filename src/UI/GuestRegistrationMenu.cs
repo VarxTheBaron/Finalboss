@@ -1,6 +1,6 @@
 using Core.Models;
 using Core.Services;
-using ui;
+using UI.Interfaces;
 
 namespace UI;
 

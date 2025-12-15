@@ -1,3 +1,5 @@
+using UI.Interfaces;
+
 namespace UI;
 
 class UnbookingMenu : ISubMenu
