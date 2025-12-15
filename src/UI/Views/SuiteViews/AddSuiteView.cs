@@ -59,20 +59,21 @@ public class AddSuiteView : ISubMenu
         // list available suite types and pick one or none to cancel
         List<SuiteType> suiteTypes = _suiteServices.GetSuiteTypes().ToList();
 
-        for (int i = 0; i < suiteTypes.Count; i++)
+        while (true)
         {
-            Console.WriteLine($"{i + 1}) {suiteTypes[i].Name}");
+            for (int i = 0; i < suiteTypes.Count; i++)
+            {
+                Console.WriteLine($"{i + 1}) {suiteTypes[i].Name}");
+            }
+
+            Console.WriteLine("Type the number of the suite type you want the new suite to have.");
+            int option = UserInput.GetInt("Suite type >");
+
+            if (option == 0)
+                return null;
+            else if (option > 0 && option <= suiteTypes.Count)
+                return suiteTypes[option - 1];
         }
-
-        Console.WriteLine("Type the number of the suite type you want the new suite to have.");
-        int option = UserInput.GetInt("Suite type >");
-
-        if (option == 0)
-            return null;
-        else if (option > 0 && option <= suiteTypes.Count)
-            return suiteTypes[option - 1];
-
-        return new SuiteType();
     }
 
     private PriceCategory GetPriceCategory()
