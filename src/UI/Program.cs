@@ -50,8 +50,9 @@ internal class Program
         ViewAllGuests viewAllGuests = new ViewAllGuests("View all registered guests", services);
         ViewCheckedInGuests viewCheeckedInGuests = new ViewCheckedInGuests("View all checked in guests", services);
         ViewLateGuests viewLateGuests = new ViewLateGuests("View guests that has not checked in yet", services);
+        VieWDueCheckouts vieWDueCheckouts = new VieWDueCheckouts("View guests that has not checked out yet", services);
 
-        ISubMenu[] guestMenus = [guestRegMenu, viewAllGuests, viewCheeckedInGuests, viewLateGuests];
+        ISubMenu[] guestMenus = [guestRegMenu, viewAllGuests, viewCheeckedInGuests, viewLateGuests, vieWDueCheckouts];
 
         return new GuestManagementMenu("Guest management", guestMenus);
     }
