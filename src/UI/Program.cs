@@ -20,17 +20,21 @@ internal class Program
 
     private static ISubMenu[] SetUpSubMenus(IDbConnection db)
     {
+        SqlGuestRepository sqlGuestRepository = new SqlGuestRepository(db);
+        SqlSuiteRepository sqlSuiteRepository = new SqlSuiteRepository(db);
         SqlSuiteTypeRepository sqlSuiteTypeRepository = new SqlSuiteTypeRepository(db);
+        SqlPriceCategoryRepository sqlPriceCategoryRepository = new SqlPriceCategoryRepository(db);
 
-        GuestServices guestServices = new(new SqlGuestRepository(db));
-        SuiteServices suiteServices = new(new SqlSuiteRepository(db), sqlSuiteTypeRepository, new SqlPriceCategoryRepository(db));
+        GuestServices guestServices = new(sqlGuestRepository);
+        SuiteServices suiteServices = new(sqlSuiteRepository, sqlSuiteTypeRepository, sqlPriceCategoryRepository);
         SuiteTypeServices suiteTypeServices = new(sqlSuiteTypeRepository);
+        PriceCategoryServices priceCategoryServices = new(sqlPriceCategoryRepository);
 
         ISubMenu[] subMenus = [new CheckInMenu("Check in"),
             new CheckOutMenu("Check out"),
             new BookingMenu("Make booking"),
             new UnbookingMenu("Cancel booking"),
-            SetUpSuiteMenu(suiteServices, suiteTypeServices),
+            SetUpSuiteMenu(suiteServices, suiteTypeServices, priceCategoryServices),
             SetupGuestManagementMenu(guestServices),
             new ExitMenu("Exit program")];
 
@@ -62,12 +66,13 @@ internal class Program
         return new SecondaryMenu("Guest management", guestMenus);
     }
 
-    private static SecondaryMenu SetUpSuiteMenu(SuiteServices suiteServices, SuiteTypeServices suiteTypeServices)
+    private static SecondaryMenu SetUpSuiteMenu(SuiteServices suiteServices, SuiteTypeServices suiteTypeServices, PriceCategoryServices priceCategoryServices)
     {
         ISubMenu addSuiteView = new AddSuiteView("Register new suite", suiteServices);
         ISubMenu updateSuiteNumberView = new UpdateSuiteNumberView("Update suite number of specific suite", suiteServices);
         ISubMenu updateSuiteCapacityView = new UpdateSuiteCapacityView("Update capacity of suites", suiteServices);
         ISubMenu updateSuiteTypeView = new UpdateSuiteTypeView("Update suite type of suite", suiteServices, suiteTypeServices);
+        ISubMenu updateSuitePriceView = new UpdateSuitePriceView("Update price of suite", suiteServices, priceCategoryServices);
 
         ISubMenu[] suiteMenus = [addSuiteView, updateSuiteNumberView, updateSuiteCapacityView, updateSuiteTypeView];
 
