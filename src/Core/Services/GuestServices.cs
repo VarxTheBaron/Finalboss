@@ -1,4 +1,5 @@
 using Core.Interfaces;
+using Core.Models;
 using Core.Services.Validators;
 
 namespace Core.Services;
@@ -31,5 +32,10 @@ public class GuestServices
         return check;
     }
 
-
+    public IEnumerable<Guest> GetAllGuests() => _guestRepository.GetAllGuests();
+    public IEnumerable<Guest> GetCheckedInGuests() => _guestRepository.GetCheckedInGuests();
+    public IEnumerable<Guest> GetLateCheckinGuests() => _guestRepository.GetLateCheckinGuests();
+    public IEnumerable<Guest> GetLateToCheckoutGuests() => _guestRepository.GetLateCheckinGuests();
+    public Guest GetGuestByID(int id) => _guestRepository.GetGuestByID(id);
+    public Guest GetGuestBySSN(string ssn) => _guestRepository.GetGuestBySSN(ssn);
 }
