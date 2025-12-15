@@ -48,8 +48,9 @@ internal class Program
     {
         GuestRegistrationMenu guestRegMenu = new("Register guest", services);
         ViewAllGuests viewAllGuests = new ViewAllGuests("View all registered guests", services);
+        ViewCheeckedInGuests viewCheeckedInGuests = new ViewCheeckedInGuests("View all checked in guests", services);
 
-        ISubMenu[] guestMenus = [guestRegMenu, viewAllGuests];
+        ISubMenu[] guestMenus = [guestRegMenu, viewAllGuests, viewCheeckedInGuests];
 
         return new GuestManagementMenu("Guest management", guestMenus);
     }
