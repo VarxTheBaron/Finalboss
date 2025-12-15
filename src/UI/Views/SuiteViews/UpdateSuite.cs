@@ -12,9 +12,20 @@ public abstract class UpdateSuite
         }
     }
 
-    protected int ChooseSuite()
+    protected int ChooseSuite(List<Suite> suites)
     {
-        Console.WriteLine("Type ID of the suite you want to edit");
-        return UserInput.GetInt("Suite ID (0 to cancel) >");
+        int option = 0;
+
+        while (true)
+        {
+            Console.WriteLine("Type ID of the suite you want to edit");
+            option = UserInput.GetInt("Suite ID (0 to cancel) >");
+
+            foreach (Suite suite in suites)
+            {
+                if (option == suite.Id || option == 0) return option;
+                else Console.WriteLine("You must type a correct suite ID!");
+            }
+        }
     }
 }

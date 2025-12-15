@@ -22,7 +22,7 @@ public class UpdateSuiteCapacityView : UpdateSuite, ISubMenu
 
         ShowSuites(suites);
 
-        int suiteID = ChooseSuite();
+        int suiteID = ChooseSuite(suites);
         if (suiteID == 0) return;
 
         int newCapacity = GetNewCapacity(suiteID);
