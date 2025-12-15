@@ -20,6 +20,19 @@ class GuestRegistrationMenu : ISubMenu
     {
         Console.Clear();
         Guest guest = GetGuestInfo();
+
+        int newID = _guestServices.RegisterGuest(guest.Name, guest.SocialSecurityNumber, guest.Phone, guest.Email);
+
+        if (newID > 0)
+        {
+            Console.WriteLine("Registration succeeded! new guest has ID: " + newID);
+        }
+        else
+        {
+            Console.WriteLine("Guest registration failed, try again.");
+        }
+
+        UserInput.WaitUntilKeyPress();
     }
 
     private Guest GetGuestInfo()
@@ -31,7 +44,7 @@ class GuestRegistrationMenu : ISubMenu
         phone = GetPhone();
         email = GetEmail();
 
-        Guest guest = guest = new Guest(name, ssn, phone, email);
+        Guest guest = new Guest(name, ssn, phone, email);
 
         return guest;
     }
