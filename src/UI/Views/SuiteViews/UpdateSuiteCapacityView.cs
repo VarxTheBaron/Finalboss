@@ -4,7 +4,7 @@ using UI.Interfaces;
 
 namespace UI.Views.SuiteViews;
 
-public class UpdateSuiteCapacityView : ISubMenu
+public class UpdateSuiteCapacityView : UpdateSuite, ISubMenu
 {
     public string MenuName { get; set; }
 
@@ -40,20 +40,6 @@ public class UpdateSuiteCapacityView : ISubMenu
         }
 
         UserInput.WaitUntilKeyPress();
-    }
-
-    private void ShowSuites(List<Suite> suites)
-    {
-        for (int i = 0; i < suites.Count; i++)
-        {
-            Console.WriteLine($"(ID {suites[i].Id}) Suite number: {suites[i].SuiteNumber} - current capacity: {suites[i].SuiteCapacity}");
-        }
-    }
-
-    private int ChooseSuite()
-    {
-        Console.WriteLine("Type ID of the suite you want to update the capacity of.");
-        return UserInput.GetInt("Suite ID (0 to cancel) >");
     }
 
     private int GetNewCapacity(int suiteID)
