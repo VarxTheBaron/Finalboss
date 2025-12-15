@@ -20,7 +20,6 @@ public class UpdateSuiteCapacityView : ISubMenu
     {
         List<Suite> suites = _suiteServices.GetAllSuites().ToList();
 
-
         ShowSuites(suites);
 
         int suiteID = ChooseSuite();
@@ -41,7 +40,6 @@ public class UpdateSuiteCapacityView : ISubMenu
         }
 
         UserInput.WaitUntilKeyPress();
-
     }
 
     private void ShowSuites(List<Suite> suites)
