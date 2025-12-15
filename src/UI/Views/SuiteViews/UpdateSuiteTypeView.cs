@@ -21,10 +21,37 @@ public class UpdateSuiteTypeView : UpdateSuite, ISubMenu
     public void Run()
     {
         List<Suite> suites = _suiteServices.GetAllSuites().ToList();
+        List<SuiteType> suiteTypes = _suiteTypeServices.GetAllSuiteTypes().ToList();
 
         ShowSuites(suites);
 
         int suiteID = ChooseSuite(suites);
         if (suiteID == 0) return;
+
+        SuiteType? newSuiteType = ChooseNewSuiteType(suiteTypes);
+        if (newSuiteType == null) return;
+    }
+
+    private SuiteType? ChooseNewSuiteType(List<SuiteType> suiteTypes)
+    {
+        ShowSuiteTypes(suiteTypes);
+
+        int option = UserInput.GetInt("");
+        if (option == 0) return null;
+
+        foreach (SuiteType st in suiteTypes)
+        {
+            if (option == st.Id) return st;
+        }
+
+        return null;
+    }
+
+    private void ShowSuiteTypes(List<SuiteType> suiteTypes)
+    {
+        foreach (SuiteType st in suiteTypes)
+        {
+            Console.WriteLine($"(ID {st.Id}) {st.Name}");
+        }
     }
 }
