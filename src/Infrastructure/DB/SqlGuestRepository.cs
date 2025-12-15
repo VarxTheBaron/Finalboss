@@ -52,7 +52,17 @@ public class SqlGuestRepository : IGuestRepository
 
     public bool GuestExists(string ssn)
     {
-        throw new NotImplementedException();
+        IEnumerable<Guest> guests;
+
+        guests = _dbconn.Query<Guest>("SELECT * FROM Guest g WHERE g.SSN = @SSN LIMIT 1",
+            new { @SSN = ssn });
+
+        foreach (Guest guest in guests)
+        {
+            if (guest.SocialSecurityNumber == ssn) return true;
+        }
+
+        return false;
     }
 
     public int RegisterGuest(string name, string ssn, string phone, string email)
