@@ -17,7 +17,7 @@ public class SqlGuestRepository : IGuestRepository
 
     public IEnumerable<Guest> GetAllGuests()
     {
-        IEnumerable<Guest> guests = _dbconn.Query<Guest>("SELECT * FROM Guest;");
+        IEnumerable<Guest> guests = _dbconn.Query<Guest>("SELECT g.ID AS Id, g.Name AS Name, g.SSN AS SocialSecurityNumber, g.Phone AS Phone, g.Email AS Email FROM Guest g;");
 
         return guests;
     }
