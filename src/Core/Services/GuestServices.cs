@@ -36,6 +36,4 @@ public class GuestServices
     public IEnumerable<Guest> GetCheckedInGuests() => _guestRepository.GetCheckedInGuests();
     public IEnumerable<Guest> GetLateCheckinGuests() => _guestRepository.GetLateCheckinGuests();
     public IEnumerable<Guest> GetLateToCheckoutGuests() => _guestRepository.GetLateCheckinGuests();
-    public Guest GetGuestByID(int id) => _guestRepository.GetGuestByID(id);
-    public Guest GetGuestBySSN(string ssn) => _guestRepository.GetGuestBySSN(ssn);
 }
