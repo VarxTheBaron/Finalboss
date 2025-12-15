@@ -6,9 +6,11 @@ class SuiteMenu : ISubMenu
 {
     public string MenuName { get; set; }
 
-    public SuiteMenu(string menuName)
+    private ISubMenu[] _suiteMenus;
+    public SuiteMenu(string menuName, ISubMenu[] suiteMenus)
     {
         MenuName = menuName;
+        _suiteMenus = suiteMenus;
     }
 
     public void Run()
