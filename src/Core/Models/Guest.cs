@@ -58,11 +58,15 @@ public class Guest : Entity
     {
     }
 
-    public Guest(string name, string socialSecurityNumber, string phone, string email)
+    public Guest(string name, string socialSecurityNumber, string phone, string email) : this(name, socialSecurityNumber)
+    {
+        Phone = phone;
+        Email = email;
+    }
+
+    public Guest(string name, string socialSecurityNumber)
     {
         Name = name;
         SocialSecurityNumber = socialSecurityNumber;
-        Phone = phone;
-        Email = email;
     }
 }
