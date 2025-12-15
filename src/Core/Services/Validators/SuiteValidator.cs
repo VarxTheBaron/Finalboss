@@ -59,11 +59,11 @@ public class SuiteValidator
 
     public bool ValidateSuiteType(SuiteType suiteType)
     {
-        var exisitingSuiteTypes = _suiteTypeRepository.GetAllSuiteTypes();
+        SuiteTypeValidator suiteTypeValidator = new(_suiteTypeRepository);
 
-        foreach (SuiteType st in exisitingSuiteTypes)
+        if (suiteTypeValidator.SuiteTypeExists(suiteType))
         {
-            if (st.Name == suiteType.Name) return true; // check if specified type exist in repository
+            return true;
         }
 
         return false;
