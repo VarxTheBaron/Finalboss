@@ -24,7 +24,15 @@ public class SqlGuestRepository : IGuestRepository
 
     public IEnumerable<Guest> GetCheckedInGuests()
     {
-        throw new NotImplementedException();
+        IEnumerable<Guest> guests = _dbconn.Query<Guest>(@"
+        SELECT g.ID AS Id, g.Name AS Name, g.SSN AS SocialSecurityNumber, g.Phone AS Phone, g.Email AS Email 
+        FROM Guest g
+        JOIN GuestBooking gb ON g.ID = gb.GuestID
+        JOIN Booking b ON b.ID = gb.BookingID
+        JOIN BookingStatus bs ON bs.ID = b.BookingStatusID
+        WHERE bs.Name = 'CheckedIn'");
+
+        return guests;
     }
 
     public Guest GetGuestByID(int id)
