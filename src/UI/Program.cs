@@ -5,6 +5,7 @@ using System.Data;
 using Core.Services;
 using InfraStructure.DB;
 using UI.Views.GuestViews;
+using UI.Views.SuiteViews;
 
 internal class Program
 {
@@ -60,7 +61,9 @@ internal class Program
 
     private static SecondaryMenu SetUpSuiteMenu(SuiteServices services)
     {
-        ISubMenu[] suiteMenus = [];
+        AddSuiteView addSuiteView = new AddSuiteView("Register new suite", services);
+
+        ISubMenu[] suiteMenus = [addSuiteView];
 
         return new SecondaryMenu("Suite Management", suiteMenus);
     }
