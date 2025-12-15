@@ -1,6 +1,7 @@
 using System.Data;
 using Core.Interfaces;
 using Core.Models;
+using Dapper;
 
 namespace InfraStructure.DB;
 
@@ -56,6 +57,9 @@ public class SqlGuestRepository : IGuestRepository
 
     public int RegisterGuest(string name, string ssn, string phone, string email)
     {
-        throw new NotImplementedException();
+        int newID = _dbconn.ExecuteScalar<int>("INSERT INTO Guest (Name, SSN, Phone, Email) VALUES (@Name, @SSN, @Phone, @Email); SELECT LAST_INSERT_ID();",
+            new { @Name = name, @SSN = ssn, @Phone = phone, @Email = email });
+
+        return newID;
     }
 }
