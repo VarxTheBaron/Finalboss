@@ -61,6 +61,11 @@ public static class UserInput
         }
     }
 
+    public static void WaitUntilKeyPress()
+    {
+        GetStringKey("Press any button to continue...");
+    }
+
     private static void DisplayPrompt(string prompt)
     {
         Console.ForegroundColor = PromptColor;
