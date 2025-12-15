@@ -14,7 +14,8 @@ public abstract class ViewGuests(string menuName, GuestServices guestServices) :
     {
         Console.Clear();
 
-        IEnumerable<Guest> guests = GetGuests();
+        List<Guest> guests = GetGuests().ToList();
+        RemoveDuplicateGuests(ref guests);
 
         foreach (Guest g in guests)
         {
@@ -32,5 +33,22 @@ public abstract class ViewGuests(string menuName, GuestServices guestServices) :
         IEnumerable<Guest> guests = [];
 
         return guests;
+    }
+
+    private void RemoveDuplicateGuests(ref List<Guest> guests)
+    {
+        for (int i = 0; i < guests.Count; i++)
+        {
+            for (int u = 0; u < guests.Count; u++)
+            {
+                if (i == u)
+                    continue;
+
+                if (guests[i].Id == guests[u].Id)
+                {
+                    guests.RemoveAt(u);
+                }
+            }
+        }
     }
 }
