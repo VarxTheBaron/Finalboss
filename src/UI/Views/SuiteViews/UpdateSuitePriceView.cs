@@ -1,3 +1,4 @@
+using Core.Models;
 using Core.Services;
 using UI.Interfaces;
 
@@ -19,5 +20,12 @@ public class UpdateSuitePriceView : UpdateSuite, ISubMenu
 
     public void Run()
     {
+        List<Suite> suites = _suiteServices.GetAllSuites().ToList();
+        List<PriceCategory> priceCategories = _priceCategoryServices.GetAllPriceCategories().ToList();
+
+        ShowSuites(suites);
+
+        int suiteID = ChooseSuite(suites);
+        if (suiteID == 0) return;
     }
 }
