@@ -4,6 +4,7 @@ using MySql.Data.MySqlClient;
 using System.Data;
 using Core.Services;
 using InfraStructure.DB;
+using UI.Views.GuestViews;
 
 internal class Program
 {
@@ -44,8 +45,9 @@ internal class Program
     private static GuestManagementMenu SetupGuestManagementMenu(IDbConnection db)
     {
         GuestRegistrationMenu guestRegMenu = new("Register guest", new GuestServices(new SqlGuestRepository(db)));
+        ViewAllGuests viewAllGuests = new ViewAllGuests("View all registered guests", new GuestServices(new SqlGuestRepository(db)));
 
-        ISubMenu[] guestMenus = [guestRegMenu];
+        ISubMenu[] guestMenus = [guestRegMenu, viewAllGuests];
 
         return new GuestManagementMenu("Guest management", guestMenus);
     }
