@@ -8,7 +8,7 @@ public abstract class UpdateSuite
     {
         for (int i = 0; i < suites.Count; i++)
         {
-            Console.WriteLine($"(ID {suites[i].Id}) Suite number: {suites[i].SuiteNumber} - current capacity: {suites[i].SuiteCapacity}");
+            Console.WriteLine($"(ID {suites[i].Id}) Suite number: {suites[i].SuiteNumber} - capacity: {suites[i].SuiteCapacity} - type: {suites[i].SuiteType.Name} - price: {suites[i].Price}");
         }
     }
 
