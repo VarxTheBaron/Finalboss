@@ -61,6 +61,19 @@ public static class UserInput
         }
     }
 
+    public static bool GetConfirmation(string prompt)
+    {
+        while (true)
+        {
+            string input = GetStringKey(prompt + " (y/n)").ToLower();
+
+            if (input == "y") return true;
+            else if (input == "n") return false;
+
+            DisplayWarning("Press only 'y' or 'n' to continue.");
+        }
+    }
+
     public static void WaitUntilKeyPress()
     {
         GetStringKey("Press any button to continue...");
