@@ -2,15 +2,15 @@ using Core.Models;
 using Core.Services;
 using UI.Interfaces;
 
-namespace UI;
+namespace UI.Views.GuestViews;
 
-class GuestRegistrationMenu : ISubMenu
+class GuestRegistrationView : ISubMenu
 {
     public string MenuName { get; set; }
 
     private GuestServices _guestServices;
 
-    public GuestRegistrationMenu(string menuName, GuestServices guestServices)
+    public GuestRegistrationView(string menuName, GuestServices guestServices)
     {
         MenuName = menuName;
         _guestServices = guestServices;

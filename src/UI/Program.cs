@@ -48,7 +48,7 @@ internal class Program
 
     private static SecondaryMenu SetupGuestManagementMenu(GuestServices services)
     {
-        GuestRegistrationMenu guestRegMenu = new("Register guest", services);
+        GuestRegistrationView guestRegMenu = new GuestRegistrationView("Register guest", services);
         ViewAllGuests viewAllGuests = new ViewAllGuests("View all registered guests", services);
         ViewCheckedInGuests viewCheeckedInGuests = new ViewCheckedInGuests("View all checked in guests", services);
         ViewLateGuests viewLateGuests = new ViewLateGuests("View guests that has not checked in yet", services);
