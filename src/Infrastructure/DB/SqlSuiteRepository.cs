@@ -26,15 +26,7 @@ public class SqlSuiteRepository : ISuiteRepository
 
         var suitesInfo = _dbconn.Query<(int SuiteID, int SuiteNumber, int SuiteCapacity, int SuiteTypeID, string SuiteTypeName, int PriceCategoryID, decimal Price)>(query);
 
-        List<Suite> suites = [];
-        foreach (var si in suitesInfo)
-        {
-            SuiteType suiteType = new(si.SuiteTypeName) { Id = si.SuiteTypeID };
-            PriceCategory priceCategory = new(si.Price) { Id = si.PriceCategoryID };
-            Suite suite = new(suiteType, priceCategory, si.SuiteNumber, si.SuiteCapacity) { Id = si.SuiteID };
-
-            suites.Add(suite);
-        }
+        List<Suite> suites = OrganizeSuitesInfo(suitesInfo);
 
         return suites;
     }
@@ -101,5 +93,21 @@ public class SqlSuiteRepository : ISuiteRepository
     public void UpdateSuiteType(int suiteID, SuiteType newType)
     {
         throw new NotImplementedException();
+    }
+
+    private List<Suite> OrganizeSuitesInfo(IEnumerable<(int SuiteID, int SuiteNumber, int SuiteCapacity, int SuiteTypeID, string SuiteTypeName, int PriceCategoryID, decimal Price)> suitesInfo)
+    {
+        List<Suite> suites = [];
+
+        foreach (var si in suitesInfo)
+        {
+            SuiteType suiteType = new(si.SuiteTypeName) { Id = si.SuiteTypeID };
+            PriceCategory priceCategory = new(si.Price) { Id = si.PriceCategoryID };
+            Suite suite = new(suiteType, priceCategory, si.SuiteNumber, si.SuiteCapacity) { Id = si.SuiteID };
+
+            suites.Add(suite);
+        }
+
+        return suites;
     }
 }
