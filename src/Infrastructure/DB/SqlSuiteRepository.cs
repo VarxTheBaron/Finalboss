@@ -1,6 +1,7 @@
 using System.Data;
 using Core.Interfaces;
 using Core.Models;
+using Dapper;
 
 namespace InfraStructure.DB;
 
@@ -50,7 +51,11 @@ public class SqlSuiteRepository : ISuiteRepository
 
     public int RegisterSuite(Suite newSuite)
     {
-        throw new NotImplementedException();
+        int newID = _dbconn.ExecuteScalar<int>(@"INSERT INTO Suite (SuiteTypeID, PriceCategoryID, SuiteNumber, SuiteCapacity)
+            VALUES (@SuiteTypeID, @PriceCategoryID, @SuiteNumber, @SuiteCapacity); SELECT LAST_INSERT_ID();",
+            new { SuiteTypeID = newSuite.SuiteType.Id, PriceCategoryID = newSuite.PriceCategory.Id, SuiteNumber = newSuite.SuiteNumber, SuiteCapacity = newSuite.SuiteCapacity });
+
+        return newID;
     }
 
     public bool SuiteExists(int suiteID)
