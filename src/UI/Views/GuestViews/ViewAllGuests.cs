@@ -1,29 +1,16 @@
 using Core.Models;
 using Core.Services;
-using UI.Interfaces;
 
 namespace UI.Views.GuestViews;
 
-public class ViewAllGuests(string menuName, GuestServices guestServices) : ISubMenu
+public class ViewAllGuests : ViewGuests
 {
-    private GuestServices _guestServices = guestServices;
-
-    public string MenuName { get; set; } = menuName;
-
-    public void Run()
+    public ViewAllGuests(string menuName, GuestServices guestServices) : base(menuName, guestServices)
     {
-        Console.Clear();
+    }
 
-        IEnumerable<Guest> guests = _guestServices.GetAllGuests();
-
-        foreach (Guest g in guests)
-        {
-            if (g.Phone != null && g.Email != null)
-                Console.WriteLine($"(ID {g.Id}) {g.Name} - {g.SocialSecurityNumber} - {g.Phone} - {g.Email}\n");
-            else
-                Console.WriteLine($"(ID {g.Id}) {g.Name} - {g.SocialSecurityNumber}\n");
-        }
-
-        UserInput.WaitUntilKeyPress();
+    public override IEnumerable<Guest> GetGuests()
+    {
+        return _guestServices.GetAllGuests();
     }
 }
