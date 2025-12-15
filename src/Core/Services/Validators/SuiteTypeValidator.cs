@@ -32,4 +32,15 @@ public class SuiteTypeValidator
 
         return false;
     }
+
+    public bool SuiteTypeExists(SuiteType suiteType)
+    {
+        IEnumerable<SuiteType> suiteTypes = _suiteTypeRepository.GetAllSuiteTypes();
+        foreach (SuiteType st in suiteTypes)
+        {
+            if (suiteType.Name == st.Name && suiteType.Id == st.Id) return true;
+        }
+
+        return false;
+    }
 }
