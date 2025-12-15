@@ -21,6 +21,10 @@ public class AddSuiteView : ISubMenu
         Console.Clear();
         Suite suite = GetSuiteInfo();
 
+        // Cancel if null is returned
+        if (suite == null)
+            return;
+
         int newID = _suiteServices.RegisterSuite(suite);
 
         if (newID > 0)
@@ -36,9 +40,11 @@ public class AddSuiteView : ISubMenu
 
     }
 
-    private Suite GetSuiteInfo()
+    private Suite? GetSuiteInfo()
     {
-        SuiteType suiteType = GetSuiteType();
+        SuiteType? suiteType = GetSuiteType();
+        if (suiteType == null) return null; // cancels view and goes back to previous menu
+
         PriceCategory priceCategory = GetPriceCategory();
         int suiteNumber = GetSuiteNumber();
         int suiteCapacity = GetSuiteCapacity();
@@ -48,8 +54,24 @@ public class AddSuiteView : ISubMenu
         return suite;
     }
 
-    private SuiteType GetSuiteType()
+    private SuiteType? GetSuiteType()
     {
+        // list available suite types and pick one or none to cancel
+        List<SuiteType> suiteTypes = _suiteServices.GetSuiteTypes().ToList();
+
+        for (int i = 0; i < suiteTypes.Count; i++)
+        {
+            Console.WriteLine($"{i + 1}) {suiteTypes[i].Name}");
+        }
+
+        Console.WriteLine("Type the number of the suite type you want the new suite to have.");
+        int option = UserInput.GetInt("Suite type >");
+
+        if (option == 0)
+            return null;
+        else if (option > 0 && option <= suiteTypes.Count)
+            return suiteTypes[option - 1];
+
         return new SuiteType();
     }
 
