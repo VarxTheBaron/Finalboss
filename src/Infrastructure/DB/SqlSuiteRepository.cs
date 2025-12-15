@@ -16,7 +16,27 @@ public class SqlSuiteRepository : ISuiteRepository
 
     public IEnumerable<Suite> GetAllSuites()
     {
-        throw new NotImplementedException();
+        string query = @"
+        SELECT s.ID AS SuiteID, s.SuiteNumber, s.SuiteCapacity,
+        st.ID AS SuiteTypeID, st.Name AS SuiteTypeName,
+        pc.ID AS PriceCategoryID, pc.Price
+        FROM Suite s
+        JOIN SuiteType st ON s.SuiteTypeID = st.ID
+        JOIN PriceCategory pc ON s.PriceCategoryID = pc.ID;";
+
+        var suitesInfo = _dbconn.Query<(int SuiteID, int SuiteNumber, int SuiteCapacity, int SuiteTypeID, string SuiteTypeName, int PriceCategoryID, decimal Price)>(query);
+
+        List<Suite> suites = [];
+        foreach (var si in suitesInfo)
+        {
+            SuiteType suiteType = new(si.SuiteTypeName) { Id = si.SuiteTypeID };
+            PriceCategory priceCategory = new(si.Price) { Id = si.PriceCategoryID };
+            Suite suite = new(suiteType, priceCategory, si.SuiteNumber, si.SuiteCapacity) { Id = si.SuiteID };
+
+            suites.Add(suite);
+        }
+
+        return suites;
     }
 
     public IEnumerable<Suite> GetAvailableSuites(DateTime from, DateTime to)
