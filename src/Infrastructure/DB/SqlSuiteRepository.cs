@@ -4,11 +4,11 @@ using Core.Models;
 
 namespace InfraStructure.DB;
 
-public class SqlSuiiteRepository : ISuiteRepository
+public class SqlSuiteRepository : ISuiteRepository
 {
     private IDbConnection _dbconn;
 
-    public SqlSuiiteRepository(IDbConnection dbconn)
+    public SqlSuiteRepository(IDbConnection dbconn)
     {
         _dbconn = dbconn;
     }
