@@ -77,7 +77,10 @@ public class SqlSuiteRepository : ISuiteRepository
 
     public void UpdateSuiteCapacity(int suiteID, int newCapacity)
     {
-        throw new NotImplementedException();
+        _dbconn.Execute(@"
+        UPDATE Suite
+        SET SuiteCapacity = @NewCapacity
+        WHERE ID = @SuiteID", new { NewCapacity = newCapacity, SuiteID = suiteID });
     }
 
     public void UpdateSuiteNumber(int suiteID, int newNumber)
