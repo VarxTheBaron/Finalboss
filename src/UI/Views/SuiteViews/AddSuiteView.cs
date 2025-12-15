@@ -49,7 +49,10 @@ public class AddSuiteView : ISubMenu
         if (priceCategory == null) return null; // cancels view and goes back to previous menu
 
         int suiteNumber = GetSuiteNumber();
+        if (suiteNumber == 0) return null;
+
         int suiteCapacity = GetSuiteCapacity();
+        if (suiteCapacity == 0) return null;
 
         Suite suite = new Suite(suiteType, priceCategory, suiteNumber, suiteCapacity);
 
@@ -102,14 +105,14 @@ public class AddSuiteView : ISubMenu
 
     private int GetSuiteNumber()
     {
-        int suiteNumber = UserInput.GetInt("Suite number of new suite >");
+        int suiteNumber = UserInput.GetInt("Suite number of new suite (0 to cancel) >");
 
         return suiteNumber;
     }
 
     private int GetSuiteCapacity()
     {
-        int suiteCapacity = UserInput.GetInt("Suite capacity of new suite >");
+        int suiteCapacity = UserInput.GetInt("Suite capacity of new suite (0 to cancel) >");
 
         return suiteCapacity;
     }
