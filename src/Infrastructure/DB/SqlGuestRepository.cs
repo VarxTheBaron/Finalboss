@@ -17,7 +17,9 @@ public class SqlGuestRepository : IGuestRepository
 
     public IEnumerable<Guest> GetAllGuests()
     {
-        throw new NotImplementedException();
+        IEnumerable<Guest> guests = _dbconn.Query<Guest>("SELECT * FROM Guest;");
+
+        return guests;
     }
 
     public IEnumerable<Guest> GetCheckedInGuests()
