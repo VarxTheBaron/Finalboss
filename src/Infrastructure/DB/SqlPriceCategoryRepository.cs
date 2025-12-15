@@ -1,6 +1,7 @@
 using System.Data;
 using Core.Interfaces;
 using Core.Models;
+using Dapper;
 
 namespace InfraStructure.DB;
 
@@ -20,7 +21,9 @@ public class SqlPriceCategoryRepository : IPriceCategoryRepository
 
     public IEnumerable<PriceCategory> GetAllPriceCategories()
     {
-        throw new NotImplementedException();
+        IEnumerable<PriceCategory> priceCategories = _dbconn.Query<PriceCategory>("SELECT pc.ID AS Id, pc.Price AS Price FROM PriceCategory pc;");
+
+        return priceCategories;
     }
 
     public void UpdatePriceCategory(int priceCategoryID, decimal updatedPrice)
