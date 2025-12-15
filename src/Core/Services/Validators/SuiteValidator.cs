@@ -61,11 +61,6 @@ public class SuiteValidator
     {
         SuiteTypeValidator suiteTypeValidator = new(_suiteTypeRepository);
 
-        if (suiteTypeValidator.SuiteTypeExists(suiteType))
-        {
-            return true;
-        }
-
-        return false;
+        return suiteTypeValidator.SuiteTypeExists(suiteType);
     }
 }
