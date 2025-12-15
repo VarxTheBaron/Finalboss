@@ -52,7 +52,7 @@ public class SqlGuestRepository : IGuestRepository
         IEnumerable<Guest> guests;
 
         guests = _dbconn.Query<Guest>("SELECT * FROM Guest g WHERE g.ID = @ID LIMIT 1",
-            new { @ID = id });
+            new { ID = id });
 
         foreach (Guest guest in guests)
         {
@@ -67,7 +67,7 @@ public class SqlGuestRepository : IGuestRepository
         IEnumerable<Guest> guests;
 
         guests = _dbconn.Query<Guest>("SELECT * FROM Guest g WHERE g.SSN = @SSN LIMIT 1",
-            new { @SSN = ssn });
+            new { SSN = ssn });
 
         foreach (Guest guest in guests)
         {
@@ -80,7 +80,7 @@ public class SqlGuestRepository : IGuestRepository
     public int RegisterGuest(string name, string ssn, string phone, string email)
     {
         int newID = _dbconn.ExecuteScalar<int>("INSERT INTO Guest (Name, SSN, Phone, Email) VALUES (@Name, @SSN, @Phone, @Email); SELECT LAST_INSERT_ID();",
-            new { @Name = name, @SSN = ssn, @Phone = phone, @Email = email });
+            new { Name = name, SSN = ssn, Phone = phone, Email = email });
 
         return newID;
     }
