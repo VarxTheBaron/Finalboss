@@ -47,7 +47,17 @@ public class SqlGuestRepository : IGuestRepository
 
     public bool GuestExists(int id)
     {
-        throw new NotImplementedException();
+        IEnumerable<Guest> guests;
+
+        guests = _dbconn.Query<Guest>("SELECT * FROM Guest g WHERE g.ID = @ID LIMIT 1",
+            new { @ID = id });
+
+        foreach (Guest guest in guests)
+        {
+            if (guest.Id == id) return true;
+        }
+
+        return false;
     }
 
     public bool GuestExists(string ssn)
