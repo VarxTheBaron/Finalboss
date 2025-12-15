@@ -30,7 +30,7 @@ public class SqlGuestRepository : IGuestRepository
         JOIN GuestBooking gb ON g.ID = gb.GuestID
         JOIN Booking b ON b.ID = gb.BookingID
         JOIN BookingStatus bs ON bs.ID = b.BookingStatusID
-        WHERE bs.Name = 'CheckedIn'");
+        WHERE bs.Name = 'CheckedIn';");
 
         return guests;
     }
