@@ -19,7 +19,7 @@ public class AddSuiteView : ISubMenu
     public void Run()
     {
         Console.Clear();
-        Suite suite = GetSuiteInfo();
+        Suite? suite = GetSuiteInfo();
 
         // Cancel if null is returned
         if (suite == null)
