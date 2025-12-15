@@ -20,12 +20,13 @@ internal class Program
     private static ISubMenu[] SetUpSubMenus(IDbConnection db)
     {
         GuestServices guestServices = new(new SqlGuestRepository(db));
+        SuiteServices suiteServices = new(new SqlSuiteRepository(db), new SqlSuiteTypeRepository(db), new SqlPriceCategoryRepository(db));
 
         ISubMenu[] subMenus = [new CheckInMenu("Check in"),
             new CheckOutMenu("Check out"),
             new BookingMenu("Make booking"),
             new UnbookingMenu("Cancel booking"),
-            new SuiteMenu("Suite management"),
+            SetUpSuiteMenu(suiteServices),
             SetupGuestManagementMenu(guestServices),
             new ExitMenu("Exit program")];
 
@@ -55,5 +56,12 @@ internal class Program
         ISubMenu[] guestMenus = [guestRegMenu, viewAllGuests, viewCheeckedInGuests, viewLateGuests, vieWDueCheckouts];
 
         return new GuestManagementMenu("Guest management", guestMenus);
+    }
+
+    private static SuiteMenu SetUpSuiteMenu(SuiteServices services)
+    {
+        ISubMenu[] suiteMenus = [];
+
+        return new SuiteMenu("Suite Management", suiteMenus);
     }
 }
