@@ -2,13 +2,13 @@ using UI.Interfaces;
 
 namespace UI;
 
-class GuestManagementMenu : ISubMenu
+class SecondaryMenu : ISubMenu
 {
     public string MenuName { get; set; }
 
     private ISubMenu[] _guestMenus;
 
-    public GuestManagementMenu(string menuName, ISubMenu[] guestMenus)
+    public SecondaryMenu(string menuName, ISubMenu[] guestMenus)
     {
         MenuName = menuName;
         _guestMenus = guestMenus;
