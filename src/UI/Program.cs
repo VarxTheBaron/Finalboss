@@ -45,7 +45,7 @@ internal class Program
         return new MySqlConnection(connectionString);
     }
 
-    private static GuestManagementMenu SetupGuestManagementMenu(GuestServices services)
+    private static SecondaryMenu SetupGuestManagementMenu(GuestServices services)
     {
         GuestRegistrationMenu guestRegMenu = new("Register guest", services);
         ViewAllGuests viewAllGuests = new ViewAllGuests("View all registered guests", services);
@@ -55,13 +55,13 @@ internal class Program
 
         ISubMenu[] guestMenus = [guestRegMenu, viewAllGuests, viewCheeckedInGuests, viewLateGuests, vieWDueCheckouts];
 
-        return new GuestManagementMenu("Guest management", guestMenus);
+        return new SecondaryMenu("Guest management", guestMenus);
     }
 
-    private static SuiteMenu SetUpSuiteMenu(SuiteServices services)
+    private static SecondaryMenu SetUpSuiteMenu(SuiteServices services)
     {
         ISubMenu[] suiteMenus = [];
 
-        return new SuiteMenu("Suite Management", suiteMenus);
+        return new SecondaryMenu("Suite Management", suiteMenus);
     }
 }
