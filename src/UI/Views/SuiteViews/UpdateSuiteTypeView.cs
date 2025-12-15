@@ -30,21 +30,37 @@ public class UpdateSuiteTypeView : UpdateSuite, ISubMenu
 
         SuiteType? newSuiteType = ChooseNewSuiteType(suiteTypes);
         if (newSuiteType == null) return;
+
+        bool successChange = _suiteServices.UpdateSuiteType(suiteID, newSuiteType);
+
+        if (successChange)
+        {
+            Console.WriteLine("Successfully changed suitetype!");
+        }
+        else
+        {
+            Console.WriteLine("Suite type change failed, try again.");
+        }
+
+        UserInput.WaitUntilKeyPress();
     }
 
     private SuiteType? ChooseNewSuiteType(List<SuiteType> suiteTypes)
     {
-        ShowSuiteTypes(suiteTypes);
-
-        int option = UserInput.GetInt("");
-        if (option == 0) return null;
-
-        foreach (SuiteType st in suiteTypes)
+        while (true)
         {
-            if (option == st.Id) return st;
-        }
+            ShowSuiteTypes(suiteTypes);
 
-        return null;
+            Console.WriteLine("Type ID suite type you want to change to");
+            int option = UserInput.GetInt("Suite type ID (0 to cancel)>");
+
+            if (option == 0) return null;
+
+            foreach (SuiteType st in suiteTypes)
+            {
+                if (option == st.Id) return st;
+            }
+        }
     }
 
     private void ShowSuiteTypes(List<SuiteType> suiteTypes)
