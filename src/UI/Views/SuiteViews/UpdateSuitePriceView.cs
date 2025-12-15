@@ -30,6 +30,19 @@ public class UpdateSuitePriceView : UpdateSuite, ISubMenu
 
         PriceCategory? priceCategory = ChooseNewPriceCategory(priceCategories);
         if (priceCategory == null) return;
+
+        bool successChange = _suiteServices.UpdateSuitePrice(suiteID, priceCategory);
+
+        if (successChange)
+        {
+            Console.WriteLine("Successfully changed price category!");
+        }
+        else
+        {
+            Console.WriteLine("Price change failed, try again.");
+        }
+
+        UserInput.WaitUntilKeyPress();
     }
 
     private PriceCategory? ChooseNewPriceCategory(List<PriceCategory> priceCategories)
