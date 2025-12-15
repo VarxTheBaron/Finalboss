@@ -23,7 +23,7 @@ internal class Program
             new BookingMenu("Make booking"),
             new UnbookingMenu("Cancel booking"),
             new SuiteMenu("Suite management"),
-            SetupGuestRegisterationMenu(db),
+            SetupGuestManagementMenu(db),
             new ExitMenu("Exit program")];
 
         return subMenus;
@@ -41,8 +41,12 @@ internal class Program
         return new MySqlConnection(connectionString);
     }
 
-    private static GuestRegistrationMenu SetupGuestRegisterationMenu(IDbConnection db)
+    private static GuestManagementMenu SetupGuestManagementMenu(IDbConnection db)
     {
-        return new GuestRegistrationMenu("Guest Registration", new GuestServices(new SqlGuestRepository(db)));
+        GuestRegistrationMenu guestRegMenu = new("Register guest", new GuestServices(new SqlGuestRepository(db)));
+
+        ISubMenu[] guestMenus = [guestRegMenu];
+
+        return new GuestManagementMenu("Guest management", guestMenus);
     }
 }
