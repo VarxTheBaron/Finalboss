@@ -1,6 +1,8 @@
 ﻿using UI;
 using MySql.Data.MySqlClient;
 using System.Data;
+using Core.Services;
+using InfraStructure.DB;
 
 internal class Program
 {
@@ -8,19 +10,19 @@ internal class Program
     {
         using IDbConnection db = ConnectToDB();
 
-        IMenu mainMenu = new ConsoleMenu(SetUpSubMenus(), "Hotel Management Program");
+        IMenu mainMenu = new ConsoleMenu(SetUpSubMenus(db), "Hotel Management Program");
 
         mainMenu.Run();
     }
 
-    private static ISubMenu[] SetUpSubMenus()
+    private static ISubMenu[] SetUpSubMenus(IDbConnection db)
     {
         ISubMenu[] subMenus = [new CheckInMenu("Check in"),
             new CheckOutMenu("Check out"),
             new BookingMenu("Make booking"),
             new UnbookingMenu("Cancel booking"),
             new SuiteMenu("Suite management"),
-            new GuestRegistrationMenu("Guest registration"),
+            SetupGuestRegisterationMenu(db),
             new ExitMenu("Exit program")];
 
         return subMenus;
@@ -36,5 +38,10 @@ internal class Program
             connectionString = File.ReadAllText("../../ConnectionInfo.txt");
 
         return new MySqlConnection(connectionString);
+    }
+
+    private static GuestRegistrationMenu SetupGuestRegisterationMenu(IDbConnection db)
+    {
+        return new GuestRegistrationMenu("Guest Registration", new GuestServices(new SqlGuestRepository(db)));
     }
 }
