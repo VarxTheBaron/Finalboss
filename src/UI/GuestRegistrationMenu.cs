@@ -24,21 +24,14 @@ class GuestRegistrationMenu : ISubMenu
 
     private Guest GetGuestInfo()
     {
-        string name = "", ssn = "";
-        string? phone, email;
+        string name, ssn, phone, email;
 
         name = GetName();
         ssn = getSsn();
+        phone = GetPhone();
+        email = GetEmail();
 
-        Guest guest;
-        if (GetFullInfo(out phone, out email))
-        {
-            guest = new Guest(name, ssn, phone, email);
-        }
-        else
-        {
-            guest = new Guest(name, ssn);
-        }
+        Guest guest = guest = new Guest(name, ssn, phone, email);
 
         return guest;
     }
@@ -53,19 +46,13 @@ class GuestRegistrationMenu : ISubMenu
         return UserInput.GetString("Guests SSN / identificaiton nr. >");
     }
 
-    private bool GetFullInfo(out string? phone, out string? email)
+    private string GetPhone()
     {
-        bool returnFullInfo = UserInput.GetConfirmation("Does the guest have contact a phone nr. and email?");
+        return UserInput.GetString("Phone nr. to guest >");
+    }
 
-        if (returnFullInfo)
-        {
-            phone = UserInput.GetString("Phone nr. of new guest >");
-            email = UserInput.GetString("Email of new guest >");
-            return true;
-        }
-
-        phone = null;
-        email = null;
-        return false;
+    private string GetEmail()
+    {
+        return UserInput.GetString("Email to guest >");
     }
 }
