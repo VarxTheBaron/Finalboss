@@ -37,7 +37,11 @@ public class SqlGuestRepository : IGuestRepository
 
     public Guest GetGuestByID(int id)
     {
-        throw new NotImplementedException();
+        Guest guest = _dbconn.QuerySingle<Guest>(@"SELECT g.ID AS Id, g.Name AS Name, g.SSN AS SocialSecurityNumber, g.Phone AS Phone, g.Email AS Email 
+            FROM Guest g WHERE g.ID = @Id;",
+            new { Id = id });
+
+        return guest;
     }
 
     public Guest GetGuestBySSN(string ssn)
