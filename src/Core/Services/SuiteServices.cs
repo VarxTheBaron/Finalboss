@@ -79,4 +79,8 @@ public class SuiteServices
     public bool MakeSuiteUnavailable(int id, DateTime to) => _suiteRepository.MakeSuiteUnavailable(id, to);
     public bool MakeSuiteUnavailable(int id, DateTime from, DateTime to) => _suiteRepository.MakeSuiteUnavailable(id, from, to);
 
+    // suite type and price category repo passthroughs
+    public IEnumerable<SuiteType> GetSuiteTypes() => _suiteTypeRepository.GetAllSuiteTypes();
+    public IEnumerable<PriceCategory> GetPriceCategories() => _priceCategoryRepository.GetAllPriceCategories();
+
 }
