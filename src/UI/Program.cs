@@ -62,9 +62,10 @@ internal class Program
     private static SecondaryMenu SetUpSuiteMenu(SuiteServices services)
     {
         AddSuiteView addSuiteView = new AddSuiteView("Register new suite", services);
+        ISubMenu updateSuiteNumberView = new UpdateSuiteNumberView("Update suite number of specific suite", services);
         UpdateSuiteCapacityView updateSuiteCapacityView = new UpdateSuiteCapacityView("Update capacity of suites", services);
 
-        ISubMenu[] suiteMenus = [addSuiteView, updateSuiteCapacityView];
+        ISubMenu[] suiteMenus = [addSuiteView, updateSuiteNumberView, updateSuiteCapacityView];
 
         return new SecondaryMenu("Suite Management", suiteMenus);
     }
