@@ -45,7 +45,9 @@ public class AddSuiteView : ISubMenu
         SuiteType? suiteType = GetSuiteType();
         if (suiteType == null) return null; // cancels view and goes back to previous menu
 
-        PriceCategory priceCategory = GetPriceCategory();
+        PriceCategory? priceCategory = GetPriceCategory();
+        if (priceCategory == null) return null; // cancels view and goes back to previous menu
+
         int suiteNumber = GetSuiteNumber();
         int suiteCapacity = GetSuiteCapacity();
 
@@ -76,9 +78,26 @@ public class AddSuiteView : ISubMenu
         }
     }
 
-    private PriceCategory GetPriceCategory()
+    private PriceCategory? GetPriceCategory()
     {
-        return new PriceCategory();
+        // List available prices and pick one or none to cancel
+        List<PriceCategory> priceCategories = _suiteServices.GetPriceCategories().ToList();
+
+        while (true)
+        {
+            for (int i = 0; i < priceCategories.Count; i++)
+            {
+                Console.WriteLine($"{i + 1}) {priceCategories[i].Price}");
+            }
+
+            Console.WriteLine("Type the number of the price category you want the new suite to have.");
+            int option = UserInput.GetInt("Price category >");
+
+            if (option == 0)
+                return null;
+            else if (option > 0 && option <= priceCategories.Count)
+                return priceCategories[option - 1];
+        }
     }
 
     private int GetSuiteNumber()
