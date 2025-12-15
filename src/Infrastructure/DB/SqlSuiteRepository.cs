@@ -85,7 +85,10 @@ public class SqlSuiteRepository : ISuiteRepository
 
     public void UpdateSuiteNumber(int suiteID, int newNumber)
     {
-        throw new NotImplementedException();
+        _dbconn.Execute(@"
+        UPDATE Suite
+        SET SuiteNumber = @NewSuiteNumber
+        WHERE ID = @SuiteID", new { NewSuiteNumber = newNumber, SuiteID = suiteID });
     }
 
     public void UpdateSuitePrice(int suiteID, PriceCategory newCategory)
