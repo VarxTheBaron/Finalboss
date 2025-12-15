@@ -47,7 +47,15 @@ public class SqlGuestRepository : IGuestRepository
 
     public IEnumerable<Guest> GetLateCheckinGuests()
     {
-        throw new NotImplementedException();
+        IEnumerable<Guest> guests = _dbconn.Query<Guest>(@"
+        SELECT g.ID AS Id, g.Name AS Name, g.SSN AS SocialSecurityNumber, g.Phone AS Phone, g.Email AS Email 
+        FROM Guest g
+        JOIN GuestBooking gb ON g.ID = gb.GuestID
+        JOIN Booking b ON b.ID = gb.BookingID
+        JOIN BookingStatus bs ON bs.ID = b.BookingStatusID
+        WHERE bs.Name = 'Booked' AND NOW() > b.StartDate;");
+
+        return guests;
     }
 
     public IEnumerable<Guest> GetLateToCheckoutGuests()
