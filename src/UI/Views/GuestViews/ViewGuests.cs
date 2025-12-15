@@ -6,7 +6,7 @@ namespace UI.Views.GuestViews;
 
 public abstract class ViewGuests(string menuName, GuestServices guestServices) : ISubMenu
 {
-    private GuestServices _guestServices = guestServices;
+    protected GuestServices _guestServices = guestServices;
 
     public string MenuName { get; set; } = menuName;
 
