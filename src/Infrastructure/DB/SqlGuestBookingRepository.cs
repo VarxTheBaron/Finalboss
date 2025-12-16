@@ -1,6 +1,7 @@
 using System.Data;
 using Core.Interfaces;
 using Core.Models;
+using Dapper;
 
 namespace InfraStructure.DB;
 
@@ -15,7 +16,8 @@ public class SqlGuestBookingRepository : IGuestBookingRepository
 
     public void AddGuestToBooking(int bookingID, int guestID)
     {
-        throw new NotImplementedException();
+        string query = "INSERT INTO GuestBooking (BookingID, GuestID) VALUES (@BookingId, @GuestId)";
+        _dbconn.Execute(query, new { BookingId = bookingID, GuestId = guestID });
     }
 
     public IEnumerable<Guest> GetGuestsFromBooking(int bookingID)
