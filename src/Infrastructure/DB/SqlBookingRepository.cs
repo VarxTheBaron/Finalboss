@@ -81,12 +81,22 @@ public class SqlBookingRepository : IBookingRepository
 
     public void CheckIn(int bookingID)
     {
-        throw new NotImplementedException();
+        string query = @"
+        UPDATE Booking b
+        SET b.BookingStatusID = @NewStatusID
+        WHERE b.ID = @BookingID";
+
+        _dbconn.Execute(query, new { NewStatusID = BookingStatusToInt(BookingStatus.CheckedIn), BookingID = bookingID });
     }
 
     public void CheckOut(int bookingID)
     {
-        throw new NotImplementedException();
+        string query = @"
+        UPDATE Booking b
+        SET b.BookingStatusID = @NewStatusID
+        WHERE b.ID = @BookingID";
+
+        _dbconn.Execute(query, new { NewStatusID = BookingStatusToInt(BookingStatus.CheckedOut), BookingID = bookingID });
     }
 
     public IEnumerable<Booking> GetAllBookings()
