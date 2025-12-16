@@ -11,7 +11,7 @@ public class CreateBookingView : ISubMenu
     private BookingServices _bookingServices;
     private GuestServices _guestServices;
     private SuiteServices _suiteServices;
-    private string _dateFormat = "yyyymmdd";
+    private string _dateFormat = "yyyyMMdd";
 
     public CreateBookingView(string menuName, BookingServices bookingServices, GuestServices guestServices, SuiteServices suiteServices)
     {
