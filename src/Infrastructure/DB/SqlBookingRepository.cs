@@ -45,9 +45,8 @@ public class SqlBookingRepository : IBookingRepository
             // Console.WriteLine("trying step 3 commit");
             transaction.Commit();
         }
-        catch (Exception e)
+        catch
         {
-            // Console.WriteLine(@"Transaction failed, error message: " + e.Message);
             transaction.Rollback();
             newID = -1;
         }
