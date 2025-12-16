@@ -68,6 +68,7 @@ public class CreateBookingView : ISubMenu
 
     private Guest? GetGuest()
     {
+        Console.Clear();
         string ssn;
         Guest? guest;
         while (true)
@@ -92,6 +93,7 @@ public class CreateBookingView : ISubMenu
 
     private DateTime? GetEndDate(out DateTime? startDate)
     {
+        Console.Clear();
         while (true)
         {
             Console.WriteLine("Make booking from today or future? (y = today | n = future)");
@@ -131,6 +133,7 @@ public class CreateBookingView : ISubMenu
 
     private DateTime? GetStartDate()
     {
+        Console.Clear();
         DateTime startDate;
         while (true)
         {
@@ -160,6 +163,7 @@ public class CreateBookingView : ISubMenu
 
     private SuiteType? GetSuiteType()
     {
+        Console.Clear();
         IEnumerable<SuiteType> suiteTypes = _suiteServices.GetSuiteTypes();
 
         while (true)
@@ -188,6 +192,7 @@ public class CreateBookingView : ISubMenu
 
     private Suite? GetSuite(DateTime endDate, DateTime startDate, List<Suite> suites)
     {
+        Console.Clear();
         if (suites.Count == 0)
         {
             Console.WriteLine("No Suite found, try again");
