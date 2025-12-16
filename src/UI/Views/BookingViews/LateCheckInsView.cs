@@ -4,31 +4,14 @@ using UI.Interfaces;
 
 namespace UI.Views.BookingViews;
 
-public class LateCheckInView : BookingOveriew, ISubMenu
+public class LateCheckInView : BookingOveriew
 {
-    public string MenuName { get; set; }
-
-    private BookingServices _bookingServices;
-
-    private string _header = "--- Late check ins ---";
-
-    public LateCheckInView(string menuName, BookingServices bookingServices, GuestServices guestServices, SuiteServices suiteServices) : base(guestServices, suiteServices)
+    public LateCheckInView(string menuName, string header, BookingServices bookingServices, GuestServices guestServices, SuiteServices suiteServices) : base(menuName, header, bookingServices, guestServices, suiteServices)
     {
-        MenuName = menuName;
-        _bookingServices = bookingServices;
     }
 
-    public void Run()
+    protected override List<Booking> GetBookings()
     {
-        Console.Clear();
-        List<Booking> bookings = _bookingServices.GetLateCheckInBookings().ToList();
-
-        Console.WriteLine(_header);
-        ShowBookings(bookings);
-        Console.WriteLine(_header);
-
-        UserInput.WaitUntilKeyPress();
+        return _bookingServices.GetLateCheckInBookings().ToList();
     }
-
-
 }
