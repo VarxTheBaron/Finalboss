@@ -1,21 +1,58 @@
 using System.Data;
+using Core.Enums;
 using Core.Interfaces;
 using Core.Models;
+using Dapper;
 
 namespace InfraStructure.DB;
 
 public class SqlBookingRepository : IBookingRepository
 {
     private IDbConnection _dbconn;
+    private SqlGuestBookingRepository _sqlGuestBookingRepository;
 
-    public SqlBookingRepository(IDbConnection dbconn)
+    public SqlBookingRepository(IDbConnection dbconn, SqlGuestBookingRepository sqlGuestBookingRepository)
     {
         _dbconn = dbconn;
+        _sqlGuestBookingRepository = sqlGuestBookingRepository;
     }
 
     public int AddBooking(Booking booking)
     {
-        throw new NotImplementedException();
+        Console.WriteLine("inside AddBooking in SQL booking REPO");
+        string query = @"
+            INSERT INTO Booking (SuiteID, Price, ResponsibleGuestID, StartDate, EndDate, BookingStatusID, Notes) 
+            VALUES (@SuiteId, @Price, @ResponsibleGuestId, @StartDate, @EndDate, 1, @Notes); SELECT LAST_INSERT_ID();";
+        int newID;
+        var transaction = _dbconn.BeginTransaction();
+
+        try
+        {
+            Console.WriteLine("trying step 1");
+            newID = _dbconn.ExecuteScalar<int>(query, new
+            {
+                SuiteId = booking.SuiteID,
+                Price = booking.Price,
+                ResponsibleGuestId = booking.ResponsibleGuestID,
+                StartDate = booking.StartDate,
+                EndDate = booking.EndDate,
+                BookingStatusId = BookingStatusToInt(booking.BookingStatus),
+                Notes = booking.Notes
+            }, transaction
+            );
+            Console.WriteLine("step 1 succeeded! newID: " + newID + " \ntrying step 2, responsible guest: ");
+            _sqlGuestBookingRepository.AddGuestToBooking(newID, booking.ResponsibleGuestID, transaction);
+            Console.WriteLine("trying step 3 commit");
+            transaction.Commit();
+        }
+        catch (Exception e)
+        {
+            Console.WriteLine(@"Transaction failed, error message: " + e.Message);
+            transaction.Rollback();
+            newID = -1;
+        }
+
+        return newID;
     }
 
     public bool BookingExists(int bookingID)
@@ -55,7 +92,23 @@ public class SqlBookingRepository : IBookingRepository
 
     public IEnumerable<Booking> GetBookingsBySuiteID(int suiteID)
     {
-        throw new NotImplementedException();
+        string query = "SELECT * FROM Booking b WHERE b.SuiteID = @SpecifiedSuite";
+
+        var bookingsInfo = _dbconn.Query<(int ID, int SuiteID, decimal Price, int ResponsibleGuestID, DateTime StartDate, DateTime EndDate, DateTime? CheckOutTime, int BookingStatusID, string Notes)>(query,
+        new { SpecifiedSuite = suiteID });
+
+        List<Booking> bookings = [];
+
+        foreach (var bi in bookingsInfo)
+        {
+            Booking booking = new Booking(bi.SuiteID, bi.Price, bi.ResponsibleGuestID, bi.StartDate, bi.EndDate, bi.Notes);
+            booking.BookingStatus = IDToBookingStatus(bi.BookingStatusID);
+            booking.CheckoutTime = bi.CheckOutTime;
+
+            bookings.Add(booking);
+        }
+        Console.WriteLine("exiting GetBookingsBySuiteID, count: " + bookings.Count);
+        return bookings;
     }
 
     public IEnumerable<Booking> GetCheckedInBookings()
@@ -71,5 +124,21 @@ public class SqlBookingRepository : IBookingRepository
     public IEnumerable<Booking> GetLateCheckInBookings()
     {
         throw new NotImplementedException();
+    }
+
+    private BookingStatus IDToBookingStatus(int bookingStatusID)
+    {
+        if (bookingStatusID == 2) return BookingStatus.CheckedIn;
+        else if (bookingStatusID == 3) return BookingStatus.CheckedOut;
+        else if (bookingStatusID == 4) return BookingStatus.Canceled;
+        else return BookingStatus.Booked;
+    }
+
+    private int BookingStatusToInt(BookingStatus bookingStatus)
+    {
+        if (bookingStatus == BookingStatus.CheckedIn) return 1;
+        else if (bookingStatus == BookingStatus.CheckedOut) return 2;
+        else if (bookingStatus == BookingStatus.Canceled) return 3;
+        else return 0;
     }
 }
