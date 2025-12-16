@@ -52,6 +52,11 @@ public abstract class BookingOveriew : ISubMenu
             line += $"\n\tBooked suite: {suite.SuiteNumber}";
             line += $"\n\tFrom: {bookings[i].StartDate.ToString("yyyyMMdd")}\tTo: {bookings[i].EndDate.ToString("yyyyMMdd")}";
 
+            if (!string.IsNullOrWhiteSpace(bookings[i].Notes))
+            {
+                line += $"\n\tNotes: {bookings[i].Notes}";
+            }
+
 
             Console.WriteLine(line);
         }
