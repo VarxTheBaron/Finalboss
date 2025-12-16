@@ -21,6 +21,8 @@ public class LateCheckInView : BookingOveriew, ISubMenu
         List<Booking> bookings = _bookingServices.GetLateCheckInBookings().ToList();
 
         ShowBookings(bookings);
+
+        UserInput.WaitUntilKeyPress();
     }
 
 
