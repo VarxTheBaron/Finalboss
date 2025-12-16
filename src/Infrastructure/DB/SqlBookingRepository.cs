@@ -59,12 +59,12 @@ public class SqlBookingRepository : IBookingRepository
         try
         {
             GetBookingByID(bookingID);
-            Console.WriteLine("booking " + bookingID + " did exist, returning TRUE");
+            // Console.WriteLine("booking " + bookingID + " did exist, returning TRUE");
             return true;
         }
         catch
         {
-            Console.WriteLine("booking " + bookingID + " did not exist, returning FALSE");
+            // Console.WriteLine("booking " + bookingID + " did not exist, returning FALSE");
             return false;
         }
     }
