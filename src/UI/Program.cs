@@ -32,8 +32,7 @@ internal class Program
 
         ISubMenu[] subMenus = [new CheckInMenu("Check in"),
             new CheckOutMenu("Check out"),
-            new BookingMenu("Make booking"),
-            new UnbookingMenu("Cancel booking"),
+            SetUpBookingMenu(),
             SetUpSuiteMenu(suiteServices, suiteTypeServices, priceCategoryServices),
             SetupGuestManagementMenu(guestServices),
             new ExitMenu("Exit program")];
@@ -77,5 +76,12 @@ internal class Program
         ISubMenu[] suiteMenus = [addSuiteView, updateSuiteNumberView, updateSuiteCapacityView, updateSuiteTypeView, updateSuitePriceView];
 
         return new SecondaryMenu("Suite Management", suiteMenus);
+    }
+
+    private static SecondaryMenu SetUpBookingMenu()
+    {
+        ISubMenu[] bookingMenus = [];
+
+        return new SecondaryMenu("Booking menu", bookingMenus);
     }
 }
