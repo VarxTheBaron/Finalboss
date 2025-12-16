@@ -40,11 +40,13 @@ public class SqlSuiteRepository : ISuiteRepository
         FROM Suite s
         JOIN SuiteType st ON s.SuiteTypeID = st.ID
         JOIN PriceCategory pc ON s.PriceCategoryID = pc.ID
-        JOIN Booking b ON b.SuiteID = s.ID
-        WHERE @To <= b.StartDate OR @From >= b.EndDate";
+        JOIN Booking b ON b.SuiteID = s.ID        
+        JOIN BookingStatus bs ON b.BookingStatusID = bs.ID
+        WHERE (@To <= b.StartDate OR @From >= b.EndDate) AND (bs.Name = 'Booked' OR bs.Name = 'CheckedIn')";
 
         var suitesInfo = _dbconn.Query<(int SuiteID, int SuiteNumber, int SuiteCapacity, int SuiteTypeID, string SuiteTypeName, int PriceCategoryID, decimal Price)>(query,
-            new { To = $"{to.Year}{to.Month}{to.Day}", From = $"{from.Year}{from.Month}{from.Day}" });
+            new { To = to, From = from });
+
 
         List<Suite> suites = OrganizeSuitesInfo(suitesInfo);
 
