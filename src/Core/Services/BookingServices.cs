@@ -119,4 +119,11 @@ public class BookingServices
         _guestBookingRepository.RemoveGuestFromBooking(bookingID, guestID);
         return true;
     }
+
+    public IEnumerable<Booking> GetAllBookings() => _bookingRepository.GetAllBookings();
+    public IEnumerable<Booking> GetNotCheckedInBookings() => _bookingRepository.GetLateCheckInBookings();
+    public IEnumerable<Booking> GetCheckedInBookings() => _bookingRepository.GetCheckedInBookings();
+    public IEnumerable<Booking> GetFutureBookings() => _bookingRepository.GetFutureBookings();
+    public IEnumerable<Booking> GetBookingsByGuestID(int guestID) => _bookingRepository.GetBookingsByGuestID(guestID);
+    public IEnumerable<Booking> GetBookingsBySuiteID(int suiteID) => _bookingRepository.GetBookingsBySuiteID(suiteID);
 }
