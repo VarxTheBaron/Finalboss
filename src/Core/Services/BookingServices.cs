@@ -121,7 +121,7 @@ public class BookingServices
     }
 
     public IEnumerable<Booking> GetAllBookings() => _bookingRepository.GetAllBookings();
-    public IEnumerable<Booking> GetNotCheckedInBookings() => _bookingRepository.GetLateCheckInBookings();
+    public IEnumerable<Booking> GetLateCheckInBookings() => _bookingRepository.GetLateCheckInBookings();
     public IEnumerable<Booking> GetCheckedInBookings() => _bookingRepository.GetCheckedInBookings();
     public IEnumerable<Booking> GetFutureBookings() => _bookingRepository.GetFutureBookings();
     public IEnumerable<Booking> GetBookingsByGuestID(int guestID) => _bookingRepository.GetBookingsByGuestID(guestID);
