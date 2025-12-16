@@ -31,11 +31,36 @@ public class CreateBookingView : ISubMenu
         DateTime? startDate;
         DateTime? endDate = GetEndDate(out startDate);
         if (endDate == null) return;
+        if (startDate == null) startDate = DateTime.Today;
+
+        SuiteType? suiteType = GetSuiteType();
+        if (suiteType == null) return;
+
+        List<Suite> suites = _suiteServices.GetAvailableSuites(startDate.Value, endDate.Value).ToList();
+        suites = TrimSuitesByType(suites, suiteType);
+
+        Suite? suite = GetSuite(endDate.Value, startDate.Value, suites);
+        if (suite == null) return;
 
 
 
         Console.WriteLine("found guest: " + guest.Name);
         Console.WriteLine($"start: {startDate.Value.Year}/{startDate.Value.Month}/{startDate.Value.Day}, end: {endDate.Value.Year}/{endDate.Value.Month}/{endDate.Value.Day}");
+        Console.WriteLine($"Desired suite type: {suiteType.Name}");
+        Console.WriteLine($"Selected suite: ({suite.Id}) {suite.SuiteNumber}");
+
+        Booking booking = new Booking(suite.Id, suite.PriceCategory, guest.Id, startDate.Value, endDate.Value);
+
+        int newBookingID = _bookingServices.AddBooking(booking);
+
+        if (newBookingID > 0)
+        {
+            Console.WriteLine($"Booking succeeded! New booking ID is: {newBookingID}");
+        }
+        else
+        {
+            Console.WriteLine("Booking failed, try again.");
+        }
 
         UserInput.WaitUntilKeyPress();
     }
@@ -130,5 +155,83 @@ public class CreateBookingView : ISubMenu
                 Console.WriteLine("Invalid date, try again");
             }
         }
+    }
+
+    private SuiteType? GetSuiteType()
+    {
+        IEnumerable<SuiteType> suiteTypes = _suiteServices.GetSuiteTypes();
+
+        while (true)
+        {
+            ShowSuiteTypes(suiteTypes);
+
+            Console.WriteLine("Type the ID of the suite type the guest wants.");
+            int option = UserInput.GetInt("Suite type ID (0 to cancel) >");
+            if (option == 0) return null;
+
+            foreach (SuiteType suiteType in suiteTypes)
+            {
+                if (option == suiteType.Id)
+                    return suiteType;
+            }
+        }
+    }
+
+    private void ShowSuiteTypes(IEnumerable<SuiteType> suiteTypes)
+    {
+        foreach (SuiteType suiteType in suiteTypes)
+        {
+            Console.WriteLine($"(ID {suiteType.Id}) {suiteType.Name}");
+        }
+    }
+
+    private Suite? GetSuite(DateTime endDate, DateTime startDate, List<Suite> suites)
+    {
+        while (true)
+        {
+            Console.WriteLine("Available suites: ");
+            ShowSuites(suites);
+
+            Console.WriteLine("Type the ID of suite you wish to book");
+            Suite? suite = ChooseSuite(suites);
+            return suite;
+        }
+    }
+
+    private void ShowSuites(IEnumerable<Suite> suites)
+    {
+        foreach (Suite suite in suites)
+        {
+            Console.WriteLine($"({suite.Id}) Suite number: {suite.SuiteNumber}");
+        }
+    }
+
+    private Suite? ChooseSuite(List<Suite> suites)
+    {
+        while (true)
+        {
+            int option = UserInput.GetInt("Suite ID (0 to cancel)>");
+            if (option == 0) return null;
+
+            foreach (Suite suite in suites)
+            {
+                if (suite.Id == option) return suite;
+            }
+
+            Console.WriteLine("Invalid choice, try again.");
+        }
+    }
+
+    private List<Suite> TrimSuitesByType(List<Suite> suites, SuiteType desiredType)
+    {
+        List<Suite> trimmed = [];
+
+        foreach (Suite suite in suites)
+        {
+            if (suite.SuiteType.Id == desiredType.Id && suite.SuiteType.Name == desiredType.Name)
+                trimmed.Add(suite);
+        }
+
+        return trimmed;
     }
 }
