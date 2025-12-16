@@ -87,7 +87,15 @@ public class SqlSuiteRepository : ISuiteRepository
 
     public bool SuiteExists(int suiteID)
     {
-        throw new NotImplementedException();
+        bool exists = false;
+
+        IEnumerable<Suite> suites = GetAllSuites();
+        foreach (Suite suite in suites)
+        {
+            if (suiteID == suite.Id) exists = true;
+        }
+
+        return exists;
     }
 
     public void UpdateSuiteCapacity(int suiteID, int newCapacity)
