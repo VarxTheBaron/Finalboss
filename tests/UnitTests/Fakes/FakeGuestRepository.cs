@@ -37,10 +37,10 @@ public class FakeGuestRepository : IGuestRepository
         throw new NotImplementedException();
     }
 
-    // public Guest GetGuestByID(int id)
-    // {
-    //     return guests[id - 1];
-    // }
+    public Guest GetGuestByID(int id)
+    {
+        return guests[id - 1];
+    }
 
     public Guest GetGuestBySSN(string ssn)
     {
