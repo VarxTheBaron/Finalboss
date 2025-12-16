@@ -18,7 +18,7 @@ public abstract class BookingOveriew
     {
         for (int i = 0; i < bookings.Count; i++)
         {
-            string line = $"{i + 1}) ID: {bookings[i].Id}";
+            string line = $"{i + 1}) ";
 
             Guest guest;
             if (_guestServices.TryGetGuest(bookings[i].ResponsibleGuestID, out guest))
