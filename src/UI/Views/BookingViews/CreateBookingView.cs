@@ -20,6 +20,34 @@ public class CreateBookingView : ISubMenu
 
     public void Run()
     {
+        Console.Clear();
 
+        Guest? guest = GetGuest();
+        if (guest == null) return;
+
+        Console.WriteLine("found guest: " + guest.Name);
+
+        UserInput.WaitUntilKeyPress();
+    }
+
+    private Guest? GetGuest()
+    {
+        string ssn;
+        Guest? guest;
+        while (true)
+        {
+            ssn = UserInput.GetString("Guest ssn (0 to cancel)>");
+
+            if (ssn == "0") return null;
+
+            if (_guestServices.TryGetGuest(ssn, out guest))
+            {
+                return guest;
+            }
+            else
+            {
+                Console.WriteLine($"Could not find guest with ssn: {ssn}");
+            }
+        }
     }
 }
