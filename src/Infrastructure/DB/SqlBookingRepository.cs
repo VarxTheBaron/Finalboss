@@ -56,12 +56,27 @@ public class SqlBookingRepository : IBookingRepository
 
     public bool BookingExists(int bookingID)
     {
-        throw new NotImplementedException();
+        try
+        {
+            GetBookingByID(bookingID);
+            Console.WriteLine("booking " + bookingID + " did exist, returning TRUE");
+            return true;
+        }
+        catch
+        {
+            Console.WriteLine("booking " + bookingID + " did not exist, returning FALSE");
+            return false;
+        }
     }
 
     public void CancelBooking(int bookingID)
     {
-        throw new NotImplementedException();
+        string query = @"
+        UPDATE Booking b
+        SET b.BookingStatusID = @NewStatusID
+        WHERE b.ID = @BookingID";
+
+        _dbconn.Execute(query, new { NewStatusID = BookingStatusToInt(BookingStatus.Canceled), BookingID = bookingID });
     }
 
     public void CheckIn(int bookingID)
@@ -81,12 +96,17 @@ public class SqlBookingRepository : IBookingRepository
 
     public Booking GetBookingByID(int bookingID)
     {
-        throw new NotImplementedException();
+        string query = "SELECT * FROM Booking b WHERE b.ID = @BookingID";
+
+        var bookingInfo = _dbconn.QueryFirst<(int ID, int SuiteID, decimal Price, int ResponsibleGuestID, DateTime StartDate, DateTime EndDate, DateTime? CheckOutTime, int BookingStatusID, string Notes)>(query,
+        new { BookingID = bookingID });
+
+        return BookingInfoToModel(bookingInfo);
     }
 
     public IEnumerable<Booking> GetBookingsByGuestID(int guestID)
     {
-        string query = "SELECT * FROM Booking b WHERE b.ID = @SpecifiedID";
+        string query = "SELECT * FROM Booking b WHERE b.ResponsibleGuestID = @SpecifiedID";
 
         var bookingsInfo = _dbconn.Query<(int ID, int SuiteID, decimal Price, int ResponsibleGuestID, DateTime StartDate, DateTime EndDate, DateTime? CheckOutTime, int BookingStatusID, string Notes)>(query,
         new { SpecifiedID = guestID });
@@ -129,7 +149,7 @@ public class SqlBookingRepository : IBookingRepository
 
         foreach (var bi in bookingsInfo)
         {
-            Booking booking = new Booking(bi.SuiteID, bi.Price, bi.ResponsibleGuestID, bi.StartDate, bi.EndDate, bi.Notes);
+            Booking booking = new Booking(bi.SuiteID, bi.Price, bi.ResponsibleGuestID, bi.StartDate, bi.EndDate, bi.Notes) { Id = bi.ID };
             booking.BookingStatus = IDToBookingStatus(bi.BookingStatusID);
             booking.CheckoutTime = bi.CheckOutTime;
 
@@ -137,6 +157,15 @@ public class SqlBookingRepository : IBookingRepository
         }
 
         return bookings;
+    }
+
+    private Booking BookingInfoToModel((int ID, int SuiteID, decimal Price, int ResponsibleGuestID, DateTime StartDate, DateTime EndDate, DateTime? CheckOutTime, int BookingStatusID, string Notes) bookingInfo)
+    {
+        Booking booking = new Booking(bookingInfo.SuiteID, bookingInfo.Price, bookingInfo.ResponsibleGuestID, bookingInfo.StartDate, bookingInfo.EndDate, bookingInfo.Notes) { Id = bookingInfo.ID };
+        booking.BookingStatus = IDToBookingStatus(bookingInfo.BookingStatusID);
+        booking.CheckoutTime = bookingInfo.CheckOutTime;
+
+        return booking;
     }
 
     private BookingStatus IDToBookingStatus(int bookingStatusID)
