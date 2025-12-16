@@ -3,13 +3,13 @@ using UI.Interfaces;
 
 namespace UI.Views.BookingViews;
 
-public class BookingOverview : ISubMenu
+public class LateCheckInView : ISubMenu
 {
     public string MenuName { get; set; }
 
     private BookingServices _bookingServices;
 
-    public BookingOverview(string menuName, BookingServices bookingServices)
+    public LateCheckInView(string menuName, BookingServices bookingServices)
     {
         MenuName = menuName;
         _bookingServices = bookingServices;

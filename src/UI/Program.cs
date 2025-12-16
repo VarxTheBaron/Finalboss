@@ -90,10 +90,19 @@ internal class Program
     {
         ISubMenu createBookingView = new CreateBookingView("Make a booking", bookingServices, guestServices, suiteServices);
         ISubMenu cancelBookingView = new CancelBookingView("Cancel booking", bookingServices, guestServices, suiteServices);
-        ISubMenu overiew = new BookingOverview("Bookings overview", bookingServices);
+        ISubMenu overiew = new SecondaryMenu("Bookings overview", SetUpBookingsOverview());
 
         ISubMenu[] bookingMenus = [createBookingView, cancelBookingView, overiew];
 
         return new SecondaryMenu("Booking menu", bookingMenus);
+    }
+
+    private static ISubMenu[] SetUpBookingsOverview(BookingServices bookingServices)
+    {
+
+        ISubMenu lateCheckings = new LateCheckInView("View late checkin", bookingServices);
+        ISubMenu[] overviews = [];
+
+        return overviews;
     }
 }
