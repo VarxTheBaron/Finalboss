@@ -36,13 +36,16 @@ public class CreateBookingView : ISubMenu
         Guest? guest;
         while (true)
         {
+            Console.WriteLine("Type the ssn / identification of the guest");
             ssn = UserInput.GetString("Guest ssn (0 to cancel)>");
 
             if (ssn == "0") return null;
 
             if (_guestServices.TryGetGuest(ssn, out guest))
             {
-                return guest;
+                Console.WriteLine($"Guest found: {guest.Name} - {guest.SocialSecurityNumber}");
+
+                if (UserInput.GetConfirmation("Confirm Guest?")) return guest;
             }
             else
             {
