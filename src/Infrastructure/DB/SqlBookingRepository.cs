@@ -130,12 +130,24 @@ public class SqlBookingRepository : IBookingRepository
 
     public IEnumerable<Booking> GetCheckedInBookings()
     {
-        throw new NotImplementedException();
+        string query = "SELECT * FROM Booking b WHERE b.BookingStatusID = @BookingStatusID;";
+
+        var bookingsInfo = _dbconn.Query<(int ID, int SuiteID, decimal Price, int ResponsibleGuestID, DateTime StartDate, DateTime EndDate, DateTime? CheckOutTime, int BookingStatusID, string Notes)>(query,
+        new { BookingStatusID = BookingStatusToDatabaseInt(BookingStatus.CheckedIn) });
+
+        List<Booking> bookings = BookingInfoToModel(bookingsInfo);
+        return bookings;
     }
 
     public IEnumerable<Booking> GetFutureBookings()
     {
-        throw new NotImplementedException();
+        string query = "SELECT * FROM Booking b WHERE b.StartDate >= NOW() AND b.BookingStatusID = @BookingStatusID;";
+
+        var bookingsInfo = _dbconn.Query<(int ID, int SuiteID, decimal Price, int ResponsibleGuestID, DateTime StartDate, DateTime EndDate, DateTime? CheckOutTime, int BookingStatusID, string Notes)>(query,
+        new { BookingStatusID = BookingStatusToDatabaseInt(BookingStatus.Booked) });
+
+        List<Booking> bookings = BookingInfoToModel(bookingsInfo);
+        return bookings;
     }
 
     public IEnumerable<Booking> GetLateCheckInBookings()
