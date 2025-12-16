@@ -32,6 +32,20 @@ public class GuestServices
         return check;
     }
 
+    public bool TryGetGuest(string ssn, out Guest? guest)
+    {
+        try
+        {
+            guest = _guestRepository.GetGuestBySSN(ssn);
+            return true;
+        }
+        catch
+        {
+            guest = null;
+            return false;
+        }
+    }
+
     public IEnumerable<Guest> GetAllGuests() => _guestRepository.GetAllGuests();
     public IEnumerable<Guest> GetCheckedInGuests() => _guestRepository.GetCheckedInGuests();
     public IEnumerable<Guest> GetLateCheckinGuests() => _guestRepository.GetLateCheckinGuests();
