@@ -91,7 +91,7 @@ internal class Program
         ISubMenu createBookingView = new CreateBookingView("Make a booking", bookingServices, guestServices, suiteServices);
         ISubMenu cancelBookingView = new CancelBookingView("Cancel booking", bookingServices, guestServices, suiteServices);
 
-        ISubMenu[] bookingMenus = [createBookingView];
+        ISubMenu[] bookingMenus = [createBookingView, cancelBookingView];
 
         return new SecondaryMenu("Booking menu", bookingMenus);
     }
