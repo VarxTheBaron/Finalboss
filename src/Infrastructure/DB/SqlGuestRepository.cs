@@ -46,7 +46,7 @@ public class SqlGuestRepository : IGuestRepository
 
     public Guest GetGuestBySSN(string ssn)
     {
-        Guest guest = _dbconn.QuerySingle<Guest>("SELECT * FROM Guest g WHERE g.SSN = '@GuestSsn';", new { GuestSsn = ssn });
+        Guest guest = _dbconn.QuerySingle<Guest>("SELECT * FROM Guest g WHERE g.SSN = @GuestSsn;", new { GuestSsn = ssn });
 
         return guest;
     }
