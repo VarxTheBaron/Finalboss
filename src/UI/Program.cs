@@ -25,15 +25,18 @@ internal class Program
         SqlSuiteRepository sqlSuiteRepository = new SqlSuiteRepository(db);
         SqlSuiteTypeRepository sqlSuiteTypeRepository = new SqlSuiteTypeRepository(db);
         SqlPriceCategoryRepository sqlPriceCategoryRepository = new SqlPriceCategoryRepository(db);
+        SqlBookingRepository sqlBookingRepository = new SqlBookingRepository(db);
+        SqlGuestBookingRepository sqlGuestBookingRepository = new SqlGuestBookingRepository(db);
 
         GuestServices guestServices = new(sqlGuestRepository);
         SuiteServices suiteServices = new(sqlSuiteRepository, sqlSuiteTypeRepository, sqlPriceCategoryRepository);
         SuiteTypeServices suiteTypeServices = new(sqlSuiteTypeRepository);
         PriceCategoryServices priceCategoryServices = new(sqlPriceCategoryRepository);
+        BookingServices bookingServices = new(sqlBookingRepository, sqlGuestBookingRepository, sqlSuiteRepository, sqlGuestRepository);
 
         ISubMenu[] subMenus = [new CheckInMenu("Check in"),
             new CheckOutMenu("Check out"),
-            SetUpBookingMenu(),
+            SetUpBookingMenu(bookingServices),
             SetUpSuiteMenu(suiteServices, suiteTypeServices, priceCategoryServices),
             SetupGuestManagementMenu(guestServices),
             new ExitMenu("Exit program")];
@@ -79,11 +82,11 @@ internal class Program
         return new SecondaryMenu("Suite Management", suiteMenus);
     }
 
-    private static SecondaryMenu SetUpBookingMenu()
+    private static SecondaryMenu SetUpBookingMenu(BookingServices bookingServices)
     {
         ISubMenu createBookingView = new CreateBookingView("Make a booking");
 
-        ISubMenu[] bookingMenus = [];
+        ISubMenu[] bookingMenus = [createBookingView];
 
         return new SecondaryMenu("Booking menu", bookingMenus);
     }
