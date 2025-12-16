@@ -14,7 +14,7 @@ public abstract class BookingOveriew
         _suiteServices = suiteServices;
     }
 
-    private void ShowBookings(List<Booking> bookings)
+    protected void ShowBookings(List<Booking> bookings)
     {
         for (int i = 0; i < bookings.Count; i++)
         {
