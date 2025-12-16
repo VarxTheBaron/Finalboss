@@ -143,6 +143,23 @@ public class SqlSuiteRepository : ISuiteRepository
             suites.Add(suite);
         }
 
-        return suites;
+        return EliminateDuplicates(suites);
+    }
+
+    private List<Suite> EliminateDuplicates(IEnumerable<Suite> suites)
+    {
+        List<Suite> trimmed = [];
+
+        foreach (Suite suite in suites)
+        {
+            bool existsInTrimmed = false;
+            foreach (Suite trimmedSuite in trimmed)
+            {
+                if (suite.Id == trimmedSuite.Id) existsInTrimmed = true;
+            }
+            if (!existsInTrimmed) trimmed.Add(suite);
+        }
+
+        return trimmed;
     }
 }
