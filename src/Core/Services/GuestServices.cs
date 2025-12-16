@@ -32,6 +32,20 @@ public class GuestServices
         return check;
     }
 
+    public bool TryGetGuest(int id, out Guest? guest)
+    {
+        try
+        {
+            guest = _guestRepository.GetGuestByID(id);
+            return true;
+        }
+        catch
+        {
+            guest = null;
+            return false;
+        }
+    }
+
     public bool TryGetGuest(string ssn, out Guest? guest)
     {
         try
