@@ -19,7 +19,7 @@ public class SqlBookingRepository : IBookingRepository
 
     public int AddBooking(Booking booking)
     {
-        Console.WriteLine("inside AddBooking in SQL booking REPO");
+        // Console.WriteLine("inside AddBooking in SQL booking REPO");
         string query = @"
             INSERT INTO Booking (SuiteID, Price, ResponsibleGuestID, StartDate, EndDate, BookingStatusID, Notes) 
             VALUES (@SuiteId, @Price, @ResponsibleGuestId, @StartDate, @EndDate, 1, @Notes); SELECT LAST_INSERT_ID();";
@@ -28,7 +28,7 @@ public class SqlBookingRepository : IBookingRepository
 
         try
         {
-            Console.WriteLine("trying step 1");
+            // Console.WriteLine("trying step 1");
             newID = _dbconn.ExecuteScalar<int>(query, new
             {
                 SuiteId = booking.SuiteID,
@@ -40,14 +40,14 @@ public class SqlBookingRepository : IBookingRepository
                 Notes = booking.Notes
             }, transaction
             );
-            Console.WriteLine("step 1 succeeded! newID: " + newID + " \ntrying step 2, responsible guest: ");
+            // Console.WriteLine("step 1 succeeded! newID: " + newID + " \ntrying step 2, responsible guest: ");
             _sqlGuestBookingRepository.AddGuestToBooking(newID, booking.ResponsibleGuestID, transaction);
-            Console.WriteLine("trying step 3 commit");
+            // Console.WriteLine("trying step 3 commit");
             transaction.Commit();
         }
         catch (Exception e)
         {
-            Console.WriteLine(@"Transaction failed, error message: " + e.Message);
+            // Console.WriteLine(@"Transaction failed, error message: " + e.Message);
             transaction.Rollback();
             newID = -1;
         }
@@ -107,7 +107,7 @@ public class SqlBookingRepository : IBookingRepository
 
             bookings.Add(booking);
         }
-        Console.WriteLine("exiting GetBookingsBySuiteID, count: " + bookings.Count);
+        // Console.WriteLine("exiting GetBookingsBySuiteID, count: " + bookings.Count);
         return bookings;
     }
 
