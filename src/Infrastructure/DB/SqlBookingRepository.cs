@@ -103,17 +103,8 @@ public class SqlBookingRepository : IBookingRepository
         var bookingsInfo = _dbconn.Query<(int ID, int SuiteID, decimal Price, int ResponsibleGuestID, DateTime StartDate, DateTime EndDate, DateTime? CheckOutTime, int BookingStatusID, string Notes)>(query,
         new { SpecifiedSuite = suiteID });
 
-        List<Booking> bookings = [];
+        List<Booking> bookings = BookingInfoToModel(bookingsInfo);
 
-        foreach (var bi in bookingsInfo)
-        {
-            Booking booking = new Booking(bi.SuiteID, bi.Price, bi.ResponsibleGuestID, bi.StartDate, bi.EndDate, bi.Notes);
-            booking.BookingStatus = IDToBookingStatus(bi.BookingStatusID);
-            booking.CheckoutTime = bi.CheckOutTime;
-
-            bookings.Add(booking);
-        }
-        // Console.WriteLine("exiting GetBookingsBySuiteID, count: " + bookings.Count);
         return bookings;
     }
 
