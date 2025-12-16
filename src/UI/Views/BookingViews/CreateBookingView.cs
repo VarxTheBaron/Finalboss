@@ -33,6 +33,7 @@ public class CreateBookingView : ISubMenu
         if (endDate == null) return;
         if (startDate == null) startDate = DateTime.Today;
 
+
         SuiteType? suiteType = GetSuiteType();
         if (suiteType == null) return;
 
@@ -44,10 +45,10 @@ public class CreateBookingView : ISubMenu
 
 
 
-        Console.WriteLine("found guest: " + guest.Name);
-        Console.WriteLine($"start: {startDate.Value.Year}/{startDate.Value.Month}/{startDate.Value.Day}, end: {endDate.Value.Year}/{endDate.Value.Month}/{endDate.Value.Day}");
-        Console.WriteLine($"Desired suite type: {suiteType.Name}");
-        Console.WriteLine($"Selected suite: ({suite.Id}) {suite.SuiteNumber}");
+        // Console.WriteLine("found guest: " + guest.Name);
+        // Console.WriteLine($"start: {startDate.Value.Year}/{startDate.Value.Month}/{startDate.Value.Day}, end: {endDate.Value.Year}/{endDate.Value.Month}/{endDate.Value.Day}");
+        // Console.WriteLine($"Desired suite type: {suiteType.Name}");
+        // Console.WriteLine($"Selected suite: ({suite.Id}) {suite.SuiteNumber}");
 
         Booking booking = new Booking(suite.Id, suite.PriceCategory, guest.Id, startDate.Value, endDate.Value);
 
@@ -187,6 +188,13 @@ public class CreateBookingView : ISubMenu
 
     private Suite? GetSuite(DateTime endDate, DateTime startDate, List<Suite> suites)
     {
+        if (suites.Count == 0)
+        {
+            Console.WriteLine("No Suite found, try again");
+            UserInput.WaitUntilKeyPress();
+            return null;
+        }
+
         while (true)
         {
             Console.WriteLine("Available suites: ");
