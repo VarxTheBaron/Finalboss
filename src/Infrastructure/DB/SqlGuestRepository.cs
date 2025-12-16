@@ -46,7 +46,9 @@ public class SqlGuestRepository : IGuestRepository
 
     public Guest GetGuestBySSN(string ssn)
     {
-        throw new NotImplementedException();
+        Guest guest = _dbconn.QuerySingle<Guest>("SELECT * FROM Guest g WHERE g.SSN = '@GuestSsn';", new { GuestSsn = ssn });
+
+        return guest;
     }
 
     public IEnumerable<Guest> GetLateCheckinGuests()
