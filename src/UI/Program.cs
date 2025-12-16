@@ -36,7 +36,7 @@ internal class Program
 
         ISubMenu[] subMenus = [new CheckInMenu("Check in"),
             new CheckOutMenu("Check out"),
-            SetUpBookingMenu(bookingServices),
+            SetUpBookingMenu(bookingServices, guestServices),
             SetUpSuiteMenu(suiteServices, suiteTypeServices, priceCategoryServices),
             SetupGuestManagementMenu(guestServices),
             new ExitMenu("Exit program")];
@@ -82,9 +82,9 @@ internal class Program
         return new SecondaryMenu("Suite Management", suiteMenus);
     }
 
-    private static SecondaryMenu SetUpBookingMenu(BookingServices bookingServices)
+    private static SecondaryMenu SetUpBookingMenu(BookingServices bookingServices, GuestServices guestServices)
     {
-        ISubMenu createBookingView = new CreateBookingView("Make a booking");
+        ISubMenu createBookingView = new CreateBookingView("Make a booking", bookingServices, guestServices);
 
         ISubMenu[] bookingMenus = [createBookingView];
 
