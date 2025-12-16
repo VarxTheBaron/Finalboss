@@ -14,10 +14,16 @@ public class SqlGuestBookingRepository : IGuestBookingRepository
         _dbconn = dbconn;
     }
 
+    private string AddGuestQuery = "INSERT INTO GuestBooking (BookingID, GuestID) VALUES (@BookingId, @GuestId)";
+
     public void AddGuestToBooking(int bookingID, int guestID)
     {
-        string query = "INSERT INTO GuestBooking (BookingID, GuestID) VALUES (@BookingId, @GuestId)";
-        _dbconn.Execute(query, new { BookingId = bookingID, GuestId = guestID });
+        _dbconn.Execute(AddGuestQuery, new { BookingId = bookingID, GuestId = guestID });
+    }
+
+    public void AddGuestToBooking(int bookingID, int guestID, IDbTransaction transaction)
+    {
+        _dbconn.Execute(AddGuestQuery, new { BookingId = bookingID, GuestId = guestID }, transaction);
     }
 
     public IEnumerable<Guest> GetGuestsFromBooking(int bookingID)
