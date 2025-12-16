@@ -33,12 +33,27 @@ public class SqlSuiteRepository : ISuiteRepository
 
     public IEnumerable<Suite> GetAvailableSuites(DateTime from, DateTime to)
     {
-        throw new NotImplementedException();
+        string query = @"
+        SELECT s.ID AS SuiteID, s.SuiteNumber, s.SuiteCapacity,
+        st.ID AS SuiteTypeID, st.Name AS SuiteTypeName,
+        pc.ID AS PriceCategoryID, pc.Price
+        FROM Suite s
+        JOIN SuiteType st ON s.SuiteTypeID = st.ID
+        JOIN PriceCategory pc ON s.PriceCategoryID = pc.ID
+        JOIN Booking b ON b.SuiteID = s.ID
+        WHERE @To <= b.StartDate OR @From >= b.EndDate";
+
+        var suitesInfo = _dbconn.Query<(int SuiteID, int SuiteNumber, int SuiteCapacity, int SuiteTypeID, string SuiteTypeName, int PriceCategoryID, decimal Price)>(query,
+            new { To = $"{to.Year}{to.Month}{to.Day}", From = $"{from.Year}{from.Month}{from.Day}" });
+
+        List<Suite> suites = OrganizeSuitesInfo(suitesInfo);
+
+        return suites;
     }
 
     public IEnumerable<Suite> GetAvailableSuites(DateTime to)
     {
-        throw new NotImplementedException();
+        return GetAvailableSuites(DateTime.Today, to);
     }
 
     public IEnumerable<Suite> GetOccupiedSuites()
