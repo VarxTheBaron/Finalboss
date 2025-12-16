@@ -1,5 +1,6 @@
 using Core.Models;
 using Core.Services;
+using Core.Enums;
 using UI.Interfaces;
 
 namespace UI.Views.BookingViews;
@@ -72,6 +73,7 @@ public class CancelBookingView : ISubMenu
                 continue;
             }
 
+            TrimBookings(ref bookings);
             Booking? booking = ChooseBooking(bookings);
             if (booking != null) return booking;
         }
@@ -163,9 +165,6 @@ public class CancelBookingView : ISubMenu
     {
         for (int i = 0; i < bookings.Count; i++)
         {
-            if (bookings[i].BookingStatus != Core.Enums.BookingStatus.Booked)
-                continue;
-
             string line = $"{i + 1}) ID: {bookings[i].Id}";
 
             Guest guest;
@@ -180,6 +179,18 @@ public class CancelBookingView : ISubMenu
 
 
             Console.WriteLine(line);
+        }
+    }
+
+    private void TrimBookings(ref List<Booking> bookings)
+    {
+        for (int i = 0; i < bookings.Count; i++)
+        {
+            if (bookings[i].BookingStatus != BookingStatus.Booked)
+            {
+                bookings.RemoveAt(i);
+                i--;
+            }
         }
     }
 }
