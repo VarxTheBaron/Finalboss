@@ -100,8 +100,9 @@ internal class Program
     private static ISubMenu[] SetUpBookingsOverview(BookingServices bookingServices, GuestServices guestServices, SuiteServices suiteServices)
     {
 
-        ISubMenu lateCheckins = new LateCheckInView("View late checkin", bookingServices, guestServices, suiteServices);
-        ISubMenu[] overviews = [lateCheckins];
+        ISubMenu lateCheckins = new LateCheckInView("View late checkin", "--- Late check ins ---", bookingServices, guestServices, suiteServices);
+        ISubMenu currentlyCheckedInView = new CurrentlyCheckedInView("View currently checked in bookings", "--- Currently checked in ---", bookingServices, guestServices, suiteServices);
+        ISubMenu[] overviews = [currentlyCheckedInView, lateCheckins];
 
         return overviews;
     }
