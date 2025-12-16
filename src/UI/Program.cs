@@ -6,6 +6,7 @@ using Core.Services;
 using InfraStructure.DB;
 using UI.Views.GuestViews;
 using UI.Views.SuiteViews;
+using UI.Views.BookingViews;
 
 internal class Program
 {
@@ -80,6 +81,8 @@ internal class Program
 
     private static SecondaryMenu SetUpBookingMenu()
     {
+        ISubMenu createBookingView = new CreateBookingView("Make a booking");
+
         ISubMenu[] bookingMenus = [];
 
         return new SecondaryMenu("Booking menu", bookingMenus);
