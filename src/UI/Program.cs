@@ -89,7 +89,7 @@ internal class Program
     private static SecondaryMenu SetUpBookingMenu(BookingServices bookingServices, GuestServices guestServices, SuiteServices suiteServices)
     {
         ISubMenu createBookingView = new CreateBookingView("Make a booking", bookingServices, guestServices, suiteServices);
-        ISubMenu cancelBookingView = new CancelBookingView("Cancel booking", bookingServices);
+        ISubMenu cancelBookingView = new CancelBookingView("Cancel booking", bookingServices, guestServices, suiteServices);
 
         ISubMenu[] bookingMenus = [createBookingView];
 
