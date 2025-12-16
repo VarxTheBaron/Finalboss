@@ -42,7 +42,12 @@ public class CreateBookingView : ISubMenu
         Suite? suite = GetSuite(endDate.Value, startDate.Value, suites);
         if (suite == null) return;
 
-        Booking booking = new Booking(suite.Id, suite.PriceCategory, guest.Id, startDate.Value, endDate.Value);
+        decimal price = GetSpecialPrice();
+        if (price == 0) return;
+        else if (price < 0) price = suite.Price;
+
+
+        Booking booking = new Booking(suite.Id, price, guest.Id, startDate.Value, endDate.Value);
 
         int newBookingID = _bookingServices.AddBooking(booking);
 
@@ -239,5 +244,21 @@ public class CreateBookingView : ISubMenu
         }
 
         return trimmed;
+    }
+
+
+    private decimal GetSpecialPrice()
+    {
+        Console.Clear();
+        while (true)
+        {
+            Console.WriteLine("Is the guest going to recieve a special price or standard price?");
+            if (!UserInput.GetConfirmation("Special price?")) return -1m;
+
+            Console.WriteLine("Type the special price the guest is supposed to recieve");
+            decimal option = UserInput.GetInt("Special price (0 to cancel) >");
+
+            return option;
+        }
     }
 }
