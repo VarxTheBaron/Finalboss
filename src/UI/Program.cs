@@ -25,8 +25,8 @@ internal class Program
         SqlSuiteRepository sqlSuiteRepository = new SqlSuiteRepository(db);
         SqlSuiteTypeRepository sqlSuiteTypeRepository = new SqlSuiteTypeRepository(db);
         SqlPriceCategoryRepository sqlPriceCategoryRepository = new SqlPriceCategoryRepository(db);
-        SqlBookingRepository sqlBookingRepository = new SqlBookingRepository(db);
         SqlGuestBookingRepository sqlGuestBookingRepository = new SqlGuestBookingRepository(db);
+        SqlBookingRepository sqlBookingRepository = new SqlBookingRepository(db, sqlGuestBookingRepository);
 
         GuestServices guestServices = new(sqlGuestRepository);
         SuiteServices suiteServices = new(sqlSuiteRepository, sqlSuiteTypeRepository, sqlPriceCategoryRepository);
@@ -53,7 +53,11 @@ internal class Program
         else
             connectionString = File.ReadAllText("../../ConnectionInfo.txt");
 
-        return new MySqlConnection(connectionString);
+        IDbConnection conn = new MySqlConnection(connectionString);
+
+        conn.Open();
+
+        return conn;
     }
 
     private static SecondaryMenu SetupGuestManagementMenu(GuestServices services)
