@@ -46,15 +46,15 @@ public class CreateBookingView : ISubMenu
         if (price == 0) return;
         else if (price < 0) price = suite.Price;
 
-
         Booking booking = new Booking(suite.Id, price, guest.Id, startDate.Value, endDate.Value);
-
         int newBookingID = _bookingServices.AddBooking(booking);
+        Console.Clear();
 
         if (newBookingID > 0)
         {
             Console.WriteLine($"Booking succeeded! New booking ID is: {newBookingID}");
             Console.WriteLine("Remember to also register any additional foreign guests to this booking ID if needed...");
+            Console.WriteLine("Also remember to manually check in...");
         }
         else
         {
