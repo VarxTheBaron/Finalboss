@@ -10,7 +10,7 @@ public interface IGuestRepository
     public IEnumerable<Guest> GetLateCheckinGuests();
     public IEnumerable<Guest> GetLateToCheckoutGuests();
     // public Guest GetGuestByID(int id);   // Not used anywhere
-    // public Guest GetGuestBySSN(string ssn);
+    public Guest GetGuestBySSN(string ssn);
     public bool GuestExists(int id);
     public bool GuestExists(string ssn);
 }

@@ -44,10 +44,10 @@ public class SqlGuestRepository : IGuestRepository
     //     return guest;
     // }
 
-    // public Guest GetGuestBySSN(string ssn)
-    // {
-    //     throw new NotImplementedException();
-    // }
+    public Guest GetGuestBySSN(string ssn)
+    {
+        throw new NotImplementedException();
+    }
 
     public IEnumerable<Guest> GetLateCheckinGuests()
     {

@@ -42,10 +42,10 @@ public class FakeGuestRepository : IGuestRepository
     //     return guests[id - 1];
     // }
 
-    // public Guest GetGuestBySSN(string ssn)
-    // {
-    //     throw new NotImplementedException();
-    // }
+    public Guest GetGuestBySSN(string ssn)
+    {
+        throw new NotImplementedException();
+    }
 
     public bool GuestExists(int id)
     {
