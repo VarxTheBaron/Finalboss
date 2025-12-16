@@ -10,13 +10,15 @@ public class CreateBookingView : ISubMenu
 
     private BookingServices _bookingServices;
     private GuestServices _guestServices;
+    private SuiteServices _suiteServices;
     private string _dateFormat = "yyyymmdd";
 
-    public CreateBookingView(string menuName, BookingServices bookingServices, GuestServices guestServices)
+    public CreateBookingView(string menuName, BookingServices bookingServices, GuestServices guestServices, SuiteServices suiteServices)
     {
         MenuName = menuName;
         _bookingServices = bookingServices;
         _guestServices = guestServices;
+        _suiteServices = suiteServices;
     }
 
     public void Run()
