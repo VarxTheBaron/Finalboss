@@ -33,7 +33,6 @@ public class CreateBookingView : ISubMenu
         if (endDate == null) return;
         if (startDate == null) startDate = DateTime.Today;
 
-
         SuiteType? suiteType = GetSuiteType();
         if (suiteType == null) return;
 
@@ -43,13 +42,6 @@ public class CreateBookingView : ISubMenu
         Suite? suite = GetSuite(endDate.Value, startDate.Value, suites);
         if (suite == null) return;
 
-
-
-        // Console.WriteLine("found guest: " + guest.Name);
-        // Console.WriteLine($"start: {startDate.Value.Year}/{startDate.Value.Month}/{startDate.Value.Day}, end: {endDate.Value.Year}/{endDate.Value.Month}/{endDate.Value.Day}");
-        // Console.WriteLine($"Desired suite type: {suiteType.Name}");
-        // Console.WriteLine($"Selected suite: ({suite.Id}) {suite.SuiteNumber}");
-
         Booking booking = new Booking(suite.Id, suite.PriceCategory, guest.Id, startDate.Value, endDate.Value);
 
         int newBookingID = _bookingServices.AddBooking(booking);
@@ -57,6 +49,7 @@ public class CreateBookingView : ISubMenu
         if (newBookingID > 0)
         {
             Console.WriteLine($"Booking succeeded! New booking ID is: {newBookingID}");
+            Console.WriteLine("Remember to also register any additional foreign guests to this booking ID if needed...");
         }
         else
         {
