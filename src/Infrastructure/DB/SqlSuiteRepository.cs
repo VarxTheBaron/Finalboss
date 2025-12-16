@@ -65,7 +65,20 @@ public class SqlSuiteRepository : ISuiteRepository
 
     public Suite GetSuiteById(int id)
     {
-        throw new NotImplementedException();
+        string query = @"
+        SELECT s.ID AS SuiteID, s.SuiteNumber, s.SuiteCapacity,
+        st.ID AS SuiteTypeID, st.Name AS SuiteTypeName,
+        pc.ID AS PriceCategoryID, pc.Price
+        FROM Suite s
+        JOIN SuiteType st ON s.SuiteTypeID = st.ID
+        JOIN PriceCategory pc ON s.PriceCategoryID = pc.ID
+        WHERE s.ID = @SpecifiedID";
+
+        var suiteInfo = _dbconn.QueryFirst<(int SuiteID, int SuiteNumber, int SuiteCapacity, int SuiteTypeID, string SuiteTypeName, int PriceCategoryID, decimal Price)>(query, new { SpecifiedID = id });
+
+        Suite suite = OrganizeSuitesInfo(suiteInfo);
+
+        return suite;
     }
 
     public bool MakeSuiteUnavailable(int suiteID, DateTime to)
@@ -146,6 +159,15 @@ public class SqlSuiteRepository : ISuiteRepository
         }
 
         return EliminateDuplicates(suites);
+    }
+
+    private Suite OrganizeSuitesInfo((int SuiteID, int SuiteNumber, int SuiteCapacity, int SuiteTypeID, string SuiteTypeName, int PriceCategoryID, decimal Price) suiteInfo)
+    {
+        SuiteType suiteType = new(suiteInfo.SuiteTypeName) { Id = suiteInfo.SuiteTypeID };
+        PriceCategory priceCategory = new(suiteInfo.Price) { Id = suiteInfo.PriceCategoryID };
+        Suite suite = new(suiteType, priceCategory, suiteInfo.SuiteNumber, suiteInfo.SuiteCapacity) { Id = suiteInfo.SuiteID };
+
+        return suite;
     }
 
     private List<Suite> EliminateDuplicates(IEnumerable<Suite> suites)
