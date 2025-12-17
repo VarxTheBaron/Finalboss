@@ -103,7 +103,10 @@ internal class Program
         ISubMenu lateCheckins = new LateCheckInView("View late checkin", "--- Late check ins ---", bookingServices, guestServices, suiteServices);
         ISubMenu currentlyCheckedInView = new CurrentlyCheckedInView("View currently checked in bookings", "--- Currently checked in ---", bookingServices, guestServices, suiteServices);
         ISubMenu futureBookingsView = new FutureBookingsView("View all future bookings", "--- Future bookings ---", bookingServices, guestServices, suiteServices);
-        ISubMenu[] overviews = [currentlyCheckedInView, lateCheckins, futureBookingsView];
+        ISubMenu missedBookingsView = new MissedBookingsView("View missed bookings", "--- Missed bookings ---", bookingServices, guestServices, suiteServices);
+
+
+        ISubMenu[] overviews = [currentlyCheckedInView, lateCheckins, missedBookingsView, futureBookingsView];
 
         return overviews;
     }
