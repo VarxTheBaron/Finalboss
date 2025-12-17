@@ -60,15 +60,11 @@ public class BookingServices
 
     public bool CheckIn(int bookingID)
     {
-        if (!_bookingRepository.BookingExists(bookingID))
-        {
-            return false;
-        }
+        if (!_bookingRepository.BookingExists(bookingID)) return false;
+        else if (DateTime.Now.Hour + _timeOffsetHours < checkInHour) return false;
 
-        if (DateTime.Now.Hour + _timeOffsetHours < checkInHour)
-        {
-            return false;
-        }
+        Booking booking = _bookingRepository.GetBookingByID(bookingID);
+        if (DateTime.Now < booking.StartDate) return false;
 
         _bookingRepository.CheckIn(bookingID);
         return true;
