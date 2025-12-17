@@ -76,7 +76,7 @@ public class SqlBookingRepository : IBookingRepository
         SET b.BookingStatusID = @NewStatusID
         WHERE b.ID = @BookingID";
 
-        _dbconn.Execute(query, new { NewStatusID = BookingStatusToInt(BookingStatus.Canceled), BookingID = bookingID });
+        _dbconn.Execute(query, new { NewStatusID = BookingStatusToDatabaseInt(BookingStatus.Canceled), BookingID = bookingID });
     }
 
     public void CheckIn(int bookingID)
@@ -86,7 +86,7 @@ public class SqlBookingRepository : IBookingRepository
         SET b.BookingStatusID = @NewStatusID
         WHERE b.ID = @BookingID";
 
-        _dbconn.Execute(query, new { NewStatusID = BookingStatusToInt(BookingStatus.CheckedIn), BookingID = bookingID });
+        _dbconn.Execute(query, new { NewStatusID = BookingStatusToDatabaseInt(BookingStatus.CheckedIn), BookingID = bookingID });
     }
 
     public void CheckOut(int bookingID)
@@ -96,7 +96,7 @@ public class SqlBookingRepository : IBookingRepository
         SET b.BookingStatusID = @NewStatusID
         WHERE b.ID = @BookingID";
 
-        _dbconn.Execute(query, new { NewStatusID = BookingStatusToInt(BookingStatus.CheckedOut), BookingID = bookingID });
+        _dbconn.Execute(query, new { NewStatusID = BookingStatusToDatabaseInt(BookingStatus.CheckedOut), BookingID = bookingID });
     }
 
     public IEnumerable<Booking> GetAllBookings()
