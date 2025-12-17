@@ -20,6 +20,7 @@ public static class ConsoleOutput
             Suite suite = suiteServices.GetSuiteByID(bookings[i].SuiteID);
             line += $"\n\tBooked suite: {suite.SuiteNumber}";
             line += $"\n\tFrom: {bookings[i].StartDate.ToString("yyyyMMdd")}\tTo: {bookings[i].EndDate.ToString("yyyyMMdd")}";
+            line += $"\n\tCurrent booking Status: " + bookings[i].BookingStatus;
 
             if (!string.IsNullOrWhiteSpace(bookings[i].Notes))
             {
