@@ -1,3 +1,4 @@
+using Core.Enums;
 using Core.Models;
 using Core.Services;
 using UI.Interfaces;
@@ -10,11 +11,13 @@ public class CheckInView : ISubMenu
 
     private BookingServices _bookingServices;
     private GuestServices _guestServices;
-    public CheckInView(string menuName, BookingServices bookingServices, GuestServices guestServices)
+    private SuiteServices _suiteServices;
+    public CheckInView(string menuName, BookingServices bookingServices, GuestServices guestServices, SuiteServices suiteServices)
     {
         MenuName = menuName;
         _bookingServices = bookingServices;
         _guestServices = guestServices;
+        _suiteServices = suiteServices;
     }
 
     public void Run()
@@ -22,6 +25,21 @@ public class CheckInView : ISubMenu
         Guest? guest = GetGuest();
         if (guest == null) return;
 
+        List<Booking> bookings = _bookingServices.GetBookingsByGuestID(guest.Id).ToList();
+        TrimBookings(ref bookings);
+        Booking? booking = GetBooking(bookings);
+    }
+
+    private Booking? GetBooking(List<Booking> bookings)
+    {
+        while (true)
+        {
+            Console.Clear();
+            ConsoleOutput.ShowBookings(bookings, _guestServices, _suiteServices);
+
+
+            return null;
+        }
     }
 
     private Guest? GetGuest()
@@ -45,6 +63,18 @@ public class CheckInView : ISubMenu
             {
                 Console.WriteLine($"No guest found with ssn: {ssn}.");
                 UserInput.WaitUntilKeyPress();
+            }
+        }
+    }
+
+    private void TrimBookings(ref List<Booking> bookings)
+    {
+        for (int i = 0; i < bookings.Count; i++)
+        {
+            if (bookings[i].BookingStatus != BookingStatus.Booked)
+            {
+                bookings.RemoveAt(i);
+                i--;
             }
         }
     }

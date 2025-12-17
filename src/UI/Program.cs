@@ -34,7 +34,7 @@ internal class Program
         PriceCategoryServices priceCategoryServices = new(sqlPriceCategoryRepository);
         BookingServices bookingServices = new(sqlBookingRepository, sqlGuestBookingRepository, sqlSuiteRepository, sqlGuestRepository);
 
-        ISubMenu[] subMenus = [new CheckInView("Check in", bookingServices, guestServices),
+        ISubMenu[] subMenus = [new CheckInView("Check in", bookingServices, guestServices, suiteServices),
             new CheckOutView("Check out", bookingServices, guestServices),
             SetUpBookingMenu(bookingServices, guestServices, suiteServices),
             SetUpSuiteMenu(suiteServices, suiteTypeServices, priceCategoryServices),
