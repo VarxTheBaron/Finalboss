@@ -27,7 +27,29 @@ public class CheckInView : ISubMenu
 
         List<Booking> bookings = _bookingServices.GetBookingsByGuestID(guest.Id).ToList();
         TrimBookings(ref bookings);
+
+        if (bookings.Count <= 0)
+        {
+            Console.Clear();
+            Console.WriteLine("No active bookings found for this guest...");
+            UserInput.WaitUntilKeyPress();
+        }
+
         Booking? booking = GetBooking(bookings);
+        if (booking == null) return;
+
+        bool checkin = _bookingServices.CheckIn(booking.Id);
+
+        if (checkin)
+        {
+            Console.WriteLine("Check in succeeded!");
+        }
+        else
+        {
+            Console.WriteLine("Failed to check in, try again.");
+        }
+
+        UserInput.WaitUntilKeyPress();
     }
 
     private Booking? GetBooking(List<Booking> bookings)
@@ -37,8 +59,12 @@ public class CheckInView : ISubMenu
             Console.Clear();
             ConsoleOutput.ShowBookings(bookings, _guestServices, _suiteServices);
 
+            int option = UserInput.GetInt("Booking (0 to cancel) >");
+            if (option == 0) return null;
+            else if (option < 0 || option > bookings.Count) continue;
+            else if (option > 0) option--; // to fit index
 
-            return null;
+            return bookings[option];
         }
     }
 
@@ -71,7 +97,7 @@ public class CheckInView : ISubMenu
     {
         for (int i = 0; i < bookings.Count; i++)
         {
-            if (bookings[i].BookingStatus != BookingStatus.Booked)
+            if (bookings[i].BookingStatus != BookingStatus.Booked || bookings[i].StartDate > DateTime.Now || bookings[i].EndDate < DateTime.Now)
             {
                 bookings.RemoveAt(i);
                 i--;
