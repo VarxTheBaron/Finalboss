@@ -33,6 +33,7 @@ public class CheckInView : ISubMenu
             Console.Clear();
             Console.WriteLine("No active bookings found for this guest...");
             UserInput.WaitUntilKeyPress();
+            return;
         }
 
         Booking? booking = GetBooking(bookings);
