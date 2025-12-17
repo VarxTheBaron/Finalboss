@@ -65,6 +65,7 @@ public class BookingServices
 
         Booking booking = _bookingRepository.GetBookingByID(bookingID);
         if (DateTime.Now < booking.StartDate) return false;
+        else if (DateTime.Now > booking.EndDate) return false;
 
         _bookingRepository.CheckIn(bookingID);
         return true;
