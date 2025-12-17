@@ -2,6 +2,7 @@ using Core.Enums;
 using Core.Models;
 using Core.Services;
 using UI.Interfaces;
+using UI.Views.ReviewViews;
 
 namespace UI.Views.BookingViews;
 
@@ -12,13 +13,15 @@ public class CheckOutView : ISubMenu
     private BookingServices _bookingServices;
     private GuestServices _guestServices;
     private SuiteServices _suiteServices;
+    private ReviewServices _reviewServices;
 
-    public CheckOutView(string menuName, BookingServices bookingServices, GuestServices guestServices, SuiteServices suiteServices)
+    public CheckOutView(string menuName, BookingServices bookingServices, GuestServices guestServices, SuiteServices suiteServices, ReviewServices reviewServices)
     {
         MenuName = menuName;
         _bookingServices = bookingServices;
         _guestServices = guestServices;
         _suiteServices = suiteServices;
+        _reviewServices = reviewServices;
     }
 
     public void Run()
@@ -45,13 +48,20 @@ public class CheckOutView : ISubMenu
         if (checkin)
         {
             Console.WriteLine("Check out succeeded!");
+            if (!UserInput.GetConfirmation("Did the customer leave a review?"))
+            {
+                return;
+            }
+
+            ISubMenu makeReviewView = new MakeReviewView("", booking.Id, _reviewServices);
+            makeReviewView.Run();
         }
         else
         {
             Console.WriteLine("Failed to check out, try again.");
+            UserInput.WaitUntilKeyPress();
         }
 
-        UserInput.WaitUntilKeyPress();
     }
 
     private Booking? GetBooking(List<Booking> bookings)

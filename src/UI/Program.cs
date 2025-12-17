@@ -27,15 +27,17 @@ internal class Program
         SqlPriceCategoryRepository sqlPriceCategoryRepository = new SqlPriceCategoryRepository(db);
         SqlGuestBookingRepository sqlGuestBookingRepository = new SqlGuestBookingRepository(db);
         SqlBookingRepository sqlBookingRepository = new SqlBookingRepository(db, sqlGuestBookingRepository);
+        SqlReviewRepository sqlReviewRepository = new SqlReviewRepository(db);
 
         GuestServices guestServices = new(sqlGuestRepository);
         SuiteServices suiteServices = new(sqlSuiteRepository, sqlSuiteTypeRepository, sqlPriceCategoryRepository);
         SuiteTypeServices suiteTypeServices = new(sqlSuiteTypeRepository);
         PriceCategoryServices priceCategoryServices = new(sqlPriceCategoryRepository);
         BookingServices bookingServices = new(sqlBookingRepository, sqlGuestBookingRepository, sqlSuiteRepository, sqlGuestRepository, 10);
+        ReviewServices reviewServices = new(sqlReviewRepository, sqlBookingRepository);
 
         ISubMenu[] subMenus = [new CheckInView("Check in", bookingServices, guestServices, suiteServices),
-            new CheckOutView("Check out", bookingServices, guestServices, suiteServices),
+            new CheckOutView("Check out", bookingServices, guestServices, suiteServices, reviewServices),
             SetUpBookingMenu(bookingServices, guestServices, suiteServices),
             SetUpSuiteMenu(suiteServices, suiteTypeServices, priceCategoryServices),
             SetupGuestManagementMenu(guestServices),
