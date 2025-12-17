@@ -32,7 +32,7 @@ internal class Program
         SuiteServices suiteServices = new(sqlSuiteRepository, sqlSuiteTypeRepository, sqlPriceCategoryRepository);
         SuiteTypeServices suiteTypeServices = new(sqlSuiteTypeRepository);
         PriceCategoryServices priceCategoryServices = new(sqlPriceCategoryRepository);
-        BookingServices bookingServices = new(sqlBookingRepository, sqlGuestBookingRepository, sqlSuiteRepository, sqlGuestRepository);
+        BookingServices bookingServices = new(sqlBookingRepository, sqlGuestBookingRepository, sqlSuiteRepository, sqlGuestRepository, 10);
 
         ISubMenu[] subMenus = [new CheckInView("Check in", bookingServices, guestServices, suiteServices),
             new CheckOutView("Check out", bookingServices, guestServices),
