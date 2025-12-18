@@ -15,7 +15,9 @@ public class SqlSuiteTypeRepository : ISuiteTypeRepository
 
     public int AddSuiteType(string name)
     {
-        throw new NotImplementedException();
+        string query = "INSERT INTO SuiteType (Name) VALUES (@NewTypeName); SELECT LAST_INSERT_ID()";
+
+        return _dbconn.ExecuteScalar<int>(query, new { NewTypeName = name });
     }
 
     public IEnumerable<SuiteType> GetAllSuiteTypes()
@@ -27,6 +29,11 @@ public class SqlSuiteTypeRepository : ISuiteTypeRepository
 
     public void UpdateSuiteType(int suiteTypeID, string newName)
     {
-        throw new NotImplementedException();
+        string query = @"
+            UPDATE SuiteType
+            SET Name = @NewName
+            WHERE ID = @SuiteTypeID;";
+
+        _dbconn.Execute(query, new { NewName = newName, SuiteTypeID = suiteTypeID });
     }
 }
