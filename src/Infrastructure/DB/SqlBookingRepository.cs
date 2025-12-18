@@ -101,7 +101,13 @@ public class SqlBookingRepository : IBookingRepository
 
     public IEnumerable<Booking> GetAllBookings()
     {
-        throw new NotImplementedException();
+        string query = "SELECT * FROM Booking";
+
+        var bookingsInfo = _dbconn.Query<(int ID, int SuiteID, decimal Price, int ResponsibleGuestID, DateTime StartDate, DateTime EndDate, DateTime? CheckOutTime, int BookingStatusID, string Notes)>(query);
+
+        List<Booking> bookings = BookingInfoToModel(bookingsInfo);
+
+        return bookings;
     }
 
     public Booking GetBookingByID(int bookingID)
