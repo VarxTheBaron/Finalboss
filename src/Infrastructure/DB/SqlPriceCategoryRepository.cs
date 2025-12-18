@@ -16,7 +16,11 @@ public class SqlPriceCategoryRepository : IPriceCategoryRepository
 
     public int AddPriceCategory(decimal price)
     {
-        throw new NotImplementedException();
+        string query = "INSERT INTO PriceCategory (Price) VALUES (@NewPrice); SELECT LAST_INSERT_ID();";
+
+        int newID = _dbconn.ExecuteScalar<int>(query, new { NewPrice = price });
+
+        return newID;
     }
 
     public IEnumerable<PriceCategory> GetAllPriceCategories()
@@ -28,6 +32,11 @@ public class SqlPriceCategoryRepository : IPriceCategoryRepository
 
     public void UpdatePriceCategory(int priceCategoryID, decimal updatedPrice)
     {
-        throw new NotImplementedException();
+        string query = @"
+        UPDATE PriceCategory
+        Price = @UpdatedPrice
+        WHERE ID = @PriceCategoryId";
+
+        _dbconn.Execute(query, new { PriceCategoryId = priceCategoryID, UpdatedPrice = updatedPrice });
     }
 }
