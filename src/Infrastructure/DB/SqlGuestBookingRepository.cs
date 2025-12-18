@@ -28,11 +28,23 @@ public class SqlGuestBookingRepository : IGuestBookingRepository
 
     public IEnumerable<Guest> GetGuestsFromBooking(int bookingID)
     {
-        throw new NotImplementedException();
+        string query = @"
+            SELECT g.ID, g.Name, g.SSN, g.Phone, g.Email 
+            FROM Guest g
+            JOIN GuestBooking gb ON g.ID = gb.
+            WHERE gb.BookingID = @BookingId";
+
+        IEnumerable<Guest> guests = _dbconn.Query<Guest>(query, new { BookingId = bookingID });
+
+        return guests;
     }
 
     public void RemoveGuestFromBooking(int bookingID, int guestID)
     {
-        throw new NotImplementedException();
+        string query = @"
+            DELETE FROM GuestBooking
+            WHERE BookingID = @BookingId AND GuestID = @GuestId";
+
+        _dbconn.Execute(query, new { BookingId = bookingID, GuestId = guestID });
     }
 }
