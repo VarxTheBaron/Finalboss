@@ -26,4 +26,9 @@ public class ReviewServices
 
         return _reviewRepository.AddReview(review);
     }
+
+    public IEnumerable<Review> GetAllReviews() => _reviewRepository.GetAllReviews();
+    public IEnumerable<Review> GetReviewsBetweenDates(DateTime from, DateTime to) => _reviewRepository.GetReviewsBetweenDates(from, to);
+    public double GetAverageScore() => _reviewRepository.GetAverageScore();
+    public double GetAverageScore(int suiteID) => _reviewRepository.GetAverageScore(suiteID);
 }
