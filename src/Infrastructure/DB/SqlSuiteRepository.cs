@@ -69,7 +69,7 @@ public class SqlSuiteRepository : ISuiteRepository
         JOIN SuiteType st ON s.SuiteTypeID = st.ID
         JOIN PriceCategory pc ON s.PriceCategoryID = pc.ID
         JOIN Booking b ON b.SuiteID = s.ID        
-        b.BookingStatusID = @CheckedInID;";
+        WHERE b.BookingStatusID = @CheckedInID;";
 
         var suitesInfo = _dbconn.Query<(int SuiteID, int SuiteNumber, int SuiteCapacity, int SuiteTypeID, string SuiteTypeName, int PriceCategoryID, decimal Price)>(query,
             new { CheckedInID = DbExtensionMethods.BookingStatusToDatabaseInt(BookingStatus.CheckedIn) });
