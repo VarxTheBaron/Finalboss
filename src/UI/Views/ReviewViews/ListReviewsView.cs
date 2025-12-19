@@ -18,8 +18,10 @@ public abstract class ListReviewsView : ISubMenu
     {
         Console.Clear();
 
+        string reviewInfo = GetReviewInfo();
+
         Console.WriteLine(_header);
-        Console.WriteLine(GetReviewInfo());
+        Console.WriteLine(reviewInfo);
         Console.WriteLine(_header);
         Console.WriteLine();
 
