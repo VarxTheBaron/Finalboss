@@ -218,13 +218,15 @@ public class BookingServicesTests
         FakeSuiteRepository fakeSuiteRepo = new();
         FakeGuestRepository fakeGuestRepository = new();
         int timeoffsethours = 0;
+        int timeoffsetDays = 20;
         if (DateTime.Now.Hour < 15) // 15 = check in hour
         {
             timeoffsethours = 15 - DateTime.Now.Hour;
         }
+        timeoffsethours += timeoffsetDays * 24;
         BookingServices services = new(fakeRepo, fakeRepo, fakeSuiteRepo, fakeGuestRepository, timeoffsethours);
 
-        DateTime start = DateTime.Today.AddDays(20);
+        DateTime start = DateTime.Today.AddDays(timeoffsetDays);
         DateTime end = start.AddDays(10);
         decimal price = 1000;
         Booking booking = new(1, price, 1, start, end);
