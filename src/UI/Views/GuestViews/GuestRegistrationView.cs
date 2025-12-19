@@ -37,7 +37,8 @@ class GuestRegistrationView : ISubMenu
 
     private Guest GetGuestInfo()
     {
-        string name, ssn, phone, email;
+        string name, ssn;
+        string? phone, email;
 
         name = GetName();
         ssn = getSsn();
@@ -59,12 +60,12 @@ class GuestRegistrationView : ISubMenu
         return UserInput.GetString("Guests SSN / identificaiton nr. >");
     }
 
-    private string GetPhone()
+    private string? GetPhone()
     {
         return UserInput.GetString("Phone nr. to guest >");
     }
 
-    private string GetEmail()
+    private string? GetEmail()
     {
         return UserInput.GetString("Email to guest >");
     }
