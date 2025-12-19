@@ -64,9 +64,8 @@ public class BookingServices
         else if (DateTime.Now.Hour + _timeOffsetHours < checkInHour) return false;
 
         Booking booking = _bookingRepository.GetBookingByID(bookingID);
-        if (DateTime.Now < booking.StartDate) return false;
-        else if (DateTime.Now > booking.EndDate) return false;
-
+        if (DateTime.Now.AddHours(_timeOffsetHours) < booking.StartDate) return false;
+        else if (DateTime.Now.AddHours(_timeOffsetHours) > booking.EndDate) return false;
         _bookingRepository.CheckIn(bookingID);
         return true;
     }
