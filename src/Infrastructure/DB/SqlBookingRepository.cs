@@ -36,7 +36,7 @@ public class SqlBookingRepository : IBookingRepository
                 ResponsibleGuestId = booking.ResponsibleGuestID,
                 StartDate = booking.StartDate,
                 EndDate = booking.EndDate,
-                BookingStatusId = BookingStatusToInt(booking.BookingStatus),
+                BookingStatusId = DbExtensionMethods.BookingStatusToInt(booking.BookingStatus),
                 Notes = booking.Notes
             }, transaction
             );
@@ -76,7 +76,7 @@ public class SqlBookingRepository : IBookingRepository
         SET b.BookingStatusID = @NewStatusID
         WHERE b.ID = @BookingID";
 
-        _dbconn.Execute(query, new { NewStatusID = BookingStatusToDatabaseInt(BookingStatus.Canceled), BookingID = bookingID });
+        _dbconn.Execute(query, new { NewStatusID = DbExtensionMethods.BookingStatusToDatabaseInt(BookingStatus.Canceled), BookingID = bookingID });
     }
 
     public void CheckIn(int bookingID)
@@ -86,7 +86,7 @@ public class SqlBookingRepository : IBookingRepository
         SET b.BookingStatusID = @NewStatusID
         WHERE b.ID = @BookingID";
 
-        _dbconn.Execute(query, new { NewStatusID = BookingStatusToDatabaseInt(BookingStatus.CheckedIn), BookingID = bookingID });
+        _dbconn.Execute(query, new { NewStatusID = DbExtensionMethods.BookingStatusToDatabaseInt(BookingStatus.CheckedIn), BookingID = bookingID });
     }
 
     public void CheckOut(int bookingID)
@@ -96,7 +96,7 @@ public class SqlBookingRepository : IBookingRepository
         SET b.BookingStatusID = @NewStatusID
         WHERE b.ID = @BookingID";
 
-        _dbconn.Execute(query, new { NewStatusID = BookingStatusToDatabaseInt(BookingStatus.CheckedOut), BookingID = bookingID });
+        _dbconn.Execute(query, new { NewStatusID = DbExtensionMethods.BookingStatusToDatabaseInt(BookingStatus.CheckedOut), BookingID = bookingID });
     }
 
     public IEnumerable<Booking> GetAllBookings()
@@ -149,7 +149,7 @@ public class SqlBookingRepository : IBookingRepository
         string query = "SELECT * FROM Booking b WHERE b.BookingStatusID = @BookingStatusID;";
 
         var bookingsInfo = _dbconn.Query<(int ID, int SuiteID, decimal Price, int ResponsibleGuestID, DateTime StartDate, DateTime EndDate, DateTime? CheckOutTime, int BookingStatusID, string Notes)>(query,
-        new { BookingStatusID = BookingStatusToDatabaseInt(BookingStatus.CheckedIn) });
+        new { BookingStatusID = DbExtensionMethods.BookingStatusToDatabaseInt(BookingStatus.CheckedIn) });
 
         List<Booking> bookings = BookingInfoToModel(bookingsInfo);
         return bookings;
@@ -160,7 +160,7 @@ public class SqlBookingRepository : IBookingRepository
         string query = "SELECT * FROM Booking b WHERE b.StartDate >= NOW() AND b.BookingStatusID = @BookingStatusID;";
 
         var bookingsInfo = _dbconn.Query<(int ID, int SuiteID, decimal Price, int ResponsibleGuestID, DateTime StartDate, DateTime EndDate, DateTime? CheckOutTime, int BookingStatusID, string Notes)>(query,
-        new { BookingStatusID = BookingStatusToDatabaseInt(BookingStatus.Booked) });
+        new { BookingStatusID = DbExtensionMethods.BookingStatusToDatabaseInt(BookingStatus.Booked) });
 
         List<Booking> bookings = BookingInfoToModel(bookingsInfo);
         return bookings;
@@ -171,7 +171,7 @@ public class SqlBookingRepository : IBookingRepository
         string query = "SELECT * FROM Booking b WHERE b.StartDate <= NOW() AND b.BookingStatusID = @BookingStatusID;";
 
         var bookingsInfo = _dbconn.Query<(int ID, int SuiteID, decimal Price, int ResponsibleGuestID, DateTime StartDate, DateTime EndDate, DateTime? CheckOutTime, int BookingStatusID, string Notes)>(query,
-        new { BookingStatusID = BookingStatusToDatabaseInt(BookingStatus.Booked) });
+        new { BookingStatusID = DbExtensionMethods.BookingStatusToDatabaseInt(BookingStatus.Booked) });
 
         List<Booking> bookings = BookingInfoToModel(bookingsInfo);
         return bookings;
@@ -184,7 +184,7 @@ public class SqlBookingRepository : IBookingRepository
         foreach (var bi in bookingsInfo)
         {
             Booking booking = new Booking(bi.SuiteID, bi.Price, bi.ResponsibleGuestID, bi.StartDate, bi.EndDate, bi.Notes) { Id = bi.ID };
-            booking.BookingStatus = IDToBookingStatus(bi.BookingStatusID);
+            booking.BookingStatus = DbExtensionMethods.IDToBookingStatus(bi.BookingStatusID);
             booking.CheckoutTime = bi.CheckOutTime;
 
             bookings.Add(booking);
@@ -196,30 +196,9 @@ public class SqlBookingRepository : IBookingRepository
     private Booking BookingInfoToModel((int ID, int SuiteID, decimal Price, int ResponsibleGuestID, DateTime StartDate, DateTime EndDate, DateTime? CheckOutTime, int BookingStatusID, string Notes) bookingInfo)
     {
         Booking booking = new Booking(bookingInfo.SuiteID, bookingInfo.Price, bookingInfo.ResponsibleGuestID, bookingInfo.StartDate, bookingInfo.EndDate, bookingInfo.Notes) { Id = bookingInfo.ID };
-        booking.BookingStatus = IDToBookingStatus(bookingInfo.BookingStatusID);
+        booking.BookingStatus = DbExtensionMethods.IDToBookingStatus(bookingInfo.BookingStatusID);
         booking.CheckoutTime = bookingInfo.CheckOutTime;
 
         return booking;
-    }
-
-    private BookingStatus IDToBookingStatus(int bookingStatusID)
-    {
-        if (bookingStatusID == 2) return BookingStatus.CheckedIn;
-        else if (bookingStatusID == 3) return BookingStatus.CheckedOut;
-        else if (bookingStatusID == 4) return BookingStatus.Canceled;
-        else return BookingStatus.Booked;
-    }
-
-    private int BookingStatusToInt(BookingStatus bookingStatus)
-    {
-        if (bookingStatus == BookingStatus.CheckedIn) return 1;
-        else if (bookingStatus == BookingStatus.CheckedOut) return 2;
-        else if (bookingStatus == BookingStatus.Canceled) return 3;
-        else return 0;
-    }
-
-    private int BookingStatusToDatabaseInt(BookingStatus bookingStatus)
-    {
-        return BookingStatusToInt(bookingStatus) + 1;
     }
 }
