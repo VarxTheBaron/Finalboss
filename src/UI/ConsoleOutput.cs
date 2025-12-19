@@ -41,7 +41,7 @@ public static class ConsoleOutput
         }
     }
 
-    public static void ShowReviews(List<Review> reviews, BookingServices bookingServices)
+    public static void ShowReviews(List<Review> reviews)
     {
         for (int i = 0; i < reviews.Count; i++)
         {
@@ -49,5 +49,19 @@ public static class ConsoleOutput
             Console.WriteLine($"\tScore: {reviews[i].Score}");
             if (reviews[i].ReviewText != null) Console.WriteLine($"\tReview text: {reviews[i].ReviewText}");
         }
+    }
+
+    public static string ReviewsToString(List<Review> reviews)
+    {
+        string info = "";
+
+        for (int i = 0; i < reviews.Count; i++)
+        {
+            info += $"Review for booking ID: {reviews[i].BookingID}";
+            info += $"\n\tScore: {reviews[i].Score}";
+            if (reviews[i].ReviewText != null) info += $"\n\tReview text: {reviews[i].ReviewText}";
+        }
+
+        return info;
     }
 }
