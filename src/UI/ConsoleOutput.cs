@@ -40,4 +40,14 @@ public static class ConsoleOutput
             Console.WriteLine($"\tPrice: {suites[i].Price}\n\tCapacity: {suites[i].SuiteCapacity}\n\tSuite type: {suites[i].SuiteType.Name}");
         }
     }
+
+    public static void ShowReviews(List<Review> reviews, BookingServices bookingServices)
+    {
+        for (int i = 0; i < reviews.Count; i++)
+        {
+            Console.WriteLine($"Review for booking ID: {reviews[i].BookingID}");
+            Console.WriteLine($"\tScore: {reviews[i].Score}");
+            if (reviews[i].ReviewText != null) Console.WriteLine($"\tReview text: {reviews[i].ReviewText}");
+        }
+    }
 }
