@@ -120,9 +120,10 @@ internal class Program
     private static SecondaryMenu SetUpReviewMenu(ReviewServices reviewServices)
     {
         ISubMenu averageScoreView = new AverageScoreView("See hotel average score", "--- Hotel average score ---", reviewServices);
+        ISubMenu averageScoreBetweenDatesView = new AverageScoreBetweenDatesView("See hotel average score between dates", "--- Hotel average score ---", reviewServices);
         ISubMenu reviewsBetweenDatesView = new ReviewsBetweenDatesView("See reviews between dates", "--- Reviews ---", reviewServices);
 
-        ISubMenu[] reviewViews = [averageScoreView, reviewsBetweenDatesView];
+        ISubMenu[] reviewViews = [averageScoreView, averageScoreBetweenDatesView, reviewsBetweenDatesView];
 
         return new SecondaryMenu("Review menu", reviewViews);
     }
