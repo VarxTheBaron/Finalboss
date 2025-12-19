@@ -11,6 +11,10 @@ public class FutureBookingsView : BookingOveriew
 
     protected override List<Booking> GetBookings()
     {
-        return _bookingServices.GetFutureBookings().ToList();
+        List<Booking> bookings = _bookingServices.GetFutureBookings().ToList();
+
+        SortBookings(ref bookings);
+
+        return bookings;
     }
 }

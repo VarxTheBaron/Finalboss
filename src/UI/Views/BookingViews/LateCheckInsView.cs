@@ -14,6 +14,7 @@ public class LateCheckInView : BookingOveriew
         List<Booking> bookings = _bookingServices.GetLateCheckInBookings().ToList();
 
         TrimBookings(ref bookings);
+        SortBookings(ref bookings);
 
         return bookings;
     }
