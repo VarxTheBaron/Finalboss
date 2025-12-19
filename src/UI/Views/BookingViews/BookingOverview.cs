@@ -66,4 +66,20 @@ public abstract class BookingOveriew : ISubMenu
     {
         return [];
     }
+
+    protected virtual void SortBookings(ref List<Booking> bookings)
+    {
+        for (int i = 0; i < bookings.Count; i++)
+        {
+            for (int u = 0; u < bookings.Count - 1; u++)
+            {
+                if (bookings[u].StartDate > bookings[u + 1].StartDate)
+                {
+                    Booking holder = bookings[u];
+                    bookings[u] = bookings[u + 1];
+                    bookings[u + 1] = holder;
+                }
+            }
+        }
+    }
 }
