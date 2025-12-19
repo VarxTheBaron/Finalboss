@@ -217,7 +217,11 @@ public class BookingServicesTests
         FakeBookingRepository fakeRepo = new();
         FakeSuiteRepository fakeSuiteRepo = new();
         FakeGuestRepository fakeGuestRepository = new();
-        int timeoffsethours = 15 % DateTime.Now.Hour; // remainging hours until at least 3 pm (check in time)
+        int timeoffsethours = 0;
+        if (DateTime.Now.Hour < 15) // 15 = check in hour
+        {
+            timeoffsethours = 15 - DateTime.Now.Hour;
+        }
         BookingServices services = new(fakeRepo, fakeRepo, fakeSuiteRepo, fakeGuestRepository, timeoffsethours);
 
         DateTime start = DateTime.Today.AddDays(20);
@@ -291,7 +295,11 @@ public class BookingServicesTests
         FakeBookingRepository fakeRepo = new();
         FakeSuiteRepository fakeSuiteRepo = new();
         FakeGuestRepository fakeGuestRepository = new();
-        int timeoffsethours = 15 % DateTime.Now.Hour; // remainging hours until at least 3 pm (check in time)
+        int timeoffsethours = 0;
+        if (DateTime.Now.Hour < 15) // 15 = check in hour
+        {
+            timeoffsethours = 15 - DateTime.Now.Hour;
+        }
         BookingServices services = new(fakeRepo, fakeRepo, fakeSuiteRepo, fakeGuestRepository, timeoffsethours);
 
         DateTime start = DateTime.Today.AddDays(20);
