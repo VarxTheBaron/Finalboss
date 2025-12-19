@@ -39,7 +39,7 @@ public class CreateBookingView : ISubMenu
         List<Suite> suites = _suiteServices.GetAvailableSuites(startDate.Value, endDate.Value).ToList();
         suites = TrimSuitesByType(suites, suiteType);
 
-        Suite? suite = GetSuite(endDate.Value, startDate.Value, suites);
+        Suite? suite = GetSuite(suites);
         if (suite == null) return;
 
         decimal price = GetSpecialPrice();
@@ -188,7 +188,7 @@ public class CreateBookingView : ISubMenu
         }
     }
 
-    private Suite? GetSuite(DateTime endDate, DateTime startDate, List<Suite> suites)
+    private Suite? GetSuite(List<Suite> suites)
     {
         Console.Clear();
         if (suites.Count == 0)
