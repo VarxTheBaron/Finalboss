@@ -11,6 +11,9 @@ public class CurrentlyCheckedInView : BookingOveriew
 
     protected override List<Booking> GetBookings()
     {
-        return _bookingServices.GetCheckedInBookings().ToList();
+        List<Booking> bookings = _bookingServices.GetCheckedInBookings().ToList();
+        SortBookings(ref bookings);
+
+        return bookings;
     }
 }
