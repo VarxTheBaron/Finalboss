@@ -7,6 +7,7 @@ using InfraStructure.DB;
 using UI.Views.GuestViews;
 using UI.Views.SuiteViews;
 using UI.Views.BookingViews;
+using UI.Views.ReviewViews;
 
 internal class Program
 {
@@ -41,6 +42,7 @@ internal class Program
             SetUpBookingMenu(bookingServices, guestServices, suiteServices),
             SetUpSuiteMenu(suiteServices, suiteTypeServices, priceCategoryServices),
             SetupGuestManagementMenu(guestServices),
+            SetUpReviewMenu(reviewServices),
             new ExitMenu("Exit program")];
 
         return subMenus;
@@ -113,5 +115,14 @@ internal class Program
         ISubMenu[] overviews = [currentlyCheckedInView, lateCheckins, missedBookingsView, futureBookingsView];
 
         return overviews;
+    }
+
+    private static SecondaryMenu SetUpReviewMenu(ReviewServices reviewServices)
+    {
+        ISubMenu averageScoreView = new AverageScoreView("See hotel average score", "--- Hotel average score ---", reviewServices);
+
+        ISubMenu[] reviewViews = [averageScoreView];
+
+        return new SecondaryMenu("Review menu", reviewViews);
     }
 }
