@@ -31,4 +31,13 @@ public static class ConsoleOutput
             Console.WriteLine(line);
         }
     }
+
+    public static void ShowSuites(List<Suite> suites)
+    {
+        for (int i = 0; i < suites.Count; i++)
+        {
+            Console.WriteLine($"{i + 1}) {suites[i].SuiteNumber}");
+            Console.WriteLine($"\tPrice: {suites[i].Price}\n\tCapacity: {suites[i].SuiteCapacity}\n\tSuite type: {suites[i].SuiteType.Name}");
+        }
+    }
 }
