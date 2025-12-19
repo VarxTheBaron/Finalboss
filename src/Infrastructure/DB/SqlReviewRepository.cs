@@ -32,22 +32,51 @@ public class SqlReviewRepository : IReviewRepository
 
     public IEnumerable<Review> GetAllReviews()
     {
-        throw new NotImplementedException();
+        string query = "SELECT * FROM Review;";
+
+        IEnumerable<Review> reviews = _dbconn.Query<Review>(query);
+
+        return reviews;
     }
 
     public double GetAverageScore()
     {
-        throw new NotImplementedException();
+        double score;
+
+        string query = "SELECT AVG(r.Score) From Review r;";
+
+        score = _dbconn.QuerySingle<double>(query);
+
+        return score;
     }
 
     public double GetAverageScore(int suiteID)
     {
-        throw new NotImplementedException();
+        double score;
+
+        string query = @"
+            SELECT AVG(r.Score) 
+            From Review r
+            JOIN Booking b ON R.BookingID = b.ID
+            JOIN Suite s ON b.SuiteID = s.ID
+            WHERE s.ID = @SuiteId;";
+
+        score = _dbconn.QuerySingle<double>(query, new { SuiteId = suiteID });
+
+        return score;
     }
 
     public IEnumerable<Review> GetReviewsBetweenDates(DateTime from, DateTime to)
     {
-        throw new NotImplementedException();
+        string query = @"
+        SELECT r.ID, r.BookingID, r.Score, r.ReviewText 
+        FROM Review r
+        JOIN Booking b ON r.BookingID = b.ID
+        WHERE b.CheckoutTime >= @FromDate AND b.CheckoutTime <= @ToDate;";
+
+        IEnumerable<Review> reviews = _dbconn.Query<Review>(query, new { FromDate = from, ToDate = to });
+
+        return reviews;
     }
 
     public bool ReviewExistsForBooking(int bookingID)
