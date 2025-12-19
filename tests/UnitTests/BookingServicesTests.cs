@@ -302,7 +302,7 @@ public class BookingServicesTests
         }
         BookingServices services = new(fakeRepo, fakeRepo, fakeSuiteRepo, fakeGuestRepository, timeoffsethours);
 
-        DateTime start = DateTime.Today.AddDays(20);
+        DateTime start = DateTime.Today;
         DateTime end = start.AddDays(10);
         decimal price = 1000;
         Booking booking = new(1, price, 1, start, end);
