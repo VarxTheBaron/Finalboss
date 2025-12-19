@@ -7,6 +7,8 @@ public static class UserInput
     public static ConsoleColor ErrorTextColor { get; set; } = ConsoleColor.White;
     public static ConsoleColor ErrorBackground { get; set; } = ConsoleColor.Red;
 
+    public static string DateFormat { get; } = "yyyyMMdd";
+
     public static string GetString(string prompt)
     {
         DisplayPrompt(prompt);
@@ -77,6 +79,20 @@ public static class UserInput
     public static void WaitUntilKeyPress()
     {
         GetStringKey("Press any button to continue...");
+    }
+
+    public static DateTime GetDateTime(string prompt)
+    {
+        while (true)
+        {
+            string input = GetString(prompt);
+            DateTime dateTime;
+
+            if (DateTime.TryParseExact(input, DateFormat, System.Globalization.CultureInfo.InvariantCulture, System.Globalization.DateTimeStyles.None, out dateTime))
+                return dateTime;
+            else
+                DisplayWarning("Could not convert your input to a valid date, try again.");
+        }
     }
 
     private static void DisplayPrompt(string prompt)
