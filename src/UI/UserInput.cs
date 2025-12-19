@@ -26,6 +26,7 @@ public static class UserInput
     {
         DisplayPrompt(prompt);
         char input = Console.ReadKey().KeyChar;
+        Console.WriteLine();
 
         return input.ToString();
     }
