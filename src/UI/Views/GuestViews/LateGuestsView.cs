@@ -3,9 +3,9 @@ using Core.Services;
 
 namespace UI.Views.GuestViews;
 
-public class ViewLateGuests : ViewGuests
+public class LateGuestsView : ViewGuests
 {
-    public ViewLateGuests(string menuName, GuestServices guestServices) : base(menuName, guestServices)
+    public LateGuestsView(string menuName, GuestServices guestServices) : base(menuName, guestServices)
     {
     }
 

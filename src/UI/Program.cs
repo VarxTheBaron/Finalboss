@@ -67,10 +67,10 @@ internal class Program
     private static SecondaryMenu SetupGuestManagementMenu(GuestServices services)
     {
         ISubMenu guestRegMenu = new GuestRegistrationView("Register guest", services);
-        ISubMenu viewAllGuests = new ViewAllGuests("View all registered guests", services);
-        ISubMenu viewCheeckedInGuests = new ViewCheckedInGuests("View all checked in guests", services);
-        ISubMenu viewLateGuests = new ViewLateGuests("View guests that has not checked in yet", services);
-        ISubMenu vieWDueCheckouts = new VieWDueCheckouts("View guests that has not checked out yet", services);
+        ISubMenu viewAllGuests = new AllGuestsView("View all registered guests", services);
+        ISubMenu viewCheeckedInGuests = new CheckedInGuestsView("View all checked in guests", services);
+        ISubMenu viewLateGuests = new LateGuestsView("View guests that has not checked in yet", services);
+        ISubMenu vieWDueCheckouts = new DueCheckoutGuestsView("View guests that has not checked out yet", services);
 
         ISubMenu[] guestMenus = [guestRegMenu, viewAllGuests, viewCheeckedInGuests, viewLateGuests, vieWDueCheckouts];
 

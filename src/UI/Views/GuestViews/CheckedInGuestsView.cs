@@ -3,9 +3,9 @@ using Core.Services;
 
 namespace UI.Views.GuestViews;
 
-public class ViewCheckedInGuests : ViewGuests
+public class CheckedInGuestsView : ViewGuests
 {
-    public ViewCheckedInGuests(string menuName, GuestServices guestServices) : base(menuName, guestServices)
+    public CheckedInGuestsView(string menuName, GuestServices guestServices) : base(menuName, guestServices)
     {
     }
 
