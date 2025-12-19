@@ -62,11 +62,17 @@ class GuestRegistrationView : ISubMenu
 
     private string? GetPhone()
     {
-        return UserInput.GetString("Phone nr. to guest >");
+        if (UserInput.GetConfirmation("Does the guest have a phone number?"))
+            return UserInput.GetString("Phone nr. to guest >");
+        else
+            return null;
     }
 
     private string? GetEmail()
     {
-        return UserInput.GetString("Email to guest >");
+        if (UserInput.GetConfirmation("Does the guest have an email address?"))
+            return UserInput.GetString("Email to guest >");
+        else
+            return null;
     }
 }
